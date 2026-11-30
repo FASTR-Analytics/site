@@ -56,3 +56,6 @@ For step-by-step instructions, see the [Admin guide](/admin-guide/) and [User gu
 
 ## Pie charts 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/yEWSqK0h6Qw?si=hnq4KwymjdtbM21U" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+## Scopes
+<iframe width="560" height="315" src="https://www.youtube.com/embed/HfHRRiZhaS0?si=E7PIdIL_WVPS6ABC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>

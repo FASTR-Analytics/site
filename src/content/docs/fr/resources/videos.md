@@ -56,3 +56,6 @@ Pour des instructions étape par étape, consultez le [Guide administrateur](/fr
 
 ## Graphiques circulaires
 <iframe width="560" height="315" src="https://www.youtube.com/embed/NBR_D4CPHgI?si=tyIQZDla7nTS57OR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+## Portées
+<iframe width="560" height="315" src="https://www.youtube.com/embed/IbXduPE_jmo?si=K61iscjDfCms2JR0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
