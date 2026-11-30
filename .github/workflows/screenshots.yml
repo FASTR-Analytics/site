@@ -13,9 +13,11 @@ on:
       - "src/content/docs/user-guide/**"
       - "src/content/docs/fr/admin-guide/**"
       - "src/content/docs/fr/user-guide/**"
-  # Weekly, to catch interface changes the docs sync didn't touch.
+  # Every third day (03:00 UTC on the 1st, 4th, 7th, ... of the month), to catch
+  # interface changes the docs sync didn't touch. The 31st is followed by the 1st,
+  # which only means one extra run.
   schedule:
-    - cron: "0 3 * * 1"
+    - cron: "0 3 */3 * *"
   workflow_dispatch:
     inputs:
       platform_ref:

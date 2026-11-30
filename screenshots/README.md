@@ -7,7 +7,8 @@ and commits any images that changed straight to `main`, as the platform's docs
 sync does, so the new images go live on the next Netlify deploy. It runs:
 
 - after the platform's docs sync pushes changes to the guides,
-- every Monday, to catch interface changes the docs sync didn't mention,
+- every third day (the 1st, 4th, 7th, ... of the month), to catch interface
+  changes the docs sync didn't mention,
 - by hand from the Actions tab (choose a platform branch, and `all` or a list of shots).
 
 Only images whose pixels changed are committed, and `capture.mjs` refuses to save a
