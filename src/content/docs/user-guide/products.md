@@ -28,7 +28,7 @@ For a deck or report, a dialog asks for:
 3. A **Results package**. The package your administrator pinned is selected for you.
 4. A **Scope**. **All data** is selected unless you are limited to specific scopes.
 
-Click **Create** and the editor opens straight away. For a visualization, you choose the package and scope, click **Next**, and then pick a metric - see [Visualizations](/user-guide/visualizations/).
+Click **Create** and the editor opens straight away. For a visualization, you choose the package and scope, click **Next**, then pick a metric and preset, and then give the visualization a name and choose a folder before it is created - see [Visualizations](/user-guide/visualizations/).
 
 If the New options are greyed out, the instance doesn't yet have a results package or a scope. An administrator needs to create them first.
 
@@ -44,12 +44,12 @@ Each row also shows your access to that product - **Owner**, **Editor**, or **Vi
 
 ## Selecting products in bulk
 
-Click **Select** in the toolbar to enter select mode. In this mode, clicking a product row toggles its checkbox instead of opening the editor. Once you have a selection, the bar below the toolbar shows how many products are selected and offers two actions:
+Click **Select** in the toolbar to enter select mode. In this mode, clicking a product row toggles its checkbox instead of opening the editor. Once you have a selection, the toolbar shows how many products are selected alongside **Move**, **Delete**, and **Clear selection** buttons.
 
 - **Move** - move the selected products you can edit to a different folder
 - **Delete** - delete the selected products you own
 
-If your selection includes products you cannot move or delete, the bar tells you how many will be acted on and how many will be skipped. Click **Clear selection** to deselect everything, or click **Select** again to leave select mode.
+If your selection includes products you cannot move or delete, the counts on the buttons tell you how many will be acted on. Click **Clear selection** to deselect everything, or click **Select** again to leave select mode.
 
 ## Organizing with folders
 <!-- help#products-folders -->

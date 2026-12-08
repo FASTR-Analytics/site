@@ -28,7 +28,7 @@ Pour une présentation ou un rapport, une boîte de dialogue vous demande :
 3. Un **Paquet de résultats**. Le paquet épinglé par votre administrateur est sélectionné pour vous.
 4. Une **Portée**. **Toutes les données** est sélectionnée, sauf si vous êtes limité à certaines portées.
 
-Cliquez sur **Créer** et l'éditeur s'ouvre immédiatement. Pour une visualisation, vous choisissez le paquet et la portée, cliquez sur **Suivant**, puis sélectionnez une métrique - voir [Visualisations](/fr/user-guide/visualizations/).
+Cliquez sur **Créer** et l'éditeur s'ouvre immédiatement. Pour une visualisation, vous choisissez le paquet et la portée, cliquez sur **Suivant**, puis sélectionnez une métrique et un préréglage, et ensuite donnez un nom à la visualisation et choisissez un dossier avant qu'elle ne soit créée - voir [Visualisations](/fr/user-guide/visualizations/).
 
 Si les options de création sont grisées, l'instance ne dispose pas encore d'un paquet de résultats ou d'une portée. Un administrateur doit d'abord les créer.
 
@@ -44,12 +44,12 @@ Chaque ligne indique aussi votre accès au produit - **Propriétaire**, **Édite
 
 ## Sélectionner des produits en masse
 
-Cliquez sur **Sélectionner** dans la barre d'outils pour entrer en mode de sélection. Dans ce mode, cliquer sur une ligne de produit coche ou décoche sa case au lieu d'ouvrir l'éditeur. Une fois votre sélection faite, la barre sous la barre d'outils indique le nombre de produits sélectionnés et propose deux actions :
+Cliquez sur **Sélectionner** dans la barre d'outils pour entrer en mode de sélection. Dans ce mode, cliquer sur une ligne de produit coche ou décoche sa case au lieu d'ouvrir l'éditeur. Une fois votre sélection faite, la barre d'outils affiche le nombre de produits sélectionnés ainsi que les boutons **Déplacer**, **Supprimer** et **Effacer la sélection**.
 
 - **Déplacer** - déplacer les produits sélectionnés que vous pouvez modifier vers un autre dossier
 - **Supprimer** - supprimer les produits sélectionnés dont vous êtes propriétaire
 
-Si votre sélection comprend des produits que vous ne pouvez pas déplacer ou supprimer, la barre vous indique combien seront traités et combien seront ignorés. Cliquez sur **Effacer la sélection** pour tout désélectionner, ou cliquez à nouveau sur **Sélectionner** pour quitter le mode de sélection.
+Si votre sélection comprend des produits que vous ne pouvez pas déplacer ou supprimer, les comptages sur les boutons vous indiquent combien seront traités. Cliquez sur **Effacer la sélection** pour tout désélectionner, ou cliquez à nouveau sur **Sélectionner** pour quitter le mode de sélection.
 
 ## Organiser avec des dossiers
 <!-- help#products-folders -->

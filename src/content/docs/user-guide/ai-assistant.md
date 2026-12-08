@@ -22,7 +22,7 @@ One conversation follows you as you move around - the assistant knows which page
 On any page, the assistant can answer questions, read FASTR methodology and reference documents, and look up metrics and data from the results package in view. What else it can do depends on where you are:
 
 - **In a slide deck**, it can read and create slides, edit text and layouts, add visualizations, and change deck settings such as logos and footers. It can look at slides as images to judge whether they read well.
-- **In a report**, it can rewrite sections, edit wording, and add or replace visualizations. Proposed text changes are shown for you to **Accept** or **Reject**.
+- **In a report**, it can rewrite sections, edit wording, and add or replace visualizations. When writing a new report, it shows proposed sections on a card for you to approve, then the full plan on a card before drafting. It can also change the report's look - theme, colours, typefaces, and heading style - and shows the result for you to **Keep** or **Discard**. When you attach a PDF to the conversation and ask for a report like it, the assistant reads the example's style and proposes it as the report's own. Proposed text changes are shown for you to **Accept** or **Reject**.
 - **In a visualization editor**, it can change the visualization's settings for you.
 - **On the Explore page and results package pages**, it can read and explain the results, and draft slides to add to a deck later.
 
@@ -43,7 +43,7 @@ To keep a prompt you've written, use **Save to prompt library** on any message y
 
 The **⋮** menu also lets you start a **New conversation**, **Switch conversation** to an earlier one, or **Delete conversation**. Conversations are saved in your browser.
 
-To have the assistant consider a document, choose **Include file** and upload a PDF or pick one from your assets.
+To have the assistant consider a document, choose **Include file** and upload a PDF or pick one from your assets. When you attach a PDF report and ask the AI to write a similar one, it reads the example's layout, style, and structure and proposes them as the new report's own house style.
 
 The chat can only be open in one browser tab at a time. If you open FASTR in a second tab, click **Use it here** to move the chat to that tab.
 
@@ -51,6 +51,8 @@ The chat can only be open in one browser tab at a time. If you open FASTR in a s
 
 AI usage has a daily limit for each person and a weekly limit for the whole country. A ring at the bottom of the panel shows how much of your daily limit you've used, and when it resets. If you reach a limit, the chat tells you when you can continue. Your profile shows your usage for today and the country's for this week.
 
+Attaching a long document to a conversation uses more of your AI allowance, because the document is sent again with every message. If a document you select has 40 or more pages, the assistant warns you and suggests including a shorter extract instead.
+
 ## Tips for better results
 
-Reference specific metrics, time periods, and areas. If the assistant misunderstands, rephrase using the exact names shown in the platform. For larger tasks, such as drafting a whole report, let it ask its clarifying questions and review its outline before it writes - the result is much closer to what you need.
+Reference specific metrics, time periods, and areas. If the assistant misunderstands, rephrase using the exact names shown in the platform. For larger tasks, such as drafting a whole report, let it ask its clarifying questions and review its outline and plan cards before it writes - the result is much closer to what you need.

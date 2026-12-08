@@ -22,7 +22,7 @@ Une même conversation vous suit lorsque vous changez de page - l'assistant sait
 Sur n'importe quelle page, l'assistant peut répondre à des questions, lire la méthodologie FASTR et les documents de référence, et rechercher des métriques et des données dans le paquet de résultats affiché. Ce qu'il peut faire d'autre dépend de l'endroit où vous vous trouvez :
 
 - **Dans une présentation**, il peut lire et créer des diapositives, modifier le texte et les dispositions, ajouter des visualisations et changer les paramètres de la présentation comme les logos et les pieds de page. Il peut examiner les diapositives sous forme d'images pour juger de leur lisibilité.
-- **Dans un rapport**, il peut réécrire des sections, modifier la formulation, et ajouter ou remplacer des visualisations. Les modifications de texte proposées vous sont présentées pour que vous puissiez les **Accepter** ou les **Rejeter**.
+- **Dans un rapport**, il peut réécrire des sections, modifier la formulation, et ajouter ou remplacer des visualisations. Lorsqu'il rédige un nouveau rapport, il présente les sections proposées sur une carte pour que vous les approuviez, puis le plan complet sur une carte avant de rédiger. Il peut également modifier l'apparence du rapport - thème, couleurs, polices et style des titres - et affiche le résultat pour que vous choisissiez **Garder** ou **Annuler**. Lorsque vous joignez un PDF à la conversation et demandez un rapport similaire, l'assistant lit le style de l'exemple et le propose comme style propre au rapport. Les modifications de texte proposées vous sont présentées pour que vous puissiez les **Accepter** ou les **Rejeter**.
 - **Dans un éditeur de visualisation**, il peut modifier les paramètres de la visualisation à votre place.
 - **Sur la page Explorer et les pages des paquets de résultats**, il peut lire et expliquer les résultats, et préparer des diapositives à ajouter ultérieurement à une présentation.
 
@@ -43,7 +43,7 @@ Pour conserver un prompt que vous avez rédigé, utilisez **Enregistrer dans la 
 
 Le menu **⋮** permet aussi de démarrer une **Nouvelle conversation**, de **Changer de conversation** pour revenir à une conversation précédente, ou de **Supprimer la conversation**. Les conversations sont enregistrées dans votre navigateur.
 
-Pour que l'assistant prenne en compte un document, choisissez **Inclure un fichier** et téléversez un PDF ou choisissez-en un parmi vos ressources.
+Pour que l'assistant prenne en compte un document, choisissez **Inclure un fichier** et téléversez un PDF ou choisissez-en un parmi vos ressources. Lorsque vous joignez un rapport PDF et demandez à l'IA d'en rédiger un similaire, elle lit la mise en page, le style et la structure de l'exemple, et les propose comme style maison du nouveau rapport.
 
 Le chat ne peut être ouvert que dans un seul onglet du navigateur à la fois. Si vous ouvrez FASTR dans un second onglet, cliquez sur **L'utiliser ici** pour déplacer le chat dans cet onglet.
 
@@ -51,6 +51,8 @@ Le chat ne peut être ouvert que dans un seul onglet du navigateur à la fois. S
 
 L'utilisation de l'IA est soumise à une limite quotidienne par personne et à une limite hebdomadaire pour l'ensemble du pays. Un anneau en bas du panneau indique la part de votre limite quotidienne déjà utilisée et le moment où elle se réinitialise. Si vous atteignez une limite, le chat vous indique quand vous pourrez continuer. Votre profil affiche votre utilisation du jour et celle du pays pour la semaine.
 
+Joindre un long document à une conversation consomme davantage de votre quota IA, car le document est renvoyé avec chaque message. Si un document que vous sélectionnez comporte 40 pages ou plus, l'assistant vous en avertit et vous suggère d'inclure plutôt un extrait plus court.
+
 ## Conseils pour de meilleurs résultats
 
-Mentionnez des métriques, des périodes et des zones précises. Si l'assistant comprend mal, reformulez en utilisant les noms exacts affichés dans la plateforme. Pour les tâches plus importantes, comme la rédaction d'un rapport complet, laissez-le poser ses questions de clarification et relisez son plan avant qu'il ne rédige - le résultat sera beaucoup plus proche de ce dont vous avez besoin.
+Mentionnez des métriques, des périodes et des zones précises. Si l'assistant comprend mal, reformulez en utilisant les noms exacts affichés dans la plateforme. Pour les tâches plus importantes, comme la rédaction d'un rapport complet, laissez-le poser ses questions de clarification et relisez ses cartes de sections et de plan avant qu'il ne rédige - le résultat sera beaucoup plus proche de ce dont vous avez besoin.
