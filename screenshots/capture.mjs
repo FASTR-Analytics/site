@@ -46,7 +46,7 @@ async function newPage({ width = 1440, height = 900, persona = CONFIG.persona } 
   // Kept so a page that never renders can say why.
   const problems = [];
   page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") problems.push(`console.${m.type()}: ${m.text()}`); });
-  page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
+  page.on("pageerror", (e) => problems.push(`pageerror: ${e.stack ?? e.message}`));
   page.on("requestfailed", (r) => problems.push(`requestfailed: ${r.method()} ${r.url()} ${r.failure()?.errorText ?? ""}`));
   page.on("response", (r) => { if (r.status() >= 400) problems.push(`http ${r.status()}: ${r.request().method()} ${r.url()}`); });
   await page.clock.install({ time: new Date(META.clockTime) });
@@ -67,7 +67,7 @@ async function newPage({ width = 1440, height = 900, persona = CONFIG.persona } 
   await page.waitForTimeout(6000);
   // Hide the AI button's "not opened yet" pulse dot.
   await page.addStyleTag({ content: ".fixed.right-0 .bg-warning{display:none!important}" });
-  return { ctx, page };
+  return { ctx, page, problems };
 }
 
 const wait = (page, ms = 1200) => page.waitForTimeout(ms);
@@ -308,7 +308,10 @@ S("vt-map", {}, async (p) => {
   await d.getByText(/Proportion of completed records|Proportion d/).first().click();
   await d.getByRole("button", { name: L("Next") }).click(); await wait(p, 5000);
   await d.getByText(/Completeness map|Carte de complétude|map by Admin Area 2/i).first().click();
-  await d.getByRole("button", { name: L("Insert") }).click(); await wait(p, 9000);
+  await d.getByRole("button", { name: L("Insert") }).click(); await wait(p, 1500);
+  // The visualization is now named and saved before its editor opens.
+  await dlg(p).getByRole("button", { name: L("Create"), exact: true }).click(); await wait(p, 9000);
+  if (await p.locator("[role=dialog]:visible, dialog[open]").count()) throw new Error("a dialog is still open over the map");
   await p.addStyleTag({ content: ".fixed.right-0{display:none!important}" }); await settle(p);
   await p.screenshot({ path: `${OUT}/vt-map-${LANG}.png`, clip: { x: 384, y: 58, width: 1056, height: 842 } }); console.log("saved vt-map");
   // Remove the visualization this shot created, so the demo data stays as it was.
@@ -353,10 +356,18 @@ for (const [name, { opts, fn }] of Object.entries(SHOTS)) {
   // A failed shot must not leave an older capture behind for postprocess.py to reuse.
   rmSync(`${OUT}/${name}-${LANG}.png`, { force: true });
   if (appBroken) { failed.push(name); continue; }
-  let ctx, page;
-  try { ({ ctx, page } = await newPage(opts, name)); await fn(page); } catch (e) {
+  let ctx, page, problems;
+  try { ({ ctx, page, problems } = await newPage(opts, name)); await fn(page); } catch (e) {
     failed.push(name);
     console.log("FAIL", name, e.message.split("\n")[0]);
+    // A shot can save its image and fail afterwards (in its cleanup): drop that image too.
+    rmSync(`${OUT}/${name}-${LANG}.png`, { force: true });
+    // What the page itself reported (uncaught errors with their stacks, failed
+    // requests), so a crash in the app can be traced from the run's artifact.
+    if (problems?.length) {
+      writeFileSync(`${OUT}/_fail_${name}-${LANG}.txt`, problems.slice(0, 80).join("\n") + "\n");
+      for (const line of problems.filter((l) => l.startsWith("pageerror")).slice(0, 3)) console.log("  " + line.split("\n").slice(0, 8).join("\n  "));
+    }
     await page?.screenshot({ path: `${OUT}/_fail_${name}-${LANG}.png` }).catch(() => {});
     if (e instanceof AppDidNotRender) { appBroken = true; console.log("Skipping the remaining shots: the app itself did not render."); }
   }
