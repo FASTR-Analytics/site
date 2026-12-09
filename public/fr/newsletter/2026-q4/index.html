@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FASTR Pulse, numéro 1 · T4 2026</title>
+<meta name="description" content="Le premier bulletin de FASTR : la version 2 de la plateforme d'analyse FASTR, l'analyse du FBP en République centrafricaine, le lancement en Somalie et ce qui vous attend en 2027.">
+<meta property="og:title" content="FASTR Pulse, numéro 1 · T4 2026">
+<meta property="og:description" content="Le premier bulletin de FASTR : la version 2 de la plateforme d'analyse FASTR, l'analyse du FBP en République centrafricaine, le lancement en Somalie et ce qui vous attend en 2027.">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://fastr-analytics.org/newsletter/2026-q4/">
+<style>
+/* Layout: a review bench. Chrome (tabs, notes) follows the viewer's theme; each email
+   preview is always a light page, because that is what recipients see in their inbox. */
+:root {
+  /* FASTR brand, sampled from the logo */
+  --forest: #0a544f; /* GFF Logo Green */
+  --teal: #0a544f; /* GFF Logo Green */
+  --aqua: #1fa29c; /* GFF Bright Green */
+  --lime: #91c2e8; /* GFF Sky (the lime was retired by GFF comms) */
+
+  /* chrome tokens (light) */
+  --bg: #F3F6F5;
+  --panel: #FFFFFF;
+  --ink: #15201E;
+  --ink-2: #4A5A57;
+  --ink-3: #6E7E7B;
+  --line: #D9E2E0;
+  --tab-on: #0a544f;
+  --tab-on-ink: #FFFFFF;
+  --chip: #E6EFEC;
+  --stage: #E4EAE8;
+
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* emails use the stack recipients actually get */
+  --font-mail: Arial, Helvetica, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1716; --panel: #172220; --ink: #E5EEEC; --ink-2: #A9BAB6; --ink-3: #82938F;
+    --line: #2A3936; --tab-on: #1fa29c; --tab-on-ink: #10201C; --chip: #20302D; --stage: #0B1211;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1716; --panel: #172220; --ink: #E5EEEC; --ink-2: #A9BAB6; --ink-3: #82938F;
+  --line: #2A3936; --tab-on: #1fa29c; --tab-on-ink: #10201C; --chip: #20302D; --stage: #0B1211;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* ---------- page head ---------- */
+.head { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.head h1 { margin: 0; font-size: 1.75rem; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+.head h1 .chev { color: var(--lime); letter-spacing: -0.12em; margin-right: 0.35em; font-weight: 700; }
+.head p { margin: 6px 0 0; color: var(--ink-2); max-width: 62ch; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-block: 18px; }
+.seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.seg button { font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--ink-2); background: transparent; border: 0; border-radius: 7px; padding: 7px 14px; cursor: pointer; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--tab-on); color: var(--tab-on-ink); }
+.seg button:focus-visible { outline: 2px solid var(--aqua); outline-offset: 2px; }
+.seg .k { opacity: 0.7; margin-right: 6px; font-weight: 700; }
+
+/* ---------- bench ---------- */
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+@media (max-width: 980px) { .bench { grid-template-columns: minmax(0, 1fr); } .notes { order: -1; } }
+
+.stage { background: var(--stage); border-radius: 14px; padding: 24px 12px 40px; min-width: 0; overflow: hidden; }
+.client { margin: 0 auto 14px; max-width: 600px; transition: max-width .25s ease; font-size: 0.8125rem; color: var(--ink-2); display: grid; gap: 2px; padding: 0 4px; }
+.client b { color: var(--ink); font-weight: 600; }
+.mailbox { margin: 0 auto; max-width: 600px; transition: max-width .25s ease; container-type: inline-size; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 28px rgba(17,85,73,.10); }
+.stage.phone .mailbox, .stage.phone .client { max-width: 375px; }
+@media (prefers-reduced-motion: reduce) { .mailbox, .client { transition: none; } }
+
+.notes { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 16px); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 14px; }
+.notes h2 { margin: 0; font-size: 1.125rem; }
+.notes .tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.notes p { margin: 0; color: var(--ink-2); font-size: 0.875rem; }
+.notes h3 { margin: 0 0 4px; font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
+.notes ul { margin: 0; padding-left: 18px; font-size: 0.875rem; color: var(--ink-2); display: grid; gap: 4px; }
+.notes .box { background: var(--chip); border-radius: 10px; padding: 12px 14px; }
+
+.fix { margin-top: 32px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+.fix h2 { margin: 0 0 4px; font-size: 1.125rem; }
+.fix > p { margin: 0 0 14px; color: var(--ink-2); font-size: 0.875rem; }
+.fix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 28px; }
+.fix-grid div { font-size: 0.875rem; color: var(--ink-2); padding: 8px 0; border-top: 1px solid var(--line); }
+.fix-grid b { color: var(--ink); display: block; font-weight: 600; }
+
+/* =========================================================
+   EMAIL STYLES: always light; scoped to .m; sized by the
+   mailbox container so the phone toggle reflows them.
+   ========================================================= */
+.m { --m-ink: #00413c; --m-ink-2: #336763; --m-ink-3: #4d7a77; --m-line: #cae6e9; /* GFF Deep Green, its 80% and 70% tints, GFF Light Blue */ --m-tint: #EEF4F2; --m-paper: #FFFFFF;
+  background: var(--m-paper); color: var(--m-ink); font-family: var(--font-mail); font-size: 15px; line-height: 1.55; }
+.m h2, .m h3, .m h4 { color: var(--forest); margin: 0; line-height: 1.25; text-wrap: balance; }
+.m p { margin: 0 0 12px; }
+.m p:last-child { margin-bottom: 0; }
+.m a { color: var(--teal); }
+.m img { display: block; width: 100%; height: auto; }
+.m .tbc { background: #FFF3BF; color: #6B5300; border: 1px dashed #D9B200; border-radius: 4px; padding: 0 4px; font-size: 0.92em; white-space: normal; }
+.m .pre { font-size: 11px; color: var(--m-ink-3); padding: 8px 24px; display: flex; justify-content: space-between; gap: 12px; background: #F6F8F7; }
+.m .pre a { color: var(--m-ink-3); }
+.m .btn { display: inline-block; background: var(--teal); color: #fff !important; text-decoration: none; font-weight: 700; font-size: 14px; padding: 11px 20px; border-radius: 4px; }
+.m .btn.ghost { background: transparent; color: var(--teal) !important; border: 2px solid var(--teal); padding: 9px 18px; }
+.m .cap { font-size: 12px; color: var(--m-ink-3); margin-top: 6px; font-style: italic; }
+.m .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+.m ul { margin: 0 0 12px; padding-left: 20px; }
+.m li { margin-bottom: 6px; }
+.m .foot { background: var(--forest); color: #cae6e9; font-size: 12px; padding: 28px; display: grid; gap: 12px; }
+.m .foot img { width: 120px; }
+.m .foot a { color: #fff; }
+.m .stripe { display: flex; height: 6px; }
+.m .stripe i { flex: 1; }
+.m .stripe i:nth-child(1) { background: var(--lime); }
+.m .stripe i:nth-child(2) { background: var(--aqua); }
+.m .stripe i:nth-child(3) { background: var(--teal); }
+
+/* pictures: each sits where the draft puts it, with the draft's caption */
+.m .fig { margin: 18px 0 0; }
+.m .fig + .fig { margin-top: 16px; }
+.m .fig figcaption { font-size: 12px; color: var(--m-ink-3); margin-top: 7px; font-style: italic; line-height: 1.45; }
+.m .fig figcaption b { font-style: normal; color: var(--m-ink-2); }
+.m div.glance { padding: 18px 20px 14px; }
+.m .slot { margin-top: 16px; aspect-ratio: 3 / 2; max-width: 100%; border: 2px dashed #D9B200; background: #FFFBEA; color: #6B5300; display: grid; place-items: center; text-align: center; font-size: 13px; padding: 12px; }
+.m .slot b { display: block; font-size: 15px; }
+/* the glance graphic's 9px text is unreadable at phone width, so phones get the same figures as HTML */
+.m .ph-only { display: none; }
+
+/* ---------- B: Chevron ---------- */
+.b .top { padding: 22px 28px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.b .top img { width: 130px; }
+.b .top span { font-size: 12px; font-weight: 700; color: var(--teal); letter-spacing: 0.06em; text-transform: uppercase; }
+.b .hero { background: var(--forest); color: #fff; }
+.b .hero .txt { padding: 26px 28px 30px; }
+.b .hero .kick { color: var(--lime); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
+.b .hero h2 { color: #fff; font-size: 30px; line-height: 1.12; margin-bottom: 14px; }
+.b .hero p { color: #cae6e9; font-size: 15px; }
+.b .hero .sig { color: var(--lime); font-weight: 700; }
+.b .tiles { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--forest); padding: 0 28px 28px; gap: 8px; }
+.b .tile { background: rgba(255,255,255,0.07); padding: 14px 12px; border-top: 4px solid var(--lime); }
+.b .tile:nth-child(2) { border-top-color: var(--aqua); }
+.b .tile:nth-child(3) { border-top-color: #4FC3BB; }
+.b .tile:nth-child(4) { border-top-color: #fff; }
+.b .tile b { display: block; color: #fff; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+.b .tile span { display: block; color: #cae6e9; font-size: 11px; margin-top: 6px; line-height: 1.35; }
+.b .sec { padding: 30px 28px; }
+.b .label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; background: var(--teal); padding: 4px 9px; margin-bottom: 12px; }
+.b .label.lm { background: var(--lime); color: #1F2A06; }
+.b .label.aq { background: var(--aqua); }
+.b .sec h2 { font-size: 24px; margin-bottom: 12px; }
+.b .lede { font-size: 17px; color: var(--m-ink); }
+.b .panel { background: var(--m-tint); padding: 20px; margin: 18px 0; }
+.b .bigq { font-size: 22px; line-height: 1.3; color: var(--forest); font-weight: 700; margin: 18px 0 4px; }
+.b .bigq::before { content: "\201C"; color: inherit; font-size: 1em; line-height: inherit; vertical-align: baseline; margin-right: 0; }
+.b .who { font-size: 12px; color: var(--m-ink-3); margin-bottom: 16px; }
+.b .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.b .feat div { border: 1px solid var(--m-line); padding: 14px; font-size: 13px; color: var(--m-ink-2); }
+.b .feat b { display: block; color: var(--forest); font-size: 15px; margin-bottom: 4px; }
+.b .ahead { background: var(--lime); color: #1F2A06; padding: 28px; }
+.b .ahead h2 { color: #1F2A06; font-size: 22px; margin-bottom: 10px; }
+.b .ahead .eyebrow { color: #39460A; }
+.b .card { border: 1px solid var(--m-line); display: grid; grid-template-columns: 1fr; margin-top: 14px; }
+.b .card .c { padding: 16px; }
+.b .card .c b { color: var(--forest); }
+.b .contact { background: var(--m-tint); padding: 28px; display: grid; gap: 12px; }
+.b .contact h2 { font-size: 22px; }
+.b .ask { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.b .ask div { background: #fff; padding: 12px 14px; font-size: 13px; color: var(--m-ink-2); }
+.b .ask b { display: block; color: var(--forest); }
+.b .divider { height: 1px; background: var(--m-line); margin: 0 28px; }
+.b .bleed { margin: 20px -28px 0; }
+.b .bleed + .bleed { margin-top: 14px; }
+.b .bleed figcaption { padding: 0 28px; }
+.b .finds { display: grid; gap: 10px; margin: 16px 0; }
+.b .finds div { border-left: 4px solid var(--teal); background: var(--m-tint); padding: 12px 14px; font-size: 14px; }
+.b .finds div:nth-child(2) { border-left-color: var(--lime); }
+.b .finds div:nth-child(3) { border-left-color: var(--aqua); }
+.b .finds b { display: block; color: var(--forest); margin-bottom: 2px; }
+.b .tiles-wrap { background: var(--forest); padding-top: 22px; }
+.b .glance-sec { padding: 8px 8px 4px; }
+
+/* shared phone fallback for the glance graphic */
+.m .gstats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin: 6px 0; }
+.m .gstats div { border-top: 2px solid var(--lime); padding-top: 6px; font-size: 12px; color: var(--m-ink-2); }
+.m .gstats b { display: block; font-size: 26px; line-height: 1.05; color: var(--forest); font-variant-numeric: tabular-nums; }
+
+/* ---------- H: Chevron Poster Combo (Chevron throughout; the opening is Poster's) ---------- */
+.cb { --cb-disp: Arial, Helvetica, sans-serif; } /* Chevron's font: the stack every inbox has */
+.cb .disp { font-family: var(--cb-disp); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+.cb .pre { background: #00413c; color: #cae6e9; }
+.cb .pre a { color: #cae6e9; }
+.cb .phero { background: var(--forest); color: #cae6e9; padding: 24px 28px 32px; position: relative; overflow: hidden; }
+.cb .phero > * { position: relative; z-index: 1; }
+.cb .phero .ptop { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cb .phero .ptop img { width: 112px; }
+.cb .phero .ptop span { color: var(--lime); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+/* chevrons sit beside the short "2026" line only; the longer lines below stay clear of them */
+.cb .phero svg.chev { position: absolute; z-index: 0; right: 0; top: 72px; width: 196px; height: auto; }
+.cb .mega { font-size: 54px; line-height: 1.05; color: #fff; margin: 22px 0 20px; }
+.cb .mega .o { color: transparent; -webkit-text-stroke: 2px #fff; display: block; font-size: 2.2em; line-height: 1; letter-spacing: -0.03em; margin-bottom: 8px; }
+.cb .mega .hl { color: var(--lime); }
+.cb .phero p { max-width: 50ch; font-size: 15px; }
+.cb .phero p b { color: #fff; }
+.cb .phero .sig { color: var(--lime); font-weight: 700; }
+.cb .pband { background: #fff; }
+.cb .pband h3 { color: var(--forest); font-size: 26px; margin: 0; padding: 28px 28px 14px; }
+.cb .pinned { border-bottom: 1px solid var(--m-line); }
+.cb .giant { padding: 0 28px 28px; }
+.cb .giant div:last-child { border-bottom: 2px solid var(--forest); }
+.cb .giant div { display: flex; align-items: baseline; gap: 12px; border-top: 2px solid var(--forest); padding: 6px 0 4px; }
+.cb .giant b { font-family: var(--cb-disp); font-weight: 700; font-size: 44px; letter-spacing: -0.02em; line-height: 1.1; color: var(--forest); min-width: 2.3ch; }
+.cb .giant span { font-weight: 700; color: var(--m-ink); font-size: 14px; }
+/* 2026 at a glance, rebuilt as real text so it stays readable at email width */
+.cb .gl { padding: 26px 28px 24px; border-bottom: 1px solid var(--m-line); }
+.cb .gl-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding-bottom: 12px; border-bottom: 2px solid var(--forest); margin-bottom: 16px; }
+.cb .gl-hd svg { width: 40px; height: 17px; flex: none; }
+.cb .gl-hd h3 { margin: 0; font-size: 26px; letter-spacing: -0.02em; color: var(--forest); }
+.cb .gl-hd span { font-size: 13px; color: var(--m-ink-3); }
+.cb .gl-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cb .gl-card { background: #EFF5F4; border-top: 4px solid var(--forest); border-radius: 6px; padding: 14px 14px 16px; }
+.cb .gl-card b { display: block; font-size: 36px; line-height: 1.05; letter-spacing: -0.02em; color: var(--forest); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.cb .gl-card strong { display: block; font-size: 14px; line-height: 1.3; color: #133F38; }
+.cb .gl-card small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--m-ink-2); margin-top: 6px; }
+.cb .gl-card.hi { grid-column: span 2; background: var(--forest); border-top-color: #3DAA58; }
+.cb .gl-card.hi b, .cb .gl-card.hi strong { color: #fff; }
+.cb .gl-card.hi small { color: #cae6e9; }
+.cb .gl-since { margin-top: 12px; border: 1.5px solid #cae6e9; border-radius: 6px; padding: 14px 16px; }
+.cb .gl-since > p { margin: 0 0 10px; font-size: 13px; color: var(--m-ink-3); }
+.cb .gl-since > p b { color: var(--forest); font-size: 14px; }
+.cb .gl-since .row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cb .gl-since .row b { display: block; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em; color: var(--forest); font-variant-numeric: tabular-nums; }
+.cb .gl-since .row span { display: block; font-size: 13px; font-weight: 700; line-height: 1.3; color: #133F38; margin-top: 4px; }
+.cb .gl-since .row small { display: block; font-size: 12px; color: var(--m-ink-3); margin-top: 2px; }
+.cb .gl h4 { font-size: 17px; color: var(--forest); margin: 22px 0 6px; }
+.cb .gl-ms { list-style: none; margin: 0; padding: 0; position: relative; }
+.cb .gl-ms::before { content: ""; position: absolute; left: 84px; top: 16px; bottom: 16px; width: 2px; background: linear-gradient(var(--forest) calc(100% - 34px), #cae6e9 calc(100% - 34px)); }
+.cb .gl-ms li { display: grid; grid-template-columns: 64px 22px minmax(0, 1fr); gap: 0 10px; align-items: center; margin: 0; padding: 7px 0; font-size: 14px; line-height: 1.35; }
+.cb .gl-ms .mo { text-align: right; font-size: 13.5px; font-weight: 700; color: var(--forest); }
+.cb .gl-ms .dot { position: relative; z-index: 1; justify-self: center; width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid var(--forest); background: #fff; }
+.cb .gl-ms .now .dot { background: #3DAA58; }
+.cb .gl-ms .now .lb { font-weight: 700; color: #133F38; }
+.cb .gl-ms .later .mo { color: #668d8a; }
+.cb .gl-ms .later .dot { border-style: dashed; border-color: #668d8a; }
+.cb .gl-ms .later .lb { color: var(--m-ink-3); }
+.cb .gl-note { font-size: 11.5px; line-height: 1.45; color: var(--m-ink-3); border-top: 1px solid #cae6e9; padding-top: 10px; margin: 14px 0 0; }
+.cb .thanks { padding: 24px 28px 26px; border-top: 1px solid var(--m-line); }
+.cb .thanks p { font-size: 13.5px; line-height: 1.55; color: var(--m-ink-2); margin: 0; }
+/* French quotation marks for the French pull quote */
+[lang="fr"] .b .bigq::before { content: "\00AB\00A0"; font-size: 1em; line-height: inherit; vertical-align: baseline; margin-right: 0; }
+/* below the opening, everything uses Chevron's .b styles; these fill gaps for the updated draft's extra parts */
+.cb .after-fig { margin-top: 18px; }
+.cb .links { list-style: none; padding: 0; margin: 0; }
+.cb .links li { margin: 0; padding: 9px 0; border-top: 1px solid var(--m-line); }
+.cb .links a { font-weight: 700; text-decoration: none; }
+/* phone width: driven by the mailbox container, not the viewport */
+@container (max-width: 480px) {
+  .m .desk-only { display: none; }
+  .m .ph-only { display: block; }
+  .m table.ph-only { display: table; }
+  .b .bleed figcaption { padding: 0 18px; }
+  .m .pre { padding: 8px 16px; }
+  .m .foot { padding: 22px 16px; }
+  .a .mast, .a .sec, .a .toc { padding-left: 18px; padding-right: 18px; }
+  .a .mast .issue { text-align: left; }
+  .a .two { grid-template-columns: 1fr; }
+  .b .top, .b .hero .txt, .b .sec, .b .ahead, .b .contact { padding-left: 18px; padding-right: 18px; }
+  .b .hero h2 { font-size: 25px; }
+  .b .tiles { grid-template-columns: 1fr 1fr; padding: 0 18px 22px; }
+  .b .feat, .b .ask { grid-template-columns: 1fr; }
+  .b .divider { margin: 0 18px; }
+  .b .bleed { margin-left: -18px; margin-right: -18px; }
+  .h .hero, .h .band, .h .sec, .h .v2, .h .hfa, .h .talk { padding-left: 18px; padding-right: 18px; }
+  .h .hero svg.chev { width: 112px; right: 0; top: 72px; }
+  .h .mega { font-size: 44px; }
+  .h .sec h2.disp, .h .band h3, .h .hfa h2.disp { font-size: 32px; }
+  .h .hfa h2.disp { margin-right: 84px; }
+  .h .stamp { width: 76px; height: 76px; font-size: 13px; right: 14px; top: 20px; }
+  .h .duel b { font-size: 52px; }
+  .h .duel div { padding: 12px 12px; }
+  .h .mini { grid-template-columns: minmax(0, 1fr) 66px 66px; gap: 8px; }
+  .h .mini b { font-size: 22px; }
+  .h .mini.head { font-size: 10px; }
+  .h .bigquote { font-size: 40px; }
+  .h .v2 { grid-template-columns: 1fr; gap: 6px; }
+  .h .v2 .giantv { font-size: 110px; }
+  .h .places { font-size: 42px; }
+  .h .talk .disp { font-size: 44px; }
+  .l .canvas { padding: 10px 8px; }
+  .l .bar { padding: 10px 12px; }
+  .l .kv { grid-template-columns: 1fr; }
+  .l .kv div { border-right: 0; border-bottom: 1px solid #cae6e9; }
+  .l .kv div:last-child { border-bottom: 0; }
+  .l .kv small { min-height: 0; }
+  .l .feats { grid-template-columns: 1fr; }
+  .tl .hd, .tl .intro, .tl .outro { padding-left: 18px; padding-right: 18px; }
+  .tl .intro h2 { font-size: 25px; }
+  .tl .line { padding: 20px 18px 6px; }
+  .tl .line::before { left: 36.5px; top: 20px; }
+  .tl .ev { gap: 0 12px; }
+}
+@container (max-width: 480px) {
+  .cb .phero, .cb .pband h3, .cb .giant { padding-left: 18px; padding-right: 18px; }
+  .cb .phero svg.chev { width: 112px; right: 0; top: 72px; }
+  .cb .mega { font-size: 38px; }
+  .cb .pband h3 { font-size: 22px; }
+  .cb .gl, .cb .thanks { padding-left: 18px; padding-right: 18px; }
+  .cb .gl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cb .gl-card b { font-size: 30px; }
+  .cb .gl-since .row { grid-template-columns: minmax(0, 1fr); }
+  .cb .gl-hd h3 { font-size: 22px; }
+  .cb .gl-ms li { grid-template-columns: 52px 22px minmax(0, 1fr); }
+  .cb .gl-ms::before { left: 72px; }
+}
+
+/* ---------- GFF 2026 palette: Sky accent, Light Blue tint, Deep Green text ---------- */
+.m { --m-tint: #cae6e9; } /* GFF Light Blue */
+.cb .phero svg.chev path:nth-child(1) { stroke: #91c2e8; } /* GFF Sky */
+.cb .phero svg.chev path:nth-child(2) { stroke: #1fa29c; } /* GFF Bright Green */
+.cb .phero svg.chev path:nth-child(3) { stroke: #00413c; } /* GFF Deep Green */
+.b .label.lm { background: #91c2e8; color: #00413c; }
+.b .ahead { background: #91c2e8; color: #00413c; }
+.b .ahead h2 { color: #00413c; }
+.b .ahead .eyebrow { color: #00413c; opacity: 0.8; }
+.cb .gl-card { background: #cae6e9; }
+.cb .gl-card.hi { background: var(--forest); border-top-color: #91c2e8; }
+.cb .gl-hd svg g { stroke: #91c2e8; }
+.cb .gl-ms .now .dot { background: #91c2e8; }
+.cb .gl-card:not(.hi) strong, .cb .gl-since .row span, .cb .gl-ms .now .lb { color: #00413c; }
+/* GFF / World Bank logo (white) in the footer, under the FASTR logo */
+.m .foot .gff-logo { padding-top: 14px; border-top: 1px solid #00413c; }
+.m .foot .gff-logo img { height: 32px; width: auto; max-width: 100%; display: block; }
+@container (max-width: 480px) { .m .foot .gff-logo img { height: 27px; } }
+</style>
+<style>
+/* standalone web copy of the newsletter email */
+:root { color-scheme: light; }
+body { margin: 0; background: #fef7f1; color: #00413c; font-family: Arial, Helvetica, sans-serif; }
+.page { padding: 24px 12px 48px; }
+.mailbox { box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 28px rgba(10,84,79,.10); }
+.m .pre a { color: #cae6e9; }
+</style>
+</head>
+<body>
+<main class="page">
+<div class="mailbox" data-view="boldfr" lang="fr">
+        <div class="m b cb">
+          <div class="pre"><span>Numéro 1 · T4 2026</span><a href="/newsletter/2026-q4/" hreflang="en">English version</a></div>
+          <div class="phero">
+            <svg class="chev" viewBox="0 0 300 280" aria-hidden="true"><g fill="none" stroke-width="30" stroke-linecap="square"><path d="M22 22l118 118L22 258" stroke="#AFC137"/><path d="M98 22l118 118L98 258" stroke="#23A39C"/><path d="M174 22l118 118-118 118" stroke="#0F706C"/></g></svg>
+            <div class="ptop"><img src="/newsletter/2026-q4/img/logoWhite.png" alt="FASTR"><span>FASTR Pulse · Numéro 01</span></div>
+            <h2 class="disp mega"><span class="o">2026</span>a été une<br><span class="hl">grande année</span></h2>
+            <p>Bienvenue dans le premier numéro de <b>FASTR Pulse</b>&nbsp;: l'actualité et les analyses de la communauté FASTR. FASTR est l'initiative du GFF qui aide les pays à produire et à utiliser des données à jour pour la prise de décision, afin de renforcer les systèmes de soins de santé primaires (SSP) et d'améliorer les résultats en santé reproductive, maternelle, néonatale, infantile et des adolescents, et en nutrition (SRMNIA-N).</p>
+            <p>La version 2 de la plateforme analytique FASTR a été lancée en octobre, 31 pays utilisent désormais la plateforme, et les équipes pays se sont réunies lors de trois ateliers multipays à Abuja, Dakar et Addis-Abeba. Notre communauté continue de grandir, avec des permanences mensuelles en anglais et en français, une nouvelle série de séances ouvertes avec les spécialistes des résultats, et une bibliothèque croissante de ressources et de tutoriels vidéo.</p>
+            <p>Dans ce numéro, nous revenons sur l'année, nous découvrons le travail de la République centrafricaine et de la Somalie, et nous regardons vers 2027. Merci de faire partie de la communauté FASTR. Vivement une année 2027 encore plus riche&nbsp;!</p>
+            <p class="sig">L'équipe FASTR</p>
+          </div>
+
+          <div class="gl">
+            <div class="gl-hd"><svg viewBox="0 0 48 20" aria-hidden="true"><g fill="none" stroke="#3DAA58" stroke-width="3.4" stroke-linecap="square"><path d="M3 3l7 7-7 7"/><path d="M19 3l7 7-7 7"/><path d="M35 3l7 7-7 7"/></g></svg><h3>2026 en un coup d'œil</h3><span>FASTR · Numéro 1, T4 2026</span></div>
+            <div class="gl-cards">
+              <div class="gl-card"><b>30+</b><strong>Pays utilisant la plateforme analytique FASTR</strong></div>
+              <div class="gl-card"><b>3</b><strong>Ateliers multipays</strong><small>Abuja · Dakar · Addis-Abeba</small></div>
+              <div class="gl-card"><b>14</b><strong>Séances de permanence d'appui technique</strong><small>7 en anglais · 7 en français</small></div>
+              <div class="gl-card"><b>32</b><strong>Tutoriels vidéo</strong><small>16 en anglais · 16 en français</small></div>
+              <div class="gl-card hi"><b>V2</b><strong>Lancement de la version 2 de la plateforme analytique FASTR</strong><small>6 octobre 2026</small></div>
+            </div>
+            <div class="gl-since">
+              <p><b>Depuis le début de FASTR</b> · cumulatif, jusqu'à juin 2026</p>
+              <div class="row">
+                <div><b>248</b><span>Produits analytiques élaborés</span></div>
+                <div><b>20</b><span>Exemples documentés d'utilisation des données</span></div>
+                <div><b>32</b><span>Discussions nationales sur la plateforme</span><small>Dans 11 pays</small></div>
+              </div>
+            </div>
+            <h4>L'année en jalons</h4>
+            <ul class="gl-ms">
+              <li><span class="mo">Févr.</span><span class="dot"></span><span class="lb">Atelier multipays 1&nbsp;: Abuja</span></li>
+              <li><span class="mo">Avr.</span><span class="dot"></span><span class="lb">Atelier multipays 2&nbsp;: Dakar</span></li>
+              <li><span class="mo">Mai</span><span class="dot"></span><span class="lb">Début de la série de permanences d'appui technique</span></li>
+              <li><span class="mo">Juin</span><span class="dot"></span><span class="lb">Atelier multipays 3&nbsp;: Addis-Abeba</span></li>
+              <li class="now"><span class="mo">6 oct.</span><span class="dot"></span><span class="lb">Lancement de la version 2</span></li>
+              <li><span class="mo">Déc.</span><span class="dot"></span><span class="lb">Début des webinaires d'échange entre pays</span></li>
+              <li class="later"><span class="mo">2027</span><span class="dot"></span><span class="lb">La suite&nbsp;: voir «&nbsp;Ce qui vous attend en 2027&nbsp;» plus bas</span></li>
+            </ul>
+            <p class="gl-note">Le nombre de séances de permanence exclut la séance de décembre et les appels des spécialistes des résultats&nbsp;; le nombre de tutoriels exclut les visites de la plateforme. Chiffres cumulatifs tirés de FASTR by the Numbers, jusqu'à juin 2026.</p>
+          </div>
+
+          <div class="sec">
+            <span class="label lm">Pays à la une</span>
+            <h2>République centrafricaine&nbsp;: le financement basé sur la performance fait-il la différence&nbsp;?</h2>
+            <p class="lede">La République centrafricaine se prépare à rejoindre le nouveau programme de la Banque mondiale «&nbsp;Africa West Health and Jobs&nbsp;», consacré aux soins de santé primaires. Le ministère de la Santé et de la Population (MSP) devait décider s'il fallait continuer à investir dans le financement basé sur la performance (FBP), étendu dans le cadre des projets SENI et SENI PLUS de la Banque mondiale. (<i>Seni</i> signifie «&nbsp;santé&nbsp;» en sango.)</p>
+            <p>Pour y répondre, le MSP a utilisé FASTR pour comparer les districts SENI PLUS, où le FBP était en place, aux autres districts, à partir des données de routine de janvier 2024 à mars 2026.</p>
+            <p style="margin:14px 0 0;font-weight:700;color:var(--forest)">Trois constats ressortent</p>
+            <div class="finds">
+              <div><b>Maintenir les patients dans les soins</b>La plus grande différence concerne la continuité. Dans les zones SENI PLUS, environ 94&nbsp;% des enfants ayant reçu une première dose de pentavalent ont reçu la troisième, contre environ 85&nbsp;% ailleurs. Pour les soins prénatals, 53&nbsp;% des femmes venues pour une première consultation sont revenues pour une quatrième, contre 43&nbsp;%.</div>
+              <div><b>Signaux d'alerte précoces</b>En dehors des zones SENI PLUS, certains services ont reculé en 2026, notamment les consultations postnatales (de 11&nbsp;145 à 9&nbsp;482), les quatrièmes consultations prénatales et l'allaitement maternel précoce.</div>
+              <div><b>De meilleures données</b>La qualité des données est bonne et s'améliore dans les deux groupes, mais elle est plus élevée dans les zones SENI PLUS&nbsp;: 96,2&nbsp;% contre 91,7&nbsp;% en 2026.</div>
+            </div>
+            <p>Tous les résultats ne sont pas en faveur de SENI PLUS&nbsp;: l'analyse n'a montré aucun avantage net pour les services de santé des adolescents.</p>
+            <p><b>De l'analyse à la décision.</b> Les résultats ont conforté l'engagement du gouvernement à maintenir le FBP comme stratégie centrale du nouveau programme, et ils orientent désormais sa conception.</p>
+            <p><b>L'apport de FASTR.</b> Une nouvelle fonctionnalité de la plateforme a permis au MSP de créer un découpage «&nbsp;district Banque mondiale&nbsp;» pour ventiler les données. Grâce aux fonctionnalités d'IA de la plateforme, le rapport était prêt alors que la mission de la Banque mondiale était encore en cours, et les ajustements intégrés de FASTR pour la qualité des données, comme l'imputation des données manquantes et l'exclusion des valeurs extrêmes, ont garanti une comparaison équitable.</p>
+            <div class="panel"><b style="color:var(--forest)">Un changement plus profond.</b> Depuis l'atelier régional de Dakar en avril, l'équipe SNIS de la RCA utilise la plateforme avec les équipes de vaccination et de santé maternelle pour explorer leurs données de programme en temps réel, et pour réaliser les contrôles de qualité des données et les analyses du rapport annuel 2025 du MSP. Le ministère peut désormais répondre beaucoup plus vite aux demandes d'analyse, parfois presque en temps réel.</div>
+            <figure class="fig bleed">
+              <img src="/newsletter/2026-q4/img/penta_gff_fr.jpg" alt="Diagrammes en barres des doses de Penta 1 et Penta 3 par trimestre, de 2024 à 2026, pour les districts SENI PLUS et non-SENI PLUS">
+              <figcaption><b>Penta 1 et Penta 3 par trimestre, SENI PLUS vs non-SENI.</b> Sarcelle&nbsp;: hausse de plus de 10&nbsp;% par rapport au trimestre précédent. Corail&nbsp;: baisse de plus de 10&nbsp;%.</figcaption>
+            </figure>
+            <p class="after-fig"><a class="btn" href="https://data.gffportal.org/key-theme/FASTR/resource-repository/index.php/catalog/137/study-description">Lire le rapport complet</a></p>
+          </div>
+          <div class="divider"></div>
+
+          <div class="sec">
+            <span class="label lm">Pays à la une</span>
+            <h2>La Somalie lance sa plateforme FASTR</h2>
+            <p class="lede">Le 18 octobre 2026, le ministère fédéral de la Santé et des Services sociaux de la Somalie (FMoH&amp;HS) a lancé sa plateforme FASTR à Mogadiscio, en présence des ministères de la Santé des États, de l'UNICEF, de l'OMS, de l'UNFPA, de partenaires de mise en œuvre, de l'Université Benadir, du GFF et de la Banque mondiale.</p>
+            <p>Le ministre de la Santé et des Services sociaux, le Dr Ali Haji Adam Abubakar, a souligné que FASTR n'est pas un projet isolé. Il a demandé aux départements d'intégrer les résultats de FASTR dans leurs réunions de routine, leurs revues conjointes trimestrielles de la performance et leur planification.</p>
+            <div class="bigq">Une analyse de données de nouvelle génération.&nbsp;»</div>
+            <div class="who">Kebir Hassan, UNICEF, à propos de FASTR. Selon lui, le défi de la Somalie n'est plus le manque de données, mais l'utilisation de données de qualité au bon moment.</div>
+            <p>La Somalie a été l'un des premiers pays à adopter FASTR et mène désormais les efforts pour l'intégrer à la prise de décision de routine. La nouvelle procédure opérationnelle normalisée (PON) du ministère sur l'utilisation des données établit un cycle trimestriel&nbsp;: l'équipe fédérale du SNIS utilise FASTR pour repérer les problèmes prioritaires, et les ministères de la Santé des États travaillent avec leurs partenaires pour en déterminer les causes profondes.</p>
+            <p><b>Prochaines étapes&nbsp;:</b> le ministère tiendra en février 2027 sa première revue conjointe trimestrielle de la performance fondée sur les résultats de FASTR, et la plateforme sera déployée auprès des ministères de la Santé des États, avec des formations prévues au premier trimestre 2027.</p>
+            <p><a class="btn" href="https://www.youtube.com/watch?v=1ckQG0ZvoYs">Voir les temps forts</a></p>
+            <figure class="fig bleed">
+              <img src="/newsletter/2026-q4/img/photo1.jpg" alt="Un intervenant à un pupitre devant une diapositive intitulée Five shifts in how health information is used">
+              <figcaption>Un intervenant présente aux participants «&nbsp;cinq changements dans l'utilisation de l'information sanitaire&nbsp;», du rapportage à la prise de décision.</figcaption>
+            </figure>
+            <figure class="fig bleed">
+              <img src="/newsletter/2026-q4/img/photo2.jpg" alt="Photo de groupe des participants au lancement devant la bannière FASTR">
+              <figcaption>Participants au lancement, issus des ministères fédéral et des États et des partenaires, hôtel Decale, Mogadiscio, 18 octobre 2026.</figcaption>
+            </figure>
+          </div>
+
+          <div class="sec" style="background:var(--m-tint)">
+            <span class="label">Plateforme</span>
+            <h2>La version 2 est en ligne</h2>
+            <p>Lancée le 6 octobre 2026, la version 2 facilite l'organisation de votre travail, le contrôle de qui voit quoi et le partage de vos résultats. Elle a fait l'objet de tests bêta avec des utilisateurs, des spécialistes des résultats et des super-utilisateurs, puis de webinaires de lancement en anglais et en français.</p>
+            <div class="feat">
+              <div><b>Produits</b>Le travail est désormais organisé en produits, qui remplacent les projets.</div>
+              <div><b>Portées</b>Les administrateurs d'instance peuvent limiter l'accès par région, module ou indicateur.</div>
+              <div><b>Rapports et présentations</b>De nouveaux thèmes, et la saisie de texte directement dans la plateforme.</div>
+              <div><b>Import des données</b>Un processus mis à jour pour importer et regrouper vos données.</div>
+            </div>
+            <p style="margin-top:16px">Nouveau sur la V2&nbsp;? Commencez par la présentation vidéo, et posez vos questions lors de la prochaine permanence.</p>
+            <p><a class="btn" href="https://fastr-analytics.org/fr/resources/videos/#lancement-de-la-plateforme-danalyse-fastr-v2">Voir la présentation</a></p>
+          </div>
+
+          <div class="sec">
+            <span class="label aq">Communauté</span>
+            <h2>Trois ateliers, 105 participants, 14 permanences</h2>
+            <p>L'Échange d'apprentissage multipays s'est réuni à Abuja, Dakar et Addis-Abeba, avec 105 participants au total. Utilisateurs nouveaux et expérimentés de FASTR ont travaillé sur les données de leur propre pays, et chaque équipe est repartie avec un rapport personnalisé sur les perturbations des services, réalisé grâce aux fonctionnalités d'analyse et de rapport assistées par l'IA de la plateforme, ainsi qu'une feuille de route pour la mise en œuvre de FASTR, l'analyse de routine et l'utilisation des données.</p>
+            <p><b>Prochainement&nbsp;:</b> R4D et le GFF organiseront une série de trois webinaires d'apprentissage entre pairs sur l'utilisation de FASTR pour éclairer la planification nationale, son intégration dans les processus de routine, ainsi que son institutionnalisation et sa mise à l'échelle dans les systèmes nationaux.</p>
+            <div class="card">
+              <div class="c"><div class="eyebrow">À ne pas manquer · R4D</div><b>How AI is helping countries analyze health data in hours, not weeks</b>
+                <p style="margin:6px 0 10px;font-size:13px;color:var(--m-ink-2)">Lors de l'atelier d'Abuja, les équipes de sept pays ont chacune produit un rapport sur les perturbations et l'utilisation des services en trois jours. Le Burkina Faso a depuis utilisé les rapports FASTR lors de son Forum national sur le financement de la santé.</p>
+                <a href="https://r4d.org/blog/how-ai-is-helping-countries-analyze-health-data-in-hours-not-weeks" style="font-weight:700;font-size:13px">Lire l'article (en anglais) →</a></div>
+            </div>
+            <p style="margin-top:16px">Les permanences se sont tenues sept fois dans chaque langue cette année, avec des démonstrations en direct et des questions-réponses, et se poursuivront en 2027. Les enregistrements, les résumés des séances et 32 tutoriels vidéo sont disponibles dans la <a href="https://fastr-analytics.org/fr/resources/videos">vidéothèque</a>.</p>
+          </div>
+          <div class="divider"></div>
+
+          <div class="sec">
+            <span class="label">Ressources et outils</span>
+            <ul class="links">
+              <li><a href="https://fastr-analytics.org/fr/">Documentation et méthodologie FASTR →</a></li>
+              <li><a href="https://fastr-analytics.org/fr/resources/videos">Enregistrements des permanences et tutoriels vidéo →</a></li>
+              <li><a href="https://data.gffportal.org/transform-2030/FASTR">Portail de données et répertoire de ressources du GFF →</a></li>
+            </ul>
+          </div>
+
+          <div class="ahead">
+            <div class="eyebrow">Perspectives</div>
+            <h2>Ce qui vous attend en 2027</h2>
+            <p>L'année prochaine, l'objectif est simple&nbsp;: plus de temps pour l'analyse, moins de temps à préparer les données.</p>
+            <ul>
+              <li><b>Les données HFA sur la plateforme.</b> Jusqu'ici, la plateforme portait sur les données SNIS de routine issues du DHIS2. Les données d'enquête FASTR d'évaluation des formations sanitaires (HFA) sont en cours d'intégration et de test&nbsp;: vous pourrez bientôt analyser les résultats HFA et les données de routine au même endroit, avec des définitions d'indicateurs standard qui garantissent la comparabilité entre pays et dans le temps.</li>
+              <li><b>Des données toujours à jour.</b> Des imports programmés et automatiques maintiendront vos données à jour, pour que vous puissiez vous concentrer sur la production de vos produits.</li>
+              <li><b>Des rapports programmés.</b> Une génération de rapports simplifiée, avec la possibilité de produire automatiquement des rapports réguliers.</li>
+              <li><b>Davantage d'échanges entre pays.</b> De nouvelles sessions d'échange d'apprentissage, pour que les équipes pays continuent d'apprendre les unes des autres.</li>
+            </ul>
+          </div>
+
+          <div class="contact">
+            <h2>Contactez-nous</h2>
+            <p style="margin:0">Nous serions ravis d'avoir de vos nouvelles. Écrivez à l'équipe FASTR à <a href="mailto:FASTR@worldbank.org">FASTR@worldbank.org</a>.</p>
+            <div class="ask">
+              <div><b>Partagez votre expérience</b>Vous pourriez figurer dans le prochain numéro.</div>
+              <div><b>Obtenez de l'aide</b>La plateforme, vos données, vos analyses.</div>
+              <div><b>Proposez des idées</b>Fonctionnalités, formations ou webinaires.</div>
+              <div><b>Donnez votre avis</b>C'est notre premier numéro&nbsp;: dites-nous ce qui fonctionne et ce qui ne fonctionne pas.</div>
+            </div>
+          </div>
+
+          <div class="thanks">
+            <div class="eyebrow">Remerciements</div>
+            <p>FASTR est une initiative du Mécanisme de financement mondial pour les femmes, les enfants et les adolescents (GFF), hébergé par la Banque mondiale. Nous remercions nos partenaires Useful Data et Results for Development (R4D) pour leur collaboration et leur soutien, ainsi que les ministères de la Santé et les équipes pays qui rendent ce travail possible.</p>
+          </div>
+
+          <div class="foot">
+            <img src="/newsletter/2026-q4/img/logoWhite.png" alt="FASTR">
+            <div class="gff-logo"><img src="/newsletter/2026-q4/img/gff_wb_white_fr.png" alt="Mécanisme de financement mondial, soutenu par le Groupe de la Banque mondiale"></div>
+          </div>
+        </div>
+      </div>
+</main>
+</body>
+</html>
