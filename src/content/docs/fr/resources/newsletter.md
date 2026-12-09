@@ -10,5 +10,3 @@ FASTR Pulse est le bulletin de FASTR. Chaque numéro rassemble des nouvelles des
 ## Numéros
 
 - [Numéro 1 - T4 2026](/fr/newsletter/2026-q4/) - la version 2 de la plateforme, l'analyse du financement basé sur la performance en République centrafricaine, le lancement de la plateforme en Somalie et ce qui vous attend en 2027. Également disponible [en anglais](/newsletter/2026-q4/).
-
-Pour proposer un sujet pour un prochain numéro, écrivez à l'équipe FASTR à [FASTR@worldbank.org](mailto:FASTR@worldbank.org).

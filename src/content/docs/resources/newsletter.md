@@ -10,5 +10,3 @@ FASTR Pulse is the FASTR newsletter. Each issue brings together news from countr
 ## Issues
 
 - [Issue 1 - Q4 2026](/newsletter/2026-q4/) - Version 2 of the platform, the Central African Republic's analysis of performance-based financing, Somalia's platform launch, and what's coming in 2027. Also available [in French](/fr/newsletter/2026-q4/).
-
-To suggest a story for a future issue, email the FASTR team at [FASTR@worldbank.org](mailto:FASTR@worldbank.org).
