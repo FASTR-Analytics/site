@@ -66,7 +66,7 @@ Backbones are created by administrators using **New report backbone** in the sty
 
 Open the AI assistant with the **AI** button on the right edge of the screen. In a report it can answer questions about the content, rewrite a section, edit wording, and add or replace visualizations. Select some text first and it works on just that part.
 
-Changes to the text are shown as a proposal first - click **Accept** to apply them or **Reject** to discard them. Asked to write a report from scratch, the assistant works through a brief, then shows the proposed sections on a card for you to approve or adjust, then shows the full plan on a card for you to approve before drafting. When a report backbone is applied, the AI writes to its house style automatically. The AI can also change the report's look - its theme, colours, typefaces, and heading style - through the **set look** capability; it proposes the change and you choose **Keep** or **Discard** without leaving the editor. See [AI assistant](/user-guide/ai-assistant/).
+Changes to the text are shown as a proposal first - click **Accept** to apply them or **Reject** to discard them. Asked to write a report from scratch, the assistant works through a brief, then shows the proposed sections on a card for you to approve or adjust, then shows the full plan on a card for you to approve before drafting. When a report backbone is applied, the AI writes to its house style automatically. The AI can also change the report's look - its theme, colours, typefaces, and heading style - and proposes the change in the chat for you to **Accept** or **Decline**. When you attach a PDF to the conversation and ask for a report like it, the assistant reads the example's style and proposes it in the chat for you to accept before applying it. See [AI assistant](/user-guide/ai-assistant/).
 
 ## Downloading and sharing
 <!-- help#report-export -->
@@ -77,7 +77,7 @@ Choose **File** > **Download…** and pick a format:
 - **Word (.docx)** - a plain, editable document for colleagues who need to edit or comment. Covers, tiles, and other widgets become the text they contain.
 - **HTML file (.html)** - a single self-contained web page.
 
-**File** > **Email this file…** sends the report to colleagues as a PDF attachment. **Make a copy…** creates your own copy. People with view access see the report read-only, with a File menu for downloading, emailing, and copying.
+**File** > **Email this file…** sends the report to colleagues as a PDF attachment, with the same pages as in the editor. **Make a copy…** creates your own copy. People with view access see the report read-only, with a File menu for downloading, emailing, and copying.
 
 ![Download report dialog](/images/reports-download-en.png)
 

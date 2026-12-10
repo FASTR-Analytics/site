@@ -19,10 +19,10 @@ One conversation follows you as you move around - the assistant knows which page
 ## What it can do
 <!-- help#ai-ask -->
 
-On any page, the assistant can answer questions, read FASTR methodology and reference documents, and look up metrics and data from the results package in view. What else it can do depends on where you are:
+On any page, the assistant can answer questions, read FASTR methodology and reference documents, and look up metrics and data from the results package in view. It can also explain how to do things yourself in the app - ask "how do I change the chart type?" or "where is the footer setting?" and it will give you step-by-step instructions naming the exact menus and buttons to use. What else it can do depends on where you are:
 
 - **In a slide deck**, it can read and create slides, edit text and layouts, add visualizations, and change deck settings such as logos and footers. It can look at slides as images to judge whether they read well.
-- **In a report**, it can rewrite sections, edit wording, and add or replace visualizations. When writing a new report, it shows proposed sections on a card for you to approve, then the full plan on a card before drafting. It can also change the report's look - theme, colours, typefaces, and heading style - and shows the result for you to **Keep** or **Discard**. When you attach a PDF to the conversation and ask for a report like it, the assistant reads the example's style and proposes it as the report's own. Proposed text changes are shown for you to **Accept** or **Reject**.
+- **In a report**, it can rewrite sections, edit wording, and add or replace visualizations. When writing a new report, it shows proposed sections on a card for you to approve, then the full plan on a card before drafting. It can also change the report's look - theme, colours, typefaces, and heading style - and proposes the change in the chat for you to **Accept** or **Decline**. When you attach a PDF to the conversation and ask for a report like it, the assistant reads the example's style and proposes it in the chat for you to accept before applying it. Proposed text changes are shown for you to **Accept** or **Reject**.
 - **In a visualization editor**, it can change the visualization's settings for you.
 - **On the Explore page and results package pages**, it can read and explain the results, and draft slides to add to a deck later.
 
@@ -43,7 +43,7 @@ To keep a prompt you've written, use **Save to prompt library** on any message y
 
 The **⋮** menu also lets you start a **New conversation**, **Switch conversation** to an earlier one, or **Delete conversation**. Conversations are saved in your browser.
 
-To have the assistant consider a document, choose **Include file** and upload a PDF or pick one from your assets. When you attach a PDF report and ask the AI to write a similar one, it reads the example's layout, style, and structure and proposes them as the new report's own house style.
+To have the assistant consider a document, choose **Include file** and upload a PDF or pick one from your assets. When you attach a PDF report and ask the AI to write a similar one, it reads the example's layout, style, and structure and proposes them in the chat as the new report's own house style.
 
 The chat can only be open in one browser tab at a time. If you open FASTR in a second tab, click **Use it here** to move the chat to that tab.
 

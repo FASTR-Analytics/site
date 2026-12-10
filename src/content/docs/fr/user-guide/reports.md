@@ -66,7 +66,7 @@ Les ossatures sont créées par les administrateurs via **Nouvelle ossature de r
 
 Ouvrez l'assistant IA avec le bouton **IA** sur le bord droit de l'écran. Dans un rapport, il peut répondre à des questions sur le contenu, réécrire une section, modifier la formulation, et ajouter ou remplacer des visualisations. Sélectionnez d'abord du texte pour qu'il ne travaille que sur cette partie.
 
-Les modifications du texte sont d'abord présentées sous forme de proposition - cliquez sur **Accepter** pour les appliquer ou sur **Rejeter** pour les écarter. Lorsqu'on lui demande de rédiger un rapport à partir de zéro, l'assistant établit d'abord un bref résumé, puis présente les sections proposées sur une carte pour que vous les approuviez ou les ajustiez, puis présente le plan complet sur une carte pour que vous l'approuviez avant de rédiger. Lorsqu'une ossature de rapport est appliquée, l'IA rédige automatiquement selon son style maison. L'IA peut également modifier l'apparence du rapport - son thème, ses couleurs, ses polices et le style de ses titres - via la fonctionnalité de **changement de style** ; elle propose la modification et vous choisissez **Garder** ou **Annuler** sans quitter l'éditeur. Voir [Assistant IA](/fr/user-guide/ai-assistant/).
+Les modifications du texte sont d'abord présentées sous forme de proposition - cliquez sur **Accepter** pour les appliquer ou sur **Rejeter** pour les écarter. Lorsqu'on lui demande de rédiger un rapport à partir de zéro, l'assistant établit d'abord un bref résumé, puis présente les sections proposées sur une carte pour que vous les approuviez ou les ajustiez, puis présente le plan complet sur une carte pour que vous l'approuviez avant de rédiger. Lorsqu'une ossature de rapport est appliquée, l'IA rédige automatiquement selon son style maison. L'IA peut également modifier l'apparence du rapport - son thème, ses couleurs, ses polices et le style de ses titres - et propose la modification dans le chat pour que vous l'**Acceptiez** ou la **Refusiez**. Lorsque vous joignez un PDF à la conversation et demandez un rapport similaire, l'assistant lit le style de l'exemple et le propose dans le chat pour que vous l'acceptiez avant de l'appliquer. Voir [Assistant IA](/fr/user-guide/ai-assistant/).
 
 ## Téléchargement et partage
 <!-- help#report-export -->
@@ -77,7 +77,7 @@ Choisissez **Fichier** > **Télécharger…** et sélectionnez un format :
 - **Word (.docx)** - un document simple et modifiable pour les collègues qui doivent le modifier ou le commenter. Les couvertures, tuiles et autres widgets sont remplacés par le texte qu'ils contiennent.
 - **Fichier HTML (.html)** - une page web unique et autonome.
 
-**Fichier** > **Envoyer par email…** envoie le rapport à des collègues en pièce jointe au format PDF. **Créer une copie…** crée votre propre copie. Les personnes disposant d'un accès en lecture voient le rapport en lecture seule, avec un menu Fichier pour le télécharger, l'envoyer par e-mail et le copier.
+**Fichier** > **Envoyer par email…** envoie le rapport à des collègues en pièce jointe au format PDF, avec les mêmes pages que dans l'éditeur. **Créer une copie…** crée votre propre copie. Les personnes disposant d'un accès en lecture voient le rapport en lecture seule, avec un menu Fichier pour le télécharger, l'envoyer par e-mail et le copier.
 
 ![Boîte de dialogue Télécharger le rapport](/images/reports-download-fr.png)
 
