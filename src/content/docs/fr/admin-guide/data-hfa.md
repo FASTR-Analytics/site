@@ -103,6 +103,12 @@ Si aucun point temporel n'existe encore, la page des points temporels affiche un
 
 ![Points temporels HFA](/images/hfa-timepoints-fr.png)
 
+## Télécharger les données HFA
+
+Lorsque le jeu de données HFA contient des données, un bouton **Télécharger** apparaît dans la barre d'en-tête **Données HFA**. Cliquez dessus pour télécharger l'ensemble du jeu de données au format CSV, avec les colonnes identifiant d'établissement, point temporel, identifiant de variable et valeur. Cela nécessite l'autorisation **Voir les données**.
+
+Pour télécharger le dictionnaire des variables HFA — la liste des variables de l'enquête avec leurs libellés, types et libellés de valeurs — ouvrez la page **Données HFA** et cliquez sur le bouton **Télécharger** dans la barre d'outils de l'onglet des variables.
+
 ## Supprimer des données HFA
 
 Ouvrez **Données HFA** et cliquez sur **Supprimer les données** dans la barre d'en-tête pour retirer des données du jeu de données. Sélectionnez si vous souhaitez supprimer les données de tous les points temporels ou d'un point temporel spécifique à l'aide du groupe de boutons radio. Une fois votre sélection effectuée, un champ de confirmation s'affiche — saisissez la phrase de confirmation indiquée et cliquez sur **Supprimer** pour procéder. La suppression est irréversible.

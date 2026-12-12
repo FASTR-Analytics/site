@@ -23,7 +23,7 @@ Le sélecteur d'indicateurs en haut filtre à la fois le graphique linéaire et 
 
 L'onglet Registre affiche le registre des importations par indicateur. Chaque ligne couvre un identifiant de données sur la fenêtre de périodes du jeu de données, avec des colonnes pour l'identifiant de l'indicateur, le libellé, l'identifiant DHIS2 (pour les indicateurs de type élément DHIS2), les mois avec données, la dernière importation, les mois en échec et les valeurs ignorées. Cliquez sur une ligne pour ouvrir le détail mensuel et accéder aux actions de réimportation et de réessai.
 
-Pour les utilisateurs disposant de l'autorisation **Configurer les données**, la barre d'en-tête affiche un bouton **Importations**, un badge **Importation en cours** lorsqu'une importation est active, et **Supprimer les données**.
+Pour les utilisateurs disposant de l'autorisation **Configurer les données**, la barre d'en-tête affiche un bouton **Importations**, un badge **Importation en cours** lorsqu'une importation est active, et **Supprimer les données**. Lorsque le jeu de données contient des données, un bouton **Télécharger** apparaît également dans la barre d'en-tête — cliquez dessus pour télécharger l'ensemble du jeu de données au format CSV, avec les colonnes identifiant d'établissement, identifiant commun de l'indicateur, période et valeur.
 
 ## Méthodes d'importation
 

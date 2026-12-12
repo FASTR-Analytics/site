@@ -103,6 +103,12 @@ If no time points exist yet, the time points page shows a message inviting you t
 
 ![HFA Timepoints](/images/hfa-timepoints-en.png)
 
+## Downloading HFA data
+
+When the HFA dataset has data, a **Download** button appears in the **HFA Data** heading bar. Click it to download the full dataset as a CSV file containing facility ID, time point, variable ID, and value columns. This requires the **View data** permission.
+
+To download the HFA variables dictionary — the list of survey variables with their labels, types, and value labels — open the **HFA Data** page and click the **Download** button in the variables tab toolbar.
+
 ## Deleting HFA data
 
 Open **HFA Data** and click **Delete data** in the heading bar to remove data from the dataset. Select whether to delete data for all time points or for a specific time point using the radio group. Once you have made a selection, a confirmation field appears — type the confirmation phrase shown and click **Delete** to proceed. Deleting is irreversible.

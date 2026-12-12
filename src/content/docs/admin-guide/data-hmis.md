@@ -23,7 +23,7 @@ The indicator selector at the top filters both the line graph and the heat map.
 
 The Ledger tab shows the import ledger pivoted by indicator. Each row covers one data id across the dataset's period window, with columns for the indicator ID, label, DHIS2 id (for DHIS2 element indicators), months with data, latest import, failed months, and skipped values. Click any row to open the per-month detail and access the re-import and retry actions.
 
-For users with the **Configure data** permission, the heading bar shows an **Imports** button, an **Import running** badge when an import is active, and **Delete data**.
+For users with the **Configure data** permission, the heading bar shows an **Imports** button, an **Import running** badge when an import is active, and **Delete data**. When the dataset has data, a **Download** button also appears in the heading bar — click it to download the full dataset as a CSV file containing facility ID, indicator common ID, period, and count columns.
 
 ## Import methods
 
