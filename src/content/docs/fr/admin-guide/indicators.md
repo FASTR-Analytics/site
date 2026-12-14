@@ -100,7 +100,9 @@ Chaque indicateur HFA nécessite un code d'indicateur spécifiant comment extrai
 
 Le langage de code des indicateurs prend en charge les opérateurs de comparaison (`==`, `!=`, `<`, `>`, `<=`, `>=`), les opérateurs logiques (`AND`, `OR`, `NOT`, et leurs équivalents symboliques `&`, `|`, `!`), le test de liste `x IN (1, 2, 3)` (nié sous la forme `x NOT IN (1, 2, 3)`), l'arithmétique (`+`, `-`, `*`, `/`) et les nombres. Il n'y a pas de fonctions. Écrivez un indice ou une moyenne sous forme arithmétique, par exemple `(a + b + c) / 3`.
 
-Les valeurs texte doivent être entre guillemets (p. ex. `SH_03 == "c"`) ; les valeurs numériques s'écrivent sans guillemets (p. ex. `SH_03A == 1`). Comparez toujours une variable codée à son code numérique plutôt qu'à un libellé entre guillemets — `q5 == 1`, et non `q5 == "yes"`. Utilisez uniquement les opérateurs pris en charge indiqués dans l'éditeur de code.
+Les valeurs texte doivent être entre guillemets (p. ex. `sh_03 == "c"`) ; les valeurs numériques s'écrivent sans guillemets (p. ex. `sh_03a == 1`). Comparez toujours une variable codée à son code numérique plutôt qu'à un libellé entre guillemets — `q5 == 1`, et non `q5 == "yes"`. Utilisez uniquement les opérateurs pris en charge indiqués dans l'éditeur de code.
+
+Les noms de variables dans le code des indicateurs sont toujours en minuscules. Lorsque vous enregistrez du code contenant des lettres majuscules dans un nom de variable, FASTR les convertit automatiquement en minuscules avant de les stocker — ainsi `Q1 == 1` est stocké et affiché sous la forme `q1 == 1`. Les valeurs texte entre guillemets ne sont jamais modifiées.
 
 L'éditeur de code indique quelles variables d'enquête sont disponibles dans votre jeu de données à chaque point temporel. FASTR valide la syntaxe et signale les variables inconnues comme des erreurs. Il vérifie également si le type de résultat de votre code correspond au type déclaré de l'indicateur.
 
@@ -134,7 +136,7 @@ Les constats peuvent être écartés individuellement depuis l'éditeur de code 
 
 ### Cohérence du code
 
-Lorsqu'un indicateur s'applique à plusieurs points temporels, FASTR vérifie si le code d'extraction est cohérent. Utilisez **Tout revalider** après avoir effectué des modifications.
+Lorsqu'un indicateur s'applique à plusieurs points temporels, FASTR vérifie si le code d'extraction est cohérent. La cohérence est vérifiée après la mise en minuscules des noms, de sorte que du code identique à la casse des noms de variables près est considéré comme cohérent. Utilisez **Tout revalider** après avoir effectué des modifications.
 
 La liste des indicateurs affiche un résumé de l'état du code : **prêt** (aucune erreur), **type incohérent** et **erreur**. Les boutons **Tout revalider**, **Vérifier les variables inutilisées** et **Importer Excel** sont désactivés lorsqu'aucun point temporel HFA n'est encore défini, car ces actions dépendent du dictionnaire de données de l'enquête. Ajoutez un point temporel depuis **Enquêtes FOSA → Points temporels** pour les activer. Le bouton **Télécharger** de la barre d'outils enregistre les indicateurs dans un fichier Excel et est également désactivé tant qu'aucun point temporel n'existe.
 

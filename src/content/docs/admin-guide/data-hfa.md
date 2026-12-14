@@ -125,9 +125,13 @@ FASTR extracts survey structure from your XLSForm to provide meaningful labels t
 
 FASTR matches CSV column headers to XLSForm question IDs case-insensitively. An ODK group path like `section_a/SERV_08B` is matched on its last segment, so the path matches the question `serv_08b`. If two CSV columns match the same question — for example `serv_08b` and `SERV_08B` both present — the import stops with an error naming both columns.
 
-For "select_multiple" questions, FASTR automatically expands each choice into a separate binary variable.
+Variable IDs are always stored in lowercase. FASTR lowercases the question ID (and, for `select_multiple` questions, the `{question}_{choice}` combination) when writing to the data dictionary and dataset. This means indicator code can always reference variables in lowercase, regardless of how questions were named in the XLSForm.
 
-Certain question IDs are reserved and cannot be used as survey question IDs. Reserved names are the keywords used in indicator code (`AND`, `OR`, `NOT`, `IN`), the function names `abs`, `coalesce` and `nullif`, names that already have a fixed meaning in the analysis (such as `TRUE`, `NA` and `if`), and columns the analysis script generates. If your XLSForm contains a reserved question ID, rename the question in the XLSForm and its column in the CSV before importing.
+For `select_multiple` questions, FASTR automatically expands each choice into a separate binary variable. The choice codes that cells are matched against keep the XLSForm's original case, but the resulting variable IDs are lowercased.
+
+If two question IDs in the same form would produce the same lowercase variable ID — for example `Q1` and `q1` — the import stops immediately with an error naming both columns. Similarly, if two choices of a `select_multiple` question differ only in case, the import stops and names both choices.
+
+Certain variable IDs are reserved and cannot be used as survey question IDs. Reserved names are the keywords used in indicator code (`and`, `or`, `not`, `in`), the function names `abs`, `coalesce` and `nullif`, R language keywords (such as `if`, `else`, `for`, `while`, `function`), and columns the analysis script generates (such as `weight`, `time_point`, `facility_id`). If your XLSForm contains a question whose lowercased ID is reserved, rename the question in the XLSForm and its column in the CSV before importing.
 
 ## HFA facility sampling weights
 

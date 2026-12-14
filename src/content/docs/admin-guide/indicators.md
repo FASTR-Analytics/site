@@ -102,7 +102,9 @@ Each HFA indicator requires indicator code specifying how to extract its value f
 
 The indicator code language supports comparison operators (`==`, `!=`, `<`, `>`, `<=`, `>=`), logical operators (`AND`, `OR`, `NOT`, and their symbol equivalents `&`, `|`, `!`), the list test `x IN (1, 2, 3)` (negated as `x NOT IN (1, 2, 3)`), arithmetic (`+`, `-`, `*`, `/`), and numbers. There are no functions. Write an index or average as arithmetic, for example `(a + b + c) / 3`.
 
-Text values must be in quotation marks (e.g. `SH_03 == "c"`); numeric values are written without quotation marks (e.g. `SH_03A == 1`). Always compare a coded variable to its numeric code rather than a quoted label — `q5 == 1`, not `q5 == "yes"`. Use only the supported operators listed in the code editor.
+Text values must be in quotation marks (e.g. `sh_03 == "c"`); numeric values are written without quotation marks (e.g. `sh_03a == 1`). Always compare a coded variable to its numeric code rather than a quoted label — `q5 == 1`, not `q5 == "yes"`. Use only the supported operators listed in the code editor.
+
+Variable names in indicator code are always lowercase. When you save code that contains uppercase letters in a variable name, FASTR automatically lowercases those names before storing — so `Q1 == 1` is stored and displayed as `q1 == 1`. Quoted text values are never changed.
 
 The code editor shows which survey variables are available in your dataset at each time point, identified by their variable ID. If survey structure changed between assessments, you can write different code for different time points. FASTR validates syntax and flags unknown variables as errors. It also checks whether your code's result type matches the indicator's declared type — for example, a binary indicator whose code is purely arithmetic will show a type mismatch warning.
 
@@ -141,6 +143,8 @@ Findings can be dismissed individually from within the code editor: click **Dism
 ### Code consistency
 
 When an indicator applies to multiple time points, FASTR tracks whether extraction code is consistent. Inconsistent code may be intentional (survey questions change between rounds), but it's worth reviewing. Use **Revalidate all** after making changes to refresh validation across all indicators.
+
+Consistency is checked after names are lowercased, so code that is identical except for the case of variable names is treated as consistent.
 
 The indicator list shows a summary of code status: **ready** (no errors), **type mismatch** (the code's result type does not match the indicator's declared type), and **error** (syntax or unknown-variable errors). The **Revalidate all**, **Check unused variables**, and **Import Excel** buttons are disabled when no HFA time points have been defined yet, because those actions depend on the survey data dictionary. Add a time point from **HFA → Time points** to enable them. The **Download** button in the toolbar saves the indicators as an Excel file and is also disabled until a time point exists.
 

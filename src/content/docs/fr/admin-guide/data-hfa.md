@@ -125,9 +125,13 @@ FASTR extrait la structure de l'enquête à partir de votre XLSForm afin de four
 
 FASTR fait correspondre les en-têtes de colonnes CSV aux identifiants de questions XLSForm sans tenir compte de la casse. Un chemin de groupe ODK comme `section_a/SERV_08B` est mis en correspondance sur son dernier segment. Si deux colonnes CSV correspondent à la même question, l'importation s'arrête avec une erreur.
 
-Pour les questions « select_multiple », FASTR décompose automatiquement chaque choix en une variable binaire distincte.
+Les identifiants de variables sont toujours stockés en minuscules. FASTR convertit en minuscules l'identifiant de question (et, pour les questions `select_multiple`, la combinaison `{question}_{choix}`) lors de l'écriture dans le dictionnaire de données et le jeu de données. Ainsi, le code des indicateurs peut toujours référencer les variables en minuscules, quelle que soit la casse utilisée dans le XLSForm.
 
-Certains identifiants de questions sont réservés et ne peuvent pas être utilisés. Les noms réservés sont les mots-clés du code des indicateurs (`AND`, `OR`, `NOT`, `IN`), les noms de fonctions `abs`, `coalesce` et `nullif`, les noms qui ont déjà une signification fixe dans l'analyse (comme `TRUE`, `NA` et `if`), et les colonnes générées par le script d'analyse. Si votre XLSForm contient un identifiant réservé, renommez la question dans le XLSForm et sa colonne dans le CSV avant d'importer.
+Pour les questions `select_multiple`, FASTR décompose automatiquement chaque choix en une variable binaire distincte. Les codes de choix auxquels les cellules sont comparées conservent la casse du XLSForm, mais les identifiants de variables résultants sont en minuscules.
+
+Si deux identifiants de questions du même formulaire produiraient le même identifiant de variable en minuscules — par exemple `Q1` et `q1` — l'importation s'arrête immédiatement avec une erreur indiquant les deux colonnes. De même, si deux choix d'une question `select_multiple` ne diffèrent que par leur casse, l'importation s'arrête et indique les deux choix.
+
+Certains identifiants de variables sont réservés et ne peuvent pas être utilisés comme identifiants de questions d'enquête. Les noms réservés sont les mots-clés du code des indicateurs (`and`, `or`, `not`, `in`), les noms de fonctions `abs`, `coalesce` et `nullif`, les mots-clés du langage R (comme `if`, `else`, `for`, `while`, `function`) et les colonnes générées par le script d'analyse (comme `weight`, `time_point`, `facility_id`). Si votre XLSForm contient une question dont l'identifiant converti en minuscules est réservé, renommez la question dans le XLSForm et sa colonne dans le CSV avant d'importer.
 
 ## Pondérations d'échantillonnage des établissements HFA
 
