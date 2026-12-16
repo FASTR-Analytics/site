@@ -62,46 +62,15 @@ Regardless of the entry point, FASTR enables countries to monitor service contin
 
 FASTR outputs — whether DQA scores, service use trends, or coverage estimates — are starting points, not endpoints. Each output triggers a cycle of investigation and action: findings raise questions, questions prompt investigation, investigation yields context, and context informs decisions. FASTR provides the evidence; stakeholders provide the context, judgement, and action.
 
-## Acronyms and abbreviations
-
-| Acronym | Definition |
-|---------|------------|
-| | ***Programs & organizations*** |
-| **DHS** | The Demographic and Health Surveys (DHS) Program |
-| **FASTR** | Frequent Assessments and System Tools for Resilience |
-| **GFF** | Global Financing Facility |
-| **MICS** | Multiple Indicator Cluster Surveys |
-| **MoH** | Ministry of Health |
-| **UN** | United Nations |
-| | ***Data systems & sources*** |
-| **DHIS2** | DHIS2 (also spelled DHIS 2, formerly District Health Information Software) |
-| **HMIS** | Health Management Information System |
-| **WPP** | World Population Prospects |
-| | ***Health indicators & services*** |
-| **ANC** | Antenatal Care |
-| **BCG** | Bacillus Calmette-Guérin (tuberculosis vaccine) |
-| **MCV** | Measles-Containing Vaccine |
-| **OPD** | Outpatient Department |
-| **Penta** | Pentavalent vaccine (diphtheria, tetanus, pertussis, hepatitis B, Haemophilus influenzae type b) |
-| **PHC** | Primary Healthcare |
-| **RMNCAH-N** | Reproductive, Maternal, Newborn, Child, and Adolescent Health and Nutrition |
-| **SBA** | Skilled Birth Attendant |
-| | ***Technical & statistical terms*** |
-| **DQA** | Data Quality Assessment |
-| **MAD** | Median Absolute Deviation |
-| | ***Geographic*** |
-| **LMIC** | Low- and Middle-Income Country |
-| **SSA** | Sub-Saharan Africa |
-
 ## Use of routine health management information system data in LMICs
 
 Health-facility data collected through routine HMIS constitute a primary data source for assessing the performance of the health sector. HMIS data are widely used for a variety of purposes including health sector reviews, planning and resource allocation, program monitoring, health care quality improvement, and reporting purposes. Ministries of Health in low- and middle-income countries (LMICs) are striving to ensure equitable access to quality health services and care towards attaining universal health coverage and other national strategies. The efforts can be more successful if decision making at all levels of the sector are well informed by timely, reliable, and comprehensive data gathered through a well-established health information system. Sound decisions are based on sound data; therefore, it is essential to ensure that the data are of good quality.
 
-Poor-quality data impact various levels of the health system in different ways. For program managers, inaccurate data can lead to poor decisions that harm the program's operations and, ultimately, the population's health. At the planning level, poor-quality data can distort evidence of progress towards health-sector goals and hinder annual planning processes by providing misleading results. Additionally, when determining investments in the health sector, poor-quality data can lead to poor targeting of resources. Despite HMIS data being crucial for robust health systems, studies in Sub-Saharan Africa (SSA) have reported challenges with data quality, including issues with completeness, timeliness, accuracy, and consistency (AbouZahr & Boerma, 2005; Mavimbe et al., 2005; Sychareun et al., 2014; Mutale et al., 2013; Amoakoh-Coleman et al., 2015; Gimbel et al., 2011; Teklegiorgis et al., 2016; Rowe, 2009; Belay & Lippeveld, 2013; Moukénet et al., 2021). These concerns about the quality of routine information have undermined its use in decision-making within the health sector (Mutale et al., 2013; Belay & Lippeveld, 2013; Xiao et al., 2017; O'Hagan et al., 2017; Chen et al., 2014; Glèlè Ahanhanzo et al., 2014; Bhattacharya et al., 2019; Nshimyiryo et al., 2020; Ouedraogo et al., 2019; Endriyas et al., 2019; Mwangu, 2005; Rowe et al., 2009). However, in recent years, countries have made substantial improvements in HMIS data quality which has been reinforced by a system of data quality assessment, data quality improvement, and data use for evidence-based decision making (Nisingizwe et al., 2014; Wagenaar et al., 2015; Mphatswe et al., 2012).
+Poor-quality data impact various levels of the health system in different ways. For program managers, inaccurate data can lead to poor decisions that harm the program's operations and, ultimately, the population's health. At the planning level, poor-quality data can distort evidence of progress towards health-sector goals and hinder annual planning processes by providing misleading results. Additionally, when determining investments in the health sector, poor-quality data can lead to poor targeting of resources. Despite HMIS data being crucial for robust health systems, studies in Sub-Saharan Africa (SSA) have reported challenges with data quality, including issues with completeness, timeliness, accuracy, and consistency (AbouZahr & Boerma, 2005; Mavimbe et al., 2005; Sychareun et al., 2014; Mutale et al., 2013; Amoakoh-Coleman et al., 2015; Gimbel et al., 2011; Teklegiorgis et al., 2016; Rowe, 2009; Belay & Lippeveld, 2013; Moukénet et al., 2021). These concerns about the quality of routine information have undermined its use in decision-making within the health sector (Mutale et al., 2013; Belay & Lippeveld, 2013; Xiao et al., 2017; O'Hagan et al., 2017; Chen et al., 2014; Glèlè Ahanhanzo et al., 2014; Bhattacharya et al., 2019; Nshimyiryo et al., 2020; Ouedraogo et al., 2019; Endriyas et al., 2019; Mwangu, 2005; Rowe et al., 2009). However, in recent years, countries have made substantial improvements in HMIS data quality which has been reinforced by a system of data quality assessment, data quality improvement, and data use for evidence-based decision making (Nisingizwe et al., 2014; Wagenaar et al., 2016; Mphatswe et al., 2012).
 
 ## Defining data quality
 
-Defining data quality is complex, and while there is no one single definition of data quality, there are four dimensions most frequently used to describe it: completeness, timeliness, consistency, and accuracy (World Health Organization, 2017).
+Defining data quality is complex, and while there is no one single definition of data quality, there are four dimensions most frequently used to describe it: completeness, timeliness, consistency, and accuracy (World Health Organization, 2022).
 
 ### Data quality dimensions and assessment
 
@@ -153,17 +122,48 @@ This methodology documentation describes the complete FASTR approach to routine 
 
 - [**Identify questions & indicators**](01_identify_questions_indicators) - Defining priority questions and selecting core indicators for FASTR implementation
 - [**Data extraction**](02_data_extraction) - Extracting and preparing HMIS data from DHIS2 for analysis
-- [**The FASTR data analytics platform**](03_fastr_analytics_platform) - Using the platform for automated analysis and visualization
+- [**The FASTR data analytics platform**](https://fastr-analytics.org/user-guide/) - Using the platform for automated analysis and visualization (user guide)
 
 ### Analytics modules (FASTR platform)
 
-The FASTR analytics platform includes six automated modules:
+The FASTR analytics platform includes six automated modules, described in five chapters:
 
 - [**Data quality assessment**](04_data_quality_assessment) - In the platform: Data quality assessment. Assessment of HMIS data quality through completeness, outlier detection, and consistency metrics
 - [**Data quality adjustment**](05_data_quality_adjustment) - In the platform: Data quality adjustments. Techniques for improving data accuracy by adjusting for outliers and incomplete reporting
-- [**Service utilization analysis**](06a_service_utilization) - Service volumes over time: year-over-year and quarter-on-quarter change, and the effect of data quality adjustments
+- [**Service utilization analysis**](06a_service_utilization) - In the platform: Service utilization. Service volumes and calculated indicators over time, with quarter-on-quarter and year-over-year change
 - [**Disruption detection**](06b_disruption_detection) - In the platform: Disruption detection. Two-part Bayesian model that flags real changes in service delivery among reporting facilities, separately from reporting gaps
 - [**Coverage estimates**](06c_coverage_estimates) - In the platform: Coverage denominators (Part 1) and Coverage estimates (Part 2). Methods for estimating service coverage and comparing trends to country targets
+
+## Acronyms and abbreviations
+
+| Acronym | Definition |
+|---------|------------|
+| | ***Programs & organizations*** |
+| **DHS** | The Demographic and Health Surveys (DHS) Program |
+| **FASTR** | Frequent Assessments and System Tools for Resilience |
+| **GFF** | Global Financing Facility |
+| **MICS** | Multiple Indicator Cluster Surveys |
+| **MoH** | Ministry of Health |
+| **UN** | United Nations |
+| | ***Data systems & sources*** |
+| **DHIS2** | DHIS2 (also spelled DHIS 2, formerly District Health Information Software) |
+| **HMIS** | Health Management Information System |
+| **WPP** | World Population Prospects |
+| | ***Health indicators & services*** |
+| **ANC** | Antenatal Care |
+| **BCG** | Bacillus Calmette-Guérin (tuberculosis vaccine) |
+| **MCV** | Measles-Containing Vaccine |
+| **OPD** | Outpatient Department |
+| **Penta** | Pentavalent vaccine (diphtheria, tetanus, pertussis, hepatitis B, Haemophilus influenzae type b) |
+| **PHC** | Primary health care |
+| **RMNCAH-N** | Reproductive, Maternal, Newborn, Child, and Adolescent Health and Nutrition |
+| **SBA** | Skilled Birth Attendant |
+| | ***Technical & statistical terms*** |
+| **DQA** | Data Quality Assessment |
+| **MAD** | Median Absolute Deviation |
+| | ***Geographic*** |
+| **LMIC** | Low- and Middle-Income Country |
+| **SSA** | Sub-Saharan Africa |
 
 <!--
 ////////////////////////////////////////////////////////////////////
@@ -198,7 +198,7 @@ The FASTR analytics platform includes six automated modules:
 - Belay, H., & Lippeveld, T. (2013). Inventory of PRISM framework and tools: application of PRISM tools and interventions for strengthening routine health information system performance. *MEASURE Evaluation, Carolina Population Center*, Chapel Hill, NC. https://www.measureevaluation.org/resources/publications/wp-13-138/at_download/document
 - Bhattacharya, A. A., et al. (2019). Quality of routine facility data for monitoring priority maternal and newborn indicators in DHIS2: A case study from Gombe State, Nigeria. *PLoS ONE*, 14(1), e0211265. doi:10.1371/journal.pone.0211265
 - Chen, H., Hailey, D., Wang, N., & Yu, P. (2014). A review of data quality assessment methods for public health information systems. *International Journal of Environmental Research and Public Health*, 11(5), 5170–5207. doi:10.3390/ijerph110505170
-- Endriyas, M., et al. (2019). Understanding performance data: health management information system data accuracy in Southern Nations Nationalities and People's Region, Ethiopia. *BMC Health Services Research*, 19, 1–6. doi:10.1186/s12913-019-3991-7
+- Endriyas, M., et al. (2019). Understanding performance data: health management information system data accuracy in Southern Nations Nationalities and People's Region, Ethiopia. *BMC Health Services Research*, 19, 175. doi:10.1186/s12913-019-3991-7
 - Gimbel, S., et al. (2011). An assessment of routine primary care health information system data quality in Sofala Province, Mozambique. *Population Health Metrics*, 9, 12. doi:10.1186/1478-7954-9-12
 - Glèlè Ahanhanzo, Y., Ouedraogo, L. T., Kpozèhouen, A., Coppieters, Y., Makoutodé, M., & Wilmet-Dramaix, M. (2014). Factors associated with data quality in the routine health information system of Benin. *Archives of Public Health*, 72(1), 25. doi:10.1186/2049-3258-72-25
 - Mavimbe, J. C., Braa, J., & Bjune, G. (2005). Assessing immunization data quality from routine reports in Mozambique. *BMC Public Health*, 5, 108. doi:10.1186/1471-2458-5-108
@@ -210,10 +210,10 @@ The FASTR analytics platform includes six automated modules:
 - Nshimyiryo, A., et al. (2020). Health management information system (HMIS) data verification: a case study in four districts in Rwanda. *PLoS ONE*, 15(7), e0235823. doi:10.1371/journal.pone.0235823
 - O'Hagan, R., et al. (2017). National assessment of data quality and associated systems-level factors in Malawi. *Global Health Science and Practice*, 5(3), 367–381. doi:10.9745/GHSP-D-17-00177
 - Ouedraogo, M., et al. (2019). A quality assessment of Health Management Information System (HMIS) data for maternal and child health in Jimma Zone, Ethiopia. *PLoS ONE*, 14(3), e0213600. doi:10.1371/journal.pone.0213600
-- Rowe, A. K. (2009). Potential of integrated continuous surveys and quality management to support monitoring, evaluation, and the scale-up of health interventions in developing countries. *American Journal of Tropical Medicine and Hygiene*, 80(6), 971. doi:10.4269/ajtmh.2009.80.971
+- Rowe, A. K. (2009). Potential of integrated continuous surveys and quality management to support monitoring, evaluation, and the scale-up of health interventions in developing countries. *American Journal of Tropical Medicine and Hygiene*, 80(6), 971–979. doi:10.4269/ajtmh.2009.80.971
 - Rowe, A. K., Kachur, S. P., Yoon, S. S., Lynch, M., Slutsker, L., & Steketee, R. W. (2009). Caution is required when using health facility-based data to evaluate the health impact of malaria control efforts in Africa. *Malaria Journal*, 8(1), 209. doi:10.1186/1475-2875-8-209
 - Sychareun, V., Hansana, V., Phengsavanh, A., Chaleunvong, K., Eunyoung, K., & Durham, J. (2014). Data verification at health centers and district health offices in Xiengkhouang and Houaphanh Provinces, Lao PDR. *BMC Health Services Research*, 14, 255. doi:10.1186/1472-6963-14-255
 - Teklegiorgis, K., Tadesse, K., Terefe, W., & Mirutse, G. (2016). Level of data quality from Health Management Information Systems in a resources limited setting and its associated factors, eastern Ethiopia. *South African Journal of Information Management*, 18(1), 1–8. doi:10.4102/sajim.v18i1.612
-- Wagenaar, B. H., Sherr, K., Fernandes, Q., & Wagenaar, A. C. (2015). Using routine health information systems for well-designed health evaluations in low- and middle-income countries. *Health Policy and Planning*, czv029. doi:10.1093/heapol/czv029
-- World Health Organization (2017). Data quality assurance: a toolkit for facility data quality assessment: module 1: framework and metrics. *World Health Organization*, Geneva, Switzerland. https://iris.who.int/bitstream/handle/10665/366086/9789240047358-eng.pdf?sequence=1
-- Xiao, Y., et al. (2017). Challenges in data quality: the influence of data quality assessments on data availability and completeness in a voluntary medical male circumcision programme in Zimbabwe. *BMJ Open*, 7(1), e013562.
+- Wagenaar, B. H., Sherr, K., Fernandes, Q., & Wagenaar, A. C. (2016). Using routine health information systems for well-designed health evaluations in low- and middle-income countries. *Health Policy and Planning*, 31(1), 129–135. doi:10.1093/heapol/czv029
+- World Health Organization (2022). Data quality assurance: module 1: framework and metrics. *World Health Organization*, Geneva, Switzerland. https://iris.who.int/bitstream/handle/10665/366086/9789240047358-eng.pdf?sequence=1
+- Xiao, Y., et al. (2017). Challenges in data quality: the influence of data quality assessments on data availability and completeness in a voluntary medical male circumcision programme in Zimbabwe. *BMJ Open*, 7(1), e013562. doi:10.1136/bmjopen-2016-013562

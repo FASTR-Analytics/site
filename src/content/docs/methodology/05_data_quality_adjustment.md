@@ -35,7 +35,7 @@ By systematically addressing outliers and missing data prior to analysis, this m
 The module applies a standardized, multi-step process to adjust routine health facility data while preserving underlying service delivery patterns:
 
 **Step 1: Load and prepare data**
-The module integrates three inputs: reported facility-level service volumes (`hmis_ISO3.csv`), outlier flags identifying anomalous values (`M1_output_outliers.csv` from the Data quality assessment module), and completeness flags indicating months with incomplete reporting (`M1_output_completeness.csv` from the Data quality assessment module). Indicators for which adjustment is not appropriate (any indicator whose name contains `death` or `still_birth`, case-insensitive) are identified and excluded from subsequent adjustment steps.
+The module integrates three inputs: reported facility-level service volumes (`hmis_ISO3.csv`), outlier flags identifying anomalous values (`M1_output_outliers.csv` from the Data quality assessment module), and completeness flags indicating months with incomplete reporting (`M1_output_completeness.csv` from the Data quality assessment module). Indicators for which adjustment is not appropriate (any indicator whose name contains `death`, `still_birth` or `stillbirth`, case-insensitive) are identified and excluded from subsequent adjustment steps.
 
 **Step 2: Identify low-volume indicators**
 Before any adjustments are applied, each indicator is assessed for sufficient volume. Indicators that never reach 100 reported events in any month across the full time series (`count >= 100`) are flagged and excluded from adjustment, as statistical smoothing methods are not meaningful for consistently low-count indicators. The list of excluded low-volume indicators is saved to `M2_low_volume_exclusions.csv`.
@@ -43,18 +43,22 @@ Before any adjustments are applied, each indicator is assessed for sufficient vo
 **Step 3: Adjust outlier values**
 For observations flagged as outliers, the module estimates replacement values based on the facility’s own historical reporting patterns. A hierarchical set of methods is applied sequentially:
 
-- Centered six-month rolling average (three months before and three months after)
+- Centered seven-month rolling average (the month itself with the three months before and the three months after)
 
-- Forward six-month rolling average
+- Forward seven-month rolling average (the month and the six months after)
 
-- Backward six-month rolling average
+- Backward seven-month rolling average (the month and the six months before)
+
+A rolling average is used only if at least three of its seven months have valid values.
 
 - Same calendar month in the previous year
 
 - Facility-specific historical mean
 
 **Step 4: Fill missing and incomplete data**
-For months identified as missing or incomplete, values are imputed using the same rolling-average framework applied to outlier adjustment. This approach prevents artificial drops to zero caused by temporary reporting gaps while maintaining consistency with facility-specific trends.
+For months identified as missing or incomplete, values are imputed using the same sequence applied to outlier adjustment: centered, forward and backward rolling averages, then the same month in the previous year, then the facility mean. This approach prevents artificial drops to zero caused by temporary reporting gaps while maintaining consistency with facility-specific trends.
+
+Only months within a facility's active reporting period are filled. Months when the facility was inactive (six or more consecutive missing months before its first report or after its last report) and indicators the facility never reported are not filled, because they are not in the completeness output of the Data quality assessment module.
 
 **Step 5: Create multiple scenarios**
 To support transparency and sensitivity analysis, the module produces four parallel datasets:
@@ -84,11 +88,14 @@ The module generates structured output files for facility-level, subnational, an
 The module applies adjustments to two categories of observations:
 
 - Values flagged as outliers through the statistical detection procedures implemented in the Data quality assessment module  
-- Values corresponding to months identified as incomplete or missing due to reporting gaps  
+- Values corresponding to months identified as incomplete or missing due to reporting gaps, within the facility's active reporting period  
+
+Months when a facility was inactive, and indicators a facility never reported, are not filled. This matters when reading the completeness-adjusted volumes: a facility that stopped reporting for six months or more at the end of the series adds nothing for those months.
+
 
 Certain indicators are explicitly excluded from adjustment:
 
-- Mortality and stillbirth indicators (any `indicator_common_id` whose name contains `death` or `still_birth`, case-insensitive — covering under-five deaths, maternal deaths, neonatal deaths, stillbirths, etc.), as these represent discrete events for which smoothing or imputation is not appropriate  
+- Mortality and stillbirth indicators (any `indicator_common_id` whose name contains `death`, `still_birth` or `stillbirth`, case-insensitive — covering under-five deaths, maternal deaths, neonatal deaths, stillbirths, etc.), as these represent discrete events for which smoothing or imputation is not appropriate  
 - Low-volume indicators that never reach 100 reported events in any month, for which statistical adjustment is not meaningful  
 
 **Selection of adjustment scenario**
@@ -114,51 +121,58 @@ Four parallel versions of the adjusted counts are produced: unadjusted values, o
 **Aggregation and output structure**  
 Adjusted facility-level data are aggregated to district, subnational, and national levels, with all four adjustment scenarios retained. Each output record includes the geographic unit, indicator, time period, and the corresponding service counts under each scenario, supporting flexible analysis across use cases and analytical objectives.
 
----
 ### Analysis outputs and visualization
 
-The FASTR analysis generates three main visual outputs comparing service volumes before and after adjustments:
+The FASTR analysis generates four main visual outputs comparing service volumes before and after adjustments:
 
 **1. Outlier adjustment impact**
 
-Heatmap showing the percent change in service volume due to outlier adjustment, by indicator and geographic area.
+Heatmap table (**Outlier adjustment impact table**) showing the percent change in service volume due to outlier adjustment, by indicator and geographic area.
 
 ![Percent change in volume due to outlier adjustment.](/methodology/resources/default_outputs/Default_1._Percent_change_in_volume_due_to_outlier_adjustment.png)
 
 **2. Completeness adjustment impact**
 
-Heatmap showing the percent change in service volume due to completeness (missing data) adjustment, by indicator and geographic area.
+Heatmap table (**Completeness adjustment impact table**) showing the percent change in service volume due to completeness (missing data) adjustment, by indicator and geographic area.
 
 ![Percent change in volume due to completeness adjustment.](/methodology/resources/default_outputs/Default_2._Percent_change_in_volume_due_to_completeness_adjustment.png)
 
 **3. Combined adjustment impact**
 
-Heatmap showing the percent change in service volume when both outlier and completeness adjustments are applied.
+Heatmap table (**Combined adjustment impact table**) showing the percent change in service volume when both outlier and completeness adjustments are applied.
 
 ![Percent change in volume due to both outlier and completeness adjustment.](/methodology/resources/default_outputs/Default_3._Percent_change_in_volume_due_to_both_outlier_and_completeness_adjustment.png)
 
+**4. Data quality adjustment comparison**
+
+Line chart comparing annual service volume under each of the four scenarios (reported volume, adjusted for outliers, adjusted for completeness, adjusted for outliers and completeness), with one panel per indicator.
+
 **Interpretation guide**
 
-For all heatmaps:
+For all heatmaps (outputs 1-3):
 
 - **Rows**: Geographic areas (zones/regions)
 - **Columns**: Health indicators
-- **Values**: Percent change in service volume after adjustment
+- **Values**: Size of the change in service volume after adjustment, as a share of the reported volume: |unadjusted − adjusted| / unadjusted. The value is never negative: it shows how much the volume changed, not in which direction
 
 For the outlier adjustment heatmap (output 1):
 
-- **Negative values**: Extreme high values were replaced with lower estimates
+- Replacing outliers usually lowers the volume, because most flagged values are unusually high
 - Values near zero indicate few outliers detected
 
 For the completeness adjustment heatmap (output 2):
 
-- **Positive values**: Missing data was filled, increasing total volume
+- Filling missing months raises the volume
 - Values near zero indicate reporting was already complete
 
 For the combined adjustment heatmap (output 3):
 
-- Shows net effect of both adjustments
-- Negative = outlier effect dominates; Positive = completeness effect dominates
+- Shows the size of the net change after both adjustments
+- The outlier step usually lowers the volume and the completeness step raises it, so the two can partly cancel out. A small value does not always mean few adjustments; compare with outputs 1 and 2
+
+For the comparison chart (output 4):
+
+- Shows the direction of each adjustment: whether each adjusted line sits above or below the reported volume
 
 ---
 
@@ -166,7 +180,7 @@ For the combined adjustment heatmap (output 3):
 
 ### Configuration parameters
 
-**Module `m002` does not expose any user-tunable parameters in the FASTR platform** — adjustments run with the same internal logic for every project. The settings documented below are hard-coded inside the module and are described here for transparency, not for configuration.
+**The Data quality adjustments module has no settings in Module defaults** — adjustments run with the same internal logic for every results package. The settings documented below are hard-coded inside the module and are described here for transparency, not for configuration.
 
 <details>
 <summary>Excluded indicators (hard-coded)</summary>
@@ -175,10 +189,10 @@ For the combined adjustment heatmap (output 3):
 Some indicators are excluded from all adjustments due to their sensitive nature. Exclusion is done via a case-insensitive regular expression match on `indicator_common_id`:
 
 ```r
-EXCLUDED_PATTERN <- "death|still_birth"
+EXCLUDED_PATTERN <- "death|still_?birth"
 ```
 
-This matches any indicator whose name contains `death` (e.g. `u5_deaths`, `maternal_deaths`, `neonatal_deaths`) or `still_birth`. For these indicators, the original raw `count` is preserved in every scenario column (`count_final_none`, `count_final_outliers`, `count_final_completeness`, `count_final_both`).
+This matches any indicator whose name contains `death` (e.g. `u5_deaths`, `maternal_deaths`, `neonatal_deaths`), `still_birth` or `stillbirth`. For these indicators, the original raw `count` is preserved in every scenario column (`count_final_none`, `count_final_outliers`, `count_final_completeness`, `count_final_both`).
 
 **Rationale**: Mortality and stillbirth counts should not be smoothed or imputed as they represent discrete events that may have genuine temporal variation. Adjusting these could mask important epidemiological patterns or outbreak signals.
 
@@ -207,7 +221,7 @@ The full list (with a `low_volume_exclude` TRUE/FALSE flag per indicator) is sav
 <summary>Rolling window configuration (hard-coded)</summary>
 
 
-The module uses a **6-month window** for all rolling averages. This choice balances:
+The module uses a **7-month window** for all rolling averages (`WINDOW_MONTHS <- 7`; an odd width, so the centered window is symmetric). A window is used only if at least 3 of its 7 months have valid values (`MIN_VALID_MONTHS <- 3`). This choice balances:
 
 **Advantages**:
 
@@ -220,7 +234,7 @@ The module uses a **6-month window** for all rolling averages. This choice balan
 
 - May not capture rapid changes in service delivery
 - Could over-smooth in cases of genuine programmatic shifts
-- Requires at least 6 valid observations for optimal centered average
+- Requires at least 3 valid months in the window; otherwise the next method is tried
 
 </details>
 
@@ -232,11 +246,11 @@ The module uses a **6-month window** for all rolling averages. This choice balan
 
 The module requires three input files from previous processing steps:
 
-| File | Source | Description | Key Variables |
+| File | Source | Description | Key variables |
 |------|--------|-------------|---------------|
 | `hmis_ISO3.csv` | Raw HMIS data | Facility-level service volumes | `facility_id`, `indicator_common_id`, `period_id`, `count`, admin area columns |
-| `M1_output_outliers.csv` | Module 1 | Outlier flags for each facility-month-indicator | `facility_id`, `indicator_common_id`, `period_id`, `outlier_flag` |
-| `M1_output_completeness.csv` | Module 1 | Completeness flags for each facility-month-indicator | `facility_id`, `indicator_common_id`, `period_id`, `completeness_flag` |
+| `M1_output_outliers.csv` | Data quality assessment module | Outlier flags for each facility-month-indicator | `facility_id`, `indicator_common_id`, `period_id`, `outlier_flag` |
+| `M1_output_completeness.csv` | Data quality assessment module | Completeness flags for each facility-month-indicator | `facility_id`, `indicator_common_id`, `period_id`, `completeness_flag` |
 
 </details>
 
@@ -244,7 +258,7 @@ The module requires three input files from previous processing steps:
 <summary>Input data structure</summary>
 
 
-**Raw HMIS Data (`hmis_ISO3.csv`)**:
+**Raw HMIS data (`hmis_ISO3.csv`)**:
 
 ```text
 facility_id | admin_area_1 | admin_area_2 | admin_area_3 | period_id | indicator_common_id | count
@@ -253,6 +267,8 @@ FAC001      | ISO3         | Province_A   | District_A   | 202301    | anc1     
 FAC001      | ISO3         | Province_A   | District_A   | 202302    | anc1                | 152
 FAC001      | ISO3         | Province_A   | District_A   | 202303    | anc1                | 890  # Outlier
 ```
+
+There is no row for 202304: the facility did not report that month.
 
 **Outlier flags (`M1_output_outliers.csv`)**:
 
@@ -270,8 +286,9 @@ FAC001      | anc1                | 202303    | 1           # Flagged as outlier
 facility_id | indicator_common_id | period_id | completeness_flag
 ------------|---------------------|-----------|------------------
 FAC001      | anc1                | 202301    | 1             # Complete
-FAC001      | anc1                | 202302    | 0             # Incomplete
+FAC001      | anc1                | 202302    | 1             # Complete
 FAC001      | anc1                | 202303    | 1             # Complete
+FAC001      | anc1                | 202304    | 0             # Incomplete (not reported)
 ```
 
 </details>
@@ -282,7 +299,7 @@ FAC001      | anc1                | 202303    | 1             # Complete
 
 The module generates four output files:
 
-| File | Level | Description | Key Columns |
+| File | Level | Description | Key columns |
 |------|-------|-------------|-------------|
 | `M2_adjusted_data.csv` | Facility | Adjusted volumes for all scenarios at facility level | `facility_id`, admin areas (excl. admin_area_1), `period_id`, `indicator_common_id`, `count_final_*` |
 | `M2_adjusted_data_admin_area.csv` | Subnational | Aggregated adjusted volumes at subnational admin areas | Admin areas (excl. admin_area_1), `period_id`, `indicator_common_id`, `count_final_*` |
@@ -295,15 +312,18 @@ The module generates four output files:
 <summary>Output data structure</summary>
 
 
-**Facility-Level Output** (`M2_adjusted_data.csv`):
+**Facility-level output** (`M2_adjusted_data.csv`):
 
 ```text
 facility_id | admin_area_2 | admin_area_3 | period_id | indicator_common_id | count_final_none | count_final_outliers | count_final_completeness | count_final_both
 ------------|--------------|--------------|-----------|---------------------|------------------|----------------------|--------------------------|------------------
 FAC001      | Province_A   | District_A   | 202301    | anc1                | 145              | 145                  | 145                      | 145
-FAC001      | Province_A   | District_A   | 202302    | anc1                | 152              | 152                  | 148                      | 148
-FAC001      | Province_A   | District_A   | 202303    | anc1                | 890              | 148                  | 890                      | 148
+FAC001      | Province_A   | District_A   | 202302    | anc1                | 152              | 152                  | 152                      | 152
+FAC001      | Province_A   | District_A   | 202303    | anc1                | 890              | 148.5                | 890                      | 148.5
+FAC001      | Province_A   | District_A   | 202304    | anc1                | NA               | NA                   | 148.5                    | 148.5
 ```
+
+With only four months of data, no 7-month window has 3 valid values, so both the outlier (202303) and the missing month (202304) are replaced by the facility mean of the valid values, (145 + 152) / 2 = 148.5.
 
 Each `count_final_*` column represents a different adjustment scenario:
 
@@ -322,80 +342,68 @@ Each `count_final_*` column represents a different adjustment scenario:
 
 The module depends on the following R packages:
 
--   `data.table` - High-performance data manipulation, aggregation, and rolling window calculations (`frollmean` for rolling averages)
--   `zoo` - Loaded for time-series utilities
--   `lubridate` - Date handling (`month()`, `year()`) used for the same-month-last-year fallback
+-   `data.table` - High-performance data manipulation, aggregation, and rolling window calculations (`frollmean` and `frollsum`)
+-   `zoo` and `lubridate` - Loaded by the script; month and year are read directly from `period_id`
 
 </details>
 
 <details>
-<summary>1. `apply_adjustments()`</summary>
+<summary>1. `roll_fill()`</summary>
 
 
-Core function that implements the adjustment logic for a single scenario.
+Computes one rolling average over the facility's series for one indicator.
 
-**Purpose**:
+**Parameters**: the data table, the column of valid values, the output column, and the alignment (`"center"`, `"left"` for forward, `"right"` for backward).
 
-Replaces outlier and/or incomplete values using rolling averages and historical patterns.
-
-**Parameters**:
-
-- `raw_data` (data.table): Original HMIS data with service counts
-- `completeness_data` (data.table): Completeness flags from the Data quality assessment module
-- `outlier_data` (data.table): Outlier flags from the Data quality assessment module
-- `adjust_outliers` (logical): Whether to apply outlier adjustment
-- `adjust_completeness` (logical): Whether to apply completeness adjustment
-
-**Returns**:
-
-data.table with adjusted values in `count_working` column and adjustment metadata
-
-**Key operations**:
-
-1. Merges input datasets by `facility_id`, `indicator_common_id`, and `period_id`
-2. Converts `period_id` to dates for temporal ordering
-3. Calculates rolling averages (centered, forward, backward) for valid values
-4. Applies adjustment hierarchy based on data availability
-5. Tracks adjustment method used for each replaced value
+**Logic**: takes the mean of the valid values in a window of `WINDOW_MONTHS` (7) rows, and keeps the result only where at least `MIN_VALID_MONTHS` (3) of the 7 values are valid. Rows are consecutive months, because the completeness output has one row per month of the facility's active period.
 
 </details>
 
 <details>
-<summary>2. `apply_adjustments_scenarios()`</summary>
+<summary>2. `smly_lookup()`</summary>
 
 
-Wrapper function that runs adjustments across all four scenarios.
+Finds the same-month-last-year value for the rows still to be filled: the raw count of the same calendar month one year earlier, used only if that count is not missing, not flagged as an outlier, and exactly one such record exists.
 
-**Purpose**:
+</details>
 
-Applies the adjustment logic under different combinations of outlier and completeness adjustments.
+<details>
+<summary>3. `adjust_outliers_step()`</summary>
+
+
+Replaces values with `outlier_flag == 1`, using in order: centered rolling average, forward rolling average, backward rolling average, same month last year, facility mean. Valid values are non-missing counts that are not flagged as outliers.
+
+</details>
+
+<details>
+<summary>4. `adjust_completeness_step()`</summary>
+
+
+Fills facility-months where the working count is missing, using the same order: centered, forward and backward rolling averages, same month last year, facility mean.
+
+</details>
+
+<details>
+<summary>5. `apply_adjustments_scenarios()`</summary>
+
+
+Runs the four scenarios on one table and returns it with four `count_final_*` columns.
 
 **Parameters**:
 
 - `raw_data` (data.table): Original HMIS data
-- `completeness_data` (data.table): Completeness flags
+- `completeness_data` (data.table): Completeness output of the Data quality assessment module
 - `outlier_data` (data.table): Outlier flags
-
-**Returns**:
-
-data.table with four `count_final_*` columns, one per scenario
-
-**Scenarios processed**:
-
-1. `none`: No adjustments (baseline)
-2. `outliers`: Outlier adjustment only
-3. `completeness`: Completeness adjustment only
-4. `both`: Sequential outlier then completeness adjustment
 
 **Processing logic**:
 
-- Calls `apply_adjustments()` once per scenario
-- Preserves the raw `count` for indicators matching the `death|still_birth` regex and for low-volume indicators (overwriting any scenario-specific `count_working`)
-- Merges all scenario results into a single wide-format table with four `count_final_*` columns
+- The rows come from the completeness output: one row per facility, indicator and month of the facility's active period. Outlier flags and raw counts are attached to these rows
+- `none` keeps the raw count; `outliers` runs `adjust_outliers_step()`; `both` then runs `adjust_completeness_step()` on the outlier-adjusted values; `completeness` runs `adjust_completeness_step()` on the raw counts
+- Keeps the raw `count` in every scenario for indicators matching the `death|still_?birth` pattern and for low-volume indicators
 
 </details>
 
-### Statistical methods & algorithms
+### Statistical methods and algorithms
 
 <details>
 <summary>Outlier adjustment methodology</summary>
@@ -416,16 +424,20 @@ Only values meeting ALL of the following criteria are used in calculations:
 
 **Implementation**:
 
-The module uses `frollmean()` from the `zoo` package for efficient rolling calculations:
+The module uses `frollmean()` and `frollsum()` from the `data.table` package. A window of 7 months is used only when at least 3 of its months have valid values:
 
 ```r
-data_adj[, valid_count := fifelse(outlier_flag == 0L & !is.na(count), count, NA_real_)]
-data_adj[, `:=`(
-  roll6   = frollmean(valid_count, 6, na.rm = TRUE, align = "center"),
-  fwd6    = frollmean(valid_count, 6, na.rm = TRUE, align = "left"),
-  bwd6    = frollmean(valid_count, 6, na.rm = TRUE, align = "right"),
-  fallback= mean(valid_count, na.rm = TRUE)
-), by = .(facility_id, indicator_common_id)]
+WINDOW_MONTHS    <- 7
+MIN_VALID_MONTHS <- 3
+
+roll_fill <- function(dt, valid_col, out_col, align) {
+  dt[, (out_col) := frollmean(get(valid_col), WINDOW_MONTHS, na.rm = TRUE, align = align),
+     by = .(facility_id, indicator_common_id)]
+  dt[, n_valid := frollsum(as.integer(!is.na(get(valid_col))), WINDOW_MONTHS, align = align),
+     by = .(facility_id, indicator_common_id)]
+  dt[is.na(n_valid) | n_valid < MIN_VALID_MONTHS, (out_col) := NA_real_]
+  dt[, n_valid := NULL]
+}
 ```
 
 </details>
@@ -436,49 +448,33 @@ data_adj[, `:=`(
 
 The adjustment process follows this **hierarchical order** (stopping at the first available method):
 
-1.  **Centered 6-Month Average (`roll6`)**
+1.  **Centered 7-month average**
 
-    -   Uses the three months before and three months after the outlier month
+    -   Uses the outlier month with the three months before and the three months after it; the outlier itself is not a valid value
     -   Provides a balanced average based on nearby trends
-    -   Applied when enough valid values exist on both sides of the month
-    -   Method tag: `roll6`
+    -   Applied when at least 3 of the 7 months have valid values
+    -   Method tag in the log: `roll6`
 
-2.  **Forward-Looking 6-Month Average (`fwd6`)**
+2.  **Forward-looking 7-month average**
 
     -   Used if the centered average can't be calculated (e.g. early in the time series)
-    -   Takes the average of the next six valid months
+    -   Uses the month and the six months after it
     -   Method tag: `forward`
 
-3.  **Backward-Looking 6-Month Average (`bwd6`)**
+3.  **Backward-looking 7-month average**
 
-    -   Used if neither `roll6` nor `fwd6` are available
-    -   Takes the average of the six most recent valid months before the outlier
+    -   Used if neither the centered nor the forward average is available
+    -   Uses the month and the six months before it
     -   Method tag: `backward`
 
 4.  **Same month from previous year**
 
-    -   If no valid 6-month average exists, the value from the **same calendar month in the previous year** is used (e.g., Jan 2023 for Jan 2024)
+    -   If no rolling average is available, the value from the **same calendar month in the previous year** is used (e.g., Jan 2023 for Jan 2024)
     -   Only applied if that previous value is valid (not flagged as an outlier and not missing) and only when exactly one matching prior-year record is found
     -   Particularly useful for seasonal indicators (e.g., malaria, respiratory infections)
-    -   Method tag: `same_month_last_year`
-    -   **Implementation**:
+    -   Method tag: `same_month_last_year` (function `smly_lookup()`)
 
-    ```r
-    data_adj[, `:=`(mm = month(date), yy = year(date))]
-    data_adj <- data_adj[, {
-      for (i in which(outlier_flag == 1L & is.na(adj_method))) {
-        j <- which(mm == mm[i] & yy == yy[i] - 1 & outlier_flag == 0L & !is.na(count))
-        if (length(j) == 1L) {
-          count_working[i] <- count[j]
-          adj_method[i]    <- "same_month_last_year"
-          adjust_note[i]   <- format(date[j], "%b-%Y")
-        }
-      }
-      .SD
-    }, by = .(facility_id, indicator_common_id)]
-    ```
-
-5.  **Mean of All Historical Values (Fallback)**
+5.  **Mean of all historical values (fallback)**
 
     -   If all previous methods fail, the mean of all valid historical values for that facility-indicator is used
     -   Provides a facility-specific baseline when no temporal pattern is available
@@ -494,7 +490,12 @@ If even the facility-level fallback mean cannot be computed (e.g., the facility 
 <summary>Completeness adjustment methodology</summary>
 
 
-Completeness adjustment is applied to any facility-month where the working count is missing (`is.na(count_working)`). In the `completeness` scenario this is driven by the original `count` being `NA` (i.e., the facility did not report that month). In the `both` scenario, the working count may also be `NA` because the outlier step did not produce a replacement. The `completeness_flag` from the Data quality assessment module is merged in for reference but is not used as the replacement trigger.
+Completeness adjustment is applied to any facility-month where the working count is missing (`is.na(count_working)`). In the `completeness` scenario this is driven by the original `count` being `NA` (i.e., the facility did not report that month). In the `both` scenario, the working count may also be `NA` because the outlier step did not produce a replacement.
+
+**Which months can be filled**: the rows come from the completeness output of the Data quality assessment module. It has one row per month of each facility's active period for each indicator it reported, including months not reported (`completeness_flag = 0`). Two kinds of months are not in that output and are therefore **never filled**:
+
+- months when the facility was inactive (six or more consecutive missing months before its first report or after its last report)
+- indicators the facility never reported
 
 **Statistical approach**:
 
@@ -505,21 +506,18 @@ The same rolling average methodology is applied, but the definition of "valid va
 - `!is.na(count_working)` (non-missing, possibly already adjusted for outliers)
 - `outlier_flag == 0` (not flagged as outlier in original data)
 
-**Key difference from outlier adjustment**:
+**Key differences from outlier adjustment**:
 
-- Completeness adjustment can use values that were already adjusted for outliers (when scenarios include both adjustments)
-- No same-month-last-year method is used (only rolling averages and fallback)
+- The working count may already be adjusted for outliers (in the `both` scenario)
+- Months whose original value was flagged as an outlier are not used as valid values, even after adjustment
 
 **Implementation**:
 
 ```r
-data_adj[, valid_count := fifelse(!is.na(count_working) & outlier_flag == 0L, count_working, NA_real_)]
-data_adj[, `:=`(
-  roll6   = frollmean(valid_count, 6, na.rm = TRUE, align = "center"),
-  fwd6    = frollmean(valid_count, 6, na.rm = TRUE, align = "left"),
-  bwd6    = frollmean(valid_count, 6, na.rm = TRUE, align = "right"),
-  fallback= mean(valid_count, na.rm = TRUE)
-), by = .(facility_id, indicator_common_id)]
+dt[, valid_count := fifelse(!is.na(count_working) & outlier_flag == 0L, count_working, NA_real_)]
+roll_fill(dt, "valid_count", "roll6", "center")
+roll_fill(dt, "valid_count", "fwd6",  "left")
+roll_fill(dt, "valid_count", "bwd6",  "right")
 ```
 
 </details>
@@ -530,25 +528,30 @@ data_adj[, `:=`(
 
 The replacement follows this **hierarchical order**:
 
-1.  **Centered 6-Month Average (`roll6`)**
+1.  **Centered 7-month average**
 
-    -   Uses three valid months before and after the missing or incomplete month
-    -   Preferred method when sufficient surrounding data exists
+    -   Uses the missing month with the three months before and the three months after it
+    -   Applied when at least 3 of the 7 months have valid values
     -   Method tag: `roll6`
 
-2.  **Forward-Looking 6-Month Average (`fwd6`)**
+2.  **Forward-looking 7-month average**
 
     -   Used if the centered average cannot be calculated (e.g., at start of time series)
     -   Method tag: `forward`
 
-3.  **Backward-Looking 6-Month Average (`bwd6`)**
+3.  **Backward-looking 7-month average**
 
     -   Used if no centered or forward-looking values are available (e.g., at end of time series)
     -   Method tag: `backward`
 
-4.  **Mean of All Historical Values (Fallback)**
+4.  **Same month from previous year**
 
-    -   If no rolling averages can be calculated, uses the mean of all valid values for that facility-indicator
+    -   The raw count of the same calendar month one year earlier, if it is not missing, not an outlier, and exactly one such record exists
+    -   Method tag: `same_month_last_year`
+
+5.  **Mean of all historical values (fallback)**
+
+    -   If no other method works, uses the mean of all valid values for that facility-indicator
     -   Provides a facility-specific baseline
     -   Method tag: `fallback`
 
@@ -562,32 +565,28 @@ If the facility has no valid values at all for that indicator, the fallback mean
 <summary>Scenario processing logic</summary>
 
 
-The module processes all four adjustment scenarios simultaneously using the `apply_adjustments_scenarios()` function:
+The module computes all four adjustment scenarios on one table in `apply_adjustments_scenarios()`:
 
 **Scenario 1: None** (`count_final_none`)
 
-- `adjust_outliers = FALSE`, `adjust_completeness = FALSE`
 - Original raw data with no modifications
 - Serves as baseline for comparison
 
 **Scenario 2: Outliers** (`count_final_outliers`)
 
-- `adjust_outliers = TRUE`, `adjust_completeness = FALSE`
-- Only outlier values are replaced
-- Missing/incomplete values remain as-is
+- Only outlier values are replaced (`adjust_outliers_step()`)
+- Missing values remain missing
 - Use case: When completeness is high but outliers are a concern
 
 **Scenario 3: Completeness** (`count_final_completeness`)
 
-- `adjust_outliers = FALSE`, `adjust_completeness = TRUE`
-- Only missing/incomplete values are imputed
+- Only missing values are filled (`adjust_completeness_step()` on the raw counts)
 - Outliers are retained in the data
 - Use case: When data quality is good but reporting is sporadic
 
 **Scenario 4: Both** (`count_final_both`)
 
-- `adjust_outliers = TRUE`, `adjust_completeness = TRUE`
-- **Sequential processing**: Outliers adjusted first, then completeness
+- **Sequential processing**: outliers adjusted first, then completeness
 - Most comprehensive adjustment
 - Use case: When both data quality issues are prevalent
 
@@ -599,11 +598,12 @@ The module processes all four adjustment scenarios simultaneously using the `app
 
 **Important**:
 
-After scenario-specific adjustments, excluded indicators are reset to their original raw `count`. This applies to both mortality/stillbirth indicators (matched via the `EXCLUDED_PATTERN` regex) and low-volume indicators:
+Excluded indicators keep their original raw `count` in every scenario. This applies to both mortality and stillbirth indicators (matched via the `EXCLUDED_PATTERN` regex) and low-volume indicators:
 
 ```r
-dat[grepl(EXCLUDED_PATTERN, indicator_common_id, ignore.case = TRUE) |
-    indicator_common_id %in% LOW_VOLUME_INDICATORS, count_working := count]
+data_adj[, excluded := grepl(EXCLUDED_PATTERN, indicator_common_id, ignore.case = TRUE) |
+                       indicator_common_id %in% LOW_VOLUME_INDICATORS]
+data_adj[, count_final_outliers := fifelse(excluded, as.numeric(count), count_working)]
 ```
 
 As a result, the four `count_final_*` columns for these indicators are all equal to the raw value.
@@ -639,12 +639,12 @@ If many facilities have `NA` values after adjustment, subnational/national total
 The module applies `na.rm = TRUE` in all rolling calculations:
 
 ```r
-frollmean(valid_count, 6, na.rm = TRUE, align = "center")
+frollmean(valid_count, 7, na.rm = TRUE, align = "center")
 ```
 
 **Implication**:
 
-Rolling averages are calculated from available valid values only. If fewer than 6 values exist, the average is computed from whatever is available. If no valid values exist, the result is `NA`.
+Rolling averages are calculated from available valid values only. A window is used only if at least 3 of its 7 months have valid values; otherwise the next method in the hierarchy is tried. A window that would run past the start or end of the facility's series is not available.
 
 </details>
 
@@ -656,7 +656,7 @@ Rolling averages are calculated from available valid values only. If fewer than 
 
 **Scenario**:
 
-A facility reports an unusually high first antenatal care visit (ANC1) count in March 2023.
+A facility reports an unusually high first antenatal care visit (ANC1) count in April 2023.
 
 **Data**:
 
@@ -665,17 +665,18 @@ period_id | count | outlier_flag | Surrounding valid values
 ----------|-------|--------------|-------------------------
 202301    | 145   | 0            | valid
 202302    | 152   | 0            | valid
-202303    | 890   | 1            | OUTLIER
-202304    | 148   | 0            | valid
+202303    | 148   | 0            | valid
+202304    | 890   | 1            | OUTLIER
 202305    | 155   | 0            | valid
 202306    | 147   | 0            | valid
+202307    | 150   | 0            | valid
 ```
 
-**Adjustment calculation** (centered 6-month average):
+**Adjustment calculation** (centered 7-month average, 202301 to 202307):
 
-- Valid values: [145, 152, 148, 155, 147] (excludes outlier 890)
-- Average: (145 + 152 + 148 + 155 + 147) / 5 = 149.4
-- **Adjusted value**: 149.4
+- Valid values: [145, 152, 148, 155, 147, 150] (excludes outlier 890)
+- Average: (145 + 152 + 148 + 155 + 147 + 150) / 6 = 149.5
+- **Adjusted value**: 149.5
 
 **Method used**:
 
@@ -689,7 +690,7 @@ period_id | count | outlier_flag | Surrounding valid values
 
 **Scenario**:
 
-A facility fails to report malaria tests in February 2023.
+A facility fails to report malaria tests in April 2023.
 
 **Data**:
 
@@ -697,17 +698,19 @@ A facility fails to report malaria tests in February 2023.
 period_id | count | completeness_flag | Surrounding valid values
 ----------|-------|-------------------|-------------------------
 202301    | 45    | 1                 | valid
-202302    | NA    | 0                 | INCOMPLETE
+202302    | 47    | 1                 | valid
 202303    | 48    | 1                 | valid
-202304    | 52    | 1                 | valid
-202305    | 50    | 1                 | valid
+202304    | NA    | 0                 | INCOMPLETE
+202305    | 52    | 1                 | valid
+202306    | 50    | 1                 | valid
+202307    | 49    | 1                 | valid
 ```
 
-**Adjustment calculation** (centered 6-month average):
+**Adjustment calculation** (centered 7-month average, 202301 to 202307):
 
-- Valid values: [45, 48, 52, 50, ...]
-- Average: 48.75 (using available surrounding months)
-- **Imputed value**: 48.75
+- Valid values: [45, 47, 48, 52, 50, 49]
+- Average: 291 / 6 = 48.5
+- **Imputed value**: 48.5
 
 **Method used**:
 
@@ -729,12 +732,13 @@ Malaria cases show strong seasonality, and a June 2023 outlier needs adjustment.
 period_id | count | outlier_flag | Notes
 ----------|-------|--------------|-------
 202206    | 234   | 0            | June 2022 (valid)
+202207-202305 | NA | 0           | not reported
 202306    | 1850  | 1            | June 2023 (OUTLIER)
 ```
 
 **Adjustment logic**:
 
-1. Centered, forward, and backward rolling averages unavailable (insufficient data)
+1. Centered, forward, and backward rolling averages unavailable (fewer than 3 valid months in every window)
 2. Same-month-last-year method activated
 3. June 2022 value = 234 (valid)
 4. **Adjusted value**: 234
@@ -776,12 +780,12 @@ Mar 2023 | NA    | -        | No        # Incomplete
 | Month    | None | Outliers | Completeness | Both |
 |----------|------|----------|--------------|------|
 | Jan 2023 | 78   | 78       | 78           | 78   |
-| Feb 2023 | 450  | 82*      | 450          | 82*  |
-| Mar 2023 | NA   | NA       | 80**         | 80** |
+| Feb 2023 | 450  | 82 (a)   | 450          | 82 (a) |
+| Mar 2023 | NA   | NA       | 80 (b)       | 80 (b) |
 
-*Adjusted using rolling average
+(a) Adjusted using a rolling average (the surrounding months, not shown, provide the valid values)
 
-**Imputed using rolling average
+(b) Imputed using a rolling average
 
 **Interpretation**:
 
@@ -838,13 +842,13 @@ adjusted_data_national_final <- adjusted_data_export[
 
 **Possible causes**:
 
-- Indicator name matches the `death|still_birth` exclusion pattern
+- Indicator name matches the `death|still_?birth` exclusion pattern
 - Indicator flagged as low-volume (no observation ever reached `count >= 100`)
 - No outlier flags (`outlier_flag == 1`) and no missing values in the input data
 
 **Solution**:
 
-Check `M2_low_volume_exclusions.csv` and verify Module 1 outputs contain flags
+Check `M2_low_volume_exclusions.csv` and verify that the Data quality assessment outputs contain flags
 
 **Issue 2: Adjusted values seem unreasonable**
 
@@ -852,7 +856,7 @@ Check `M2_low_volume_exclusions.csv` and verify Module 1 outputs contain flags
 
 - Insufficient valid historical data for rolling averages
 - Genuine program changes being smoothed out
-- Seasonal patterns not captured by 6-month window
+- Seasonal patterns not captured by the 7-month window
 
 **Solution**:
 
@@ -866,7 +870,7 @@ Check `M2_low_volume_exclusions.csv` and verify Module 1 outputs contain flags
 
 - Facility has very sparse data
 - No valid values available for any adjustment method
-- Early months in time series lack historical data
+- Months when the facility was inactive are not in the adjusted data at all, so they are never filled
 
 **Solution**:
 
@@ -898,13 +902,13 @@ The module includes several quality checks:
 
 1. **Low volume exclusions**: Automatically identifies and excludes indicators that never reach `count >= 100`
 2. **Adjustment tracking**: Counts and reports the number of values adjusted by each method (`roll6`, `forward`, `backward`, `same_month_last_year`, `fallback`)
-3. **Excluded indicators**: Ensures mortality and stillbirth indicators (matched via `death|still_birth` regex) are never adjusted
+3. **Excluded indicators**: Ensures mortality and stillbirth indicators (matched via `death|still_?birth` regex) are never adjusted
 4. **Console logging**: Provides detailed progress and summary statistics
 
 **Example console output**:
 
 ```text
-Running adjustments...
+Applying adjustments across scenarios...
  -> Adjusting outliers...
      Roll6 adjusted: 1,245
      Forward-filled: 89
@@ -915,6 +919,7 @@ Running adjustments...
      Roll6 filled: 2,103
      Forward-filled: 234
      Backward-filled: 178
+     Same-month LY: 21
      Fallback mean: 45
 ```
 
@@ -926,7 +931,7 @@ Running adjustments...
 <summary>Choosing the right scenario</summary>
 
 
-| Situation | Recommended Scenario | Rationale |
+| Situation | Recommended scenario | Rationale |
 |-----------|---------------------|-----------|
 | High data quality, minimal issues | `none` | No adjustment needed |
 | Sporadic outliers, good completeness | `outliers` | Address quality without imputation |
@@ -960,7 +965,7 @@ After running this module, consider:
 
 3. **Facility-specific adjustments**: No cross-facility borrowing of information. Facilities with very sparse data may have unstable adjustments.
 
-4. **Seasonal patterns**: While same-month-last-year helps, strong within-year seasonality may not be fully captured by 6-month windows.
+4. **Seasonal patterns**: While same-month-last-year helps, strong within-year seasonality may not be fully captured by 7-month windows.
 
 5. **NA treatment in aggregation**: Missing values are treated as zero when summing to higher geographic levels, which may underestimate totals if missingness is high.
 
