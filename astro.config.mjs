@@ -18,6 +18,10 @@ export default defineConfig({
     "/fr/user-guide/dashboards": "/fr/user-guide/products/",
     "/admin-guide/projects": "/admin-guide/results-packages/",
     "/fr/admin-guide/projects": "/fr/admin-guide/results-packages/",
+    // Coverage moved from 06b to 06c when the disruption detection chapter
+    // became 06b.
+    "/methodology/06b_coverage_estimates": "/methodology/06c_coverage_estimates/",
+    "/fr/methodology/06b_coverage_estimates": "/fr/methodology/06c_coverage_estimates/",
   },
   vite: {
     plugins: [tailwindcss()],
