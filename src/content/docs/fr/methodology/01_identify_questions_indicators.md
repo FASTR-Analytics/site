@@ -132,7 +132,7 @@ Les indicateurs à haut degré de complétude sont préférés parce qu'ils :
 - **Réduisent les erreurs d'interprétation**
   Des données incomplètes peuvent faussement suggérer des changements dans l'utilisation des services lorsque ces changements sont dus à des lacunes dans les rapports plutôt qu'à des tendances réelles.
 
-Bien que des méthodes statistiques telles que l'imputation puissent être utilisées pour traiter les données incomplètes, ces méthodes requièrent des hypothèses sur les valeurs manquantes. De plus amples détails sont fournis dans [Ajustement de la qualité des données](05_data_quality_adjustment).
+Bien que des méthodes statistiques telles que l'imputation puissent être utilisées pour traiter les données incomplètes, ces méthodes requièrent des hypothèses sur les valeurs manquantes. De plus amples détails sont fournis dans [Ajustement de la qualité des données](../05_data_quality_adjustment/).
 
 ### Pourquoi se concentrer sur les indicateurs de comptage ?
 
@@ -170,7 +170,7 @@ Les consultations externes sont également incluses en tant qu'indicateur de l'u
 
 ## Préparation de l'extraction des données
 
-Avant l'extraction, l'équipe vérifie comment chaque indicateur retenu est saisi dans DHIS2, associe chaque indicateur à son élément de données DHIS2 et s'accorde sur la période à extraire. Le chapitre suivant, [Extraction des données](02_data_extraction), décrit ces étapes et l'importation des données dans la plateforme FASTR.
+Avant l'extraction, l'équipe vérifie comment chaque indicateur retenu est saisi dans DHIS2, associe chaque indicateur à son élément de données DHIS2 et s'accorde sur la période à extraire. Le chapitre suivant, [Extraction des données](../02_data_extraction/), décrit ces étapes et l'importation des données dans la plateforme FASTR.
 
 ---
 

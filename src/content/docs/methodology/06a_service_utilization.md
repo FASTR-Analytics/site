@@ -8,7 +8,7 @@ title: "Service utilization analysis"
 
 The Service utilization module shows how much of each health service is delivered over time: how many antenatal visits, deliveries, vaccinations or consultations are recorded each month, and how those numbers change from one quarter to the next and from one year to the next. It also shows calculated indicators, such as rates and proportions, and a scorecard that colors each indicator against its own targets.
 
-It answers the first question a program asks of its routine data: are more or fewer people using the service than before, and where? It does not say whether a change is unusual once the usual trend and seasonal pattern are taken into account. That question is answered by the [Disruption detection module](06b_disruption_detection), which estimates the expected volume for each month and flags the months that fall outside it.
+It answers the first question a program asks of its routine data: are more or fewer people using the service than before, and where? It does not say whether a change is unusual once the usual trend and seasonal pattern are taken into account. That question is answered by the [Disruption detection module](../06b_disruption_detection/), which estimates the expected volume for each month and flags the months that fall outside it.
 
 ### Analytical rationale
 

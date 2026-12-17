@@ -125,19 +125,19 @@ Cette documentation méthodologique décrit l'approche complète de la FASTR pou
 
 ### Planification et préparation
 
-- [**Identifier les questions et les indicateurs**](01_identify_questions_indicators) - Définir les questions prioritaires et sélectionner les indicateurs de base pour la mise en œuvre du FASTR
-- [**Extraction des données**](02_data_extraction) - Extraction et préparation des données SNIS du DHIS2 pour l'analyse
+- [**Identifier les questions et les indicateurs**](../01_identify_questions_indicators/) - Définir les questions prioritaires et sélectionner les indicateurs de base pour la mise en œuvre du FASTR
+- [**Extraction des données**](../02_data_extraction/) - Extraction et préparation des données SNIS du DHIS2 pour l'analyse
 - [**La plateforme d'analyse des données du FASTR**](https://fastr-analytics.org/fr/user-guide/) - Utilisation de la plateforme pour l'analyse et la visualisation automatisées (guide de l'utilisateur)
 
 ### Modules d'analyse (plate-forme FASTR)
 
 La plateforme d'analyse FASTR comprend six modules automatisés, décrits en cinq chapitres :
 
-- [**Évaluation de la qualité des données**](04_data_quality_assessment) - Dans la plateforme : Évaluation de la qualité des données. Évaluation de la qualité des données SNIS par le biais de l'exhaustivité, de la détection des valeurs aberrantes et de la mesure de la cohérence
-- [**Ajustement de la qualité des données**](05_data_quality_adjustment) - Dans la plateforme : Ajustements de la qualité des données. Techniques pour améliorer la précision des données en ajustant les valeurs aberrantes et les rapports incomplets
-- [**Analyse de l'utilisation des services**](06a_service_utilization) - Dans la plateforme : Utilisation des services. Volumes de services et indicateurs calculés dans le temps, avec la variation d'un trimestre à l'autre et d'une année à l'autre
-- [**Détection des perturbations**](06b_disruption_detection) - Dans la plateforme : Détection des perturbations. Modèle bayésien en deux parties qui signale les vrais changements de prestation de services parmi les établissements rapporteurs, séparément des lacunes de rapportage
-- [**Estimation de la couverture**](06c_coverage_estimates) - Dans la plateforme : Dénominateurs de couverture (partie 1) et Estimations de couverture (partie 2). Méthodes d'estimation de la couverture des services et comparaison des tendances avec les objectifs nationaux
+- [**Évaluation de la qualité des données**](../04_data_quality_assessment/) - Dans la plateforme : Évaluation de la qualité des données. Évaluation de la qualité des données SNIS par le biais de l'exhaustivité, de la détection des valeurs aberrantes et de la mesure de la cohérence
+- [**Ajustement de la qualité des données**](../05_data_quality_adjustment/) - Dans la plateforme : Ajustements de la qualité des données. Techniques pour améliorer la précision des données en ajustant les valeurs aberrantes et les rapports incomplets
+- [**Analyse de l'utilisation des services**](../06a_service_utilization/) - Dans la plateforme : Utilisation des services. Volumes de services et indicateurs calculés dans le temps, avec la variation d'un trimestre à l'autre et d'une année à l'autre
+- [**Détection des perturbations**](../06b_disruption_detection/) - Dans la plateforme : Détection des perturbations. Modèle bayésien en deux parties qui signale les vrais changements de prestation de services parmi les établissements rapporteurs, séparément des lacunes de rapportage
+- [**Estimation de la couverture**](../06c_coverage_estimates/) - Dans la plateforme : Dénominateurs de couverture (partie 1) et Estimations de couverture (partie 2). Méthodes d'estimation de la couverture des services et comparaison des tendances avec les objectifs nationaux
 
 ## Acronymes et abréviations
 

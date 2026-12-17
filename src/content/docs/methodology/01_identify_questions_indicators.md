@@ -127,7 +127,7 @@ Indicators with high reporting completeness are preferred because they:
 - **Reduce misinterpretation**  
   Incomplete data can falsely suggest changes in service utilization when changes are driven by reporting gaps rather than real trends.
 
-While statistical methods such as imputation can be used to address incomplete data, these methods require assumptions about missing values. Further detail is provided in [Data Quality Adjustment](05_data_quality_adjustment).
+While statistical methods such as imputation can be used to address incomplete data, these methods require assumptions about missing values. Further detail is provided in [Data Quality Adjustment](../05_data_quality_adjustment/).
 
 ### Why focus on count indicators?
 
@@ -165,7 +165,7 @@ Outpatient consultations are also included as a proxy for overall health service
 
 ## Preparing for data extraction
 
-Before extraction, the team confirms how each selected indicator is recorded in DHIS2, maps each indicator to its DHIS2 data element, and agrees on the period to extract. The next chapter, [Data extraction](02_data_extraction), describes these steps and how the data are imported into the FASTR platform.
+Before extraction, the team confirms how each selected indicator is recorded in DHIS2, maps each indicator to its DHIS2 data element, and agrees on the period to extract. The next chapter, [Data extraction](../02_data_extraction/), describes these steps and how the data are imported into the FASTR platform.
 
 ---
 

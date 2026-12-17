@@ -265,7 +265,7 @@ function normalise(
     .replace(KRAMDOWN_ATTRS, "")
     .replace(MD_RESOURCE_LINK, "](/methodology/resources/")
     .replace(HTML_RESOURCE_ATTR, "$1/methodology/resources/")
-    .replace(INTERNAL_MD_LINK, "]($1$2)")
+    .replace(INTERNAL_MD_LINK, "](../$1/$2)")
     .replace(TRAILING_HR, "\n");
 
   out = convertCollapsibles(out);

@@ -45,7 +45,7 @@ Les modules répondent à quatre difficultés :
 
 > **Rappel : les données d'entrée du SNIS doivent être des effectifs, pas des pourcentages de couverture**
 >
-> L'estimation de la couverture consiste à diviser le nombre de services fournis (l'**effectif** qui passe par les modules de qualité des données) par un dénominateur de population cible que la plateforme construit elle-même. Si votre extraction initiale du SNIS contenait des taux de couverture précalculés au lieu d'effectifs de services, ce module n'a rien à calculer : l'effectif est le numérateur, et la plateforme fournit le dénominateur. Voir [Extraction des données](02_data_extraction) pour savoir quoi extraire de votre SNIS.
+> L'estimation de la couverture consiste à diviser le nombre de services fournis (l'**effectif** qui passe par les modules de qualité des données) par un dénominateur de population cible que la plateforme construit elle-même. Si votre extraction initiale du SNIS contenait des taux de couverture précalculés au lieu d'effectifs de services, ce module n'a rien à calculer : l'effectif est le numérateur, et la plateforme fournit le dénominateur. Voir [Extraction des données](../02_data_extraction/) pour savoir quoi extraire de votre SNIS.
 
 ---
 

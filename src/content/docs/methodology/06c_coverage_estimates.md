@@ -40,7 +40,7 @@ The modules address four challenges:
 
 > **Reminder: HMIS input must be counts, not coverage %**
 >
-> Coverage estimation works by dividing the number of services delivered (the **count** flowing through the data quality modules) by a target-population denominator that the platform builds itself. If your original HMIS extract contained pre-calculated coverage rates instead of service counts, there is nothing for this module to compute — the count is the numerator, and the platform supplies the denominator. See [Data extraction](02_data_extraction) for what to pull from your HMIS.
+> Coverage estimation works by dividing the number of services delivered (the **count** flowing through the data quality modules) by a target-population denominator that the platform builds itself. If your original HMIS extract contained pre-calculated coverage rates instead of service counts, there is nothing for this module to compute — the count is the numerator, and the platform supplies the denominator. See [Data extraction](../02_data_extraction/) for what to pull from your HMIS.
 
 ---
 

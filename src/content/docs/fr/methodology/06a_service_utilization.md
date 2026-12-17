@@ -13,7 +13,7 @@ title: "Analyse de l'utilisation des services"
 
 Le module Utilisation des services montre la quantité de chaque service de santé délivrée au fil du temps : combien de consultations prénatales, d'accouchements, de vaccinations ou de consultations sont enregistrés chaque mois, et comment ces chiffres évoluent d'un trimestre à l'autre et d'une année à l'autre. Il présente aussi les indicateurs calculés, comme les taux et les proportions, et un tableau de bord qui colore chaque indicateur selon ses propres cibles.
 
-Il répond à la première question qu'un programme pose à ses données de routine : les gens utilisent-ils le service plus ou moins qu'avant, et où ? Il ne dit pas si un changement est inhabituel une fois prises en compte la tendance et la saisonnalité habituelles. À cette question répond le [module Détection des perturbations](06b_disruption_detection), qui estime le volume attendu pour chaque mois et signale les mois qui s'en écartent.
+Il répond à la première question qu'un programme pose à ses données de routine : les gens utilisent-ils le service plus ou moins qu'avant, et où ? Il ne dit pas si un changement est inhabituel une fois prises en compte la tendance et la saisonnalité habituelles. À cette question répond le [module Détection des perturbations](../06b_disruption_detection/), qui estime le volume attendu pour chaque mois et signale les mois qui s'en écartent.
 
 ### Raison d'être de l'analyse
 

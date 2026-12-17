@@ -120,19 +120,19 @@ This methodology documentation describes the complete FASTR approach to routine 
 
 ### Planning & preparation
 
-- [**Identify questions & indicators**](01_identify_questions_indicators) - Defining priority questions and selecting core indicators for FASTR implementation
-- [**Data extraction**](02_data_extraction) - Extracting and preparing HMIS data from DHIS2 for analysis
+- [**Identify questions & indicators**](../01_identify_questions_indicators/) - Defining priority questions and selecting core indicators for FASTR implementation
+- [**Data extraction**](../02_data_extraction/) - Extracting and preparing HMIS data from DHIS2 for analysis
 - [**The FASTR data analytics platform**](https://fastr-analytics.org/user-guide/) - Using the platform for automated analysis and visualization (user guide)
 
 ### Analytics modules (FASTR platform)
 
 The FASTR analytics platform includes six automated modules, described in five chapters:
 
-- [**Data quality assessment**](04_data_quality_assessment) - In the platform: Data quality assessment. Assessment of HMIS data quality through completeness, outlier detection, and consistency metrics
-- [**Data quality adjustment**](05_data_quality_adjustment) - In the platform: Data quality adjustments. Techniques for improving data accuracy by adjusting for outliers and incomplete reporting
-- [**Service utilization analysis**](06a_service_utilization) - In the platform: Service utilization. Service volumes and calculated indicators over time, with quarter-on-quarter and year-over-year change
-- [**Disruption detection**](06b_disruption_detection) - In the platform: Disruption detection. Two-part Bayesian model that flags real changes in service delivery among reporting facilities, separately from reporting gaps
-- [**Coverage estimates**](06c_coverage_estimates) - In the platform: Coverage denominators (Part 1) and Coverage estimates (Part 2). Methods for estimating service coverage and comparing trends to country targets
+- [**Data quality assessment**](../04_data_quality_assessment/) - In the platform: Data quality assessment. Assessment of HMIS data quality through completeness, outlier detection, and consistency metrics
+- [**Data quality adjustment**](../05_data_quality_adjustment/) - In the platform: Data quality adjustments. Techniques for improving data accuracy by adjusting for outliers and incomplete reporting
+- [**Service utilization analysis**](../06a_service_utilization/) - In the platform: Service utilization. Service volumes and calculated indicators over time, with quarter-on-quarter and year-over-year change
+- [**Disruption detection**](../06b_disruption_detection/) - In the platform: Disruption detection. Two-part Bayesian model that flags real changes in service delivery among reporting facilities, separately from reporting gaps
+- [**Coverage estimates**](../06c_coverage_estimates/) - In the platform: Coverage denominators (Part 1) and Coverage estimates (Part 2). Methods for estimating service coverage and comparing trends to country targets
 
 ## Acronyms and abbreviations
 

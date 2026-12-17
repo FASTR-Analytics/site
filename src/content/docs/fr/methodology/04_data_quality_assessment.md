@@ -35,7 +35,7 @@ FASTR adopte une approche à plusieurs volets, fondée sur la conviction que la 
 
 > **Rappel : les données d'entrée doivent être des volumes, pas des pourcentages**
 >
-> Ce module attend des **volumes bruts de services** (par exemple le nombre de visites, de doses ou d'accouchements déclarés par chaque établissement chaque mois). Les pourcentages, taux ou chiffres de couverture déjà calculés ne peuvent pas être analysés ici : la détection des valeurs aberrantes compare les valeurs à la distribution des volumes propre à chaque établissement (un pourcentage plafonné à 100 ne contient aucun signal), et les indicateurs de complétude dépendent de la déclaration ou non d'un volume. Voir [Extraction des données](02_data_extraction) pour savoir quoi extraire de votre SNIS.
+> Ce module attend des **volumes bruts de services** (par exemple le nombre de visites, de doses ou d'accouchements déclarés par chaque établissement chaque mois). Les pourcentages, taux ou chiffres de couverture déjà calculés ne peuvent pas être analysés ici : la détection des valeurs aberrantes compare les valeurs à la distribution des volumes propre à chaque établissement (un pourcentage plafonné à 100 ne contient aucun signal), et les indicateurs de complétude dépendent de la déclaration ou non d'un volume. Voir [Extraction des données](../02_data_extraction/) pour savoir quoi extraire de votre SNIS.
 
 ---
 
