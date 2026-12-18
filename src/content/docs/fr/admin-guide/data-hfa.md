@@ -76,7 +76,7 @@ Pour les nouveaux établissements et les modifications que vous prenez, vous pou
 
 ### Étape 6 — Vérifier et lancer
 
-Un résumé affiche tous les choix : le fichier de données, le fichier XLSForm, la colonne d'identifiant d'établissement, le point temporel, les filtres de lignes, les colonnes d'établissements associées, le nombre de nouveaux établissements, les modifications prises par colonne et les réassignations de valeurs. Lisez la notice : l'importation remplace toutes les données existantes du point temporel sélectionné et écrit les nouveaux établissements et les modifications prises dans la liste des établissements HFA. Cliquez sur **Démarrer l'importation** pour lancer.
+Un résumé affiche tous les choix : le fichier de données, le fichier XLSForm, la colonne d'identifiant d'établissement, le point temporel, les filtres de lignes, les colonnes d'établissements associées, le nombre de nouveaux établissements, les modifications prises par colonne et les réassignations de valeurs. Lisez la notice : l'importation remplace toutes les données existantes du point temporel sélectionné, écrit les nouveaux établissements et les modifications prises dans la liste des établissements HFA, et réinitialise les vérifications des indicateurs dont le code lit le dictionnaire pour ce point temporel. Cliquez sur **Démarrer l'importation** pour lancer.
 
 Un fichier dans lequel chaque ligne a un identifiant d'établissement et chaque nouvel établissement a des unités administratives complètes s'intègre automatiquement. Dans le cas contraire, l'importation se met en pause dans un état **à vérifier** avant qu'aucune écriture n'ait lieu.
 

@@ -76,7 +76,7 @@ For new facilities and the changes you take, you can reassign values facility by
 
 ### Step 6 — Review and launch
 
-A summary shows all choices: the data file, XLSForm file, facility ID column, time point, row filters, the facility column mappings, the count of new facilities, the changes taken per column, and any value reassignments. Read the notice: the import replaces all existing data for the selected time point and writes the new facilities and taken changes to the HFA facility list. Click **Start import** to launch.
+A summary shows all choices: the data file, XLSForm file, facility ID column, time point, row filters, the facility column mappings, the count of new facilities, the changes taken per column, and any value reassignments. Read the notice: the import replaces all existing data for the selected time point, writes the new facilities and taken changes to the HFA facility list, and resets the indicator reviews for any indicators whose code reads the dictionary for that time point. Click **Start import** to launch.
 
 A file in which every row has a facility ID and every new facility has complete admin areas integrates automatically. Otherwise the import pauses in a **needs review** state before anything is written.
 
