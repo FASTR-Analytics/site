@@ -1,5 +1,5 @@
 ---
-title: "Enquête téléphonique d'évaluation des établissements de santé (EES)"
+title: "Enquête téléphonique auprès des formations sanitaires (FOSA)"
 ---
 
 <!-- AUTO-TRANSLATED from 08_survey_hfa.md -->
@@ -11,22 +11,22 @@ title: "Enquête téléphonique d'évaluation des établissements de santé (EES
 
 ### Objectif du module
 
-Le module d'analyse de l'enquête d'évaluation des établissements de santé (EES) complète les données de routine du SNIS en recueillant des informations directement auprès des établissements de santé par des enquêtes téléphoniques. Les données de routine assurent un suivi continu des volumes de services fournis ; les enquêtes téléphoniques évaluent les lacunes de la prestation de soins primaires et saisissent des dimensions absentes des systèmes administratifs : disponibilité des services, capacité opérationnelle des établissements, effet des chocs sur la performance des soins de santé primaires, difficultés de prestation et autres caractéristiques des établissements.
+Le module d'analyse de l'enquête auprès des formations sanitaires (FOSA) complète les données de routine du SNIS en recueillant des informations directement auprès des établissements de santé par des enquêtes téléphoniques. Les données de routine assurent un suivi continu des volumes de services fournis ; les enquêtes téléphoniques évaluent les lacunes de la prestation de soins primaires et saisissent des dimensions absentes des systèmes administratifs : disponibilité des services, capacité opérationnelle des établissements, effet des chocs sur la performance des soins de santé primaires, difficultés de prestation et autres caractéristiques des établissements.
 
-L'enquête téléphonique EES à cycle rapide de FASTR est conçue pour être peu coûteuse et souple, et pour appuyer le suivi du système de soins primaires en renforçant l'utilisation systématique et rapide des données des établissements pour la décision. En contactant directement les établissements de soins primaires, l'enquête recueille en temps réel des informations sur l'état opérationnel, le personnel, la disponibilité des intrants et la prestation de services, qui peuvent être triangulées avec les données de routine du SNIS pour produire une information exploitable sur la prestation des services de santé.
+L'enquête téléphonique FOSA à cycle rapide de FASTR est conçue pour être peu coûteuse et souple, et pour appuyer le suivi du système de soins primaires en renforçant l'utilisation systématique et rapide des données des établissements pour la décision. En contactant directement les établissements de soins primaires, l'enquête recueille en temps réel des informations sur l'état opérationnel, le personnel, la disponibilité des intrants et la prestation de services, qui peuvent être triangulées avec les données de routine du SNIS pour produire une information exploitable sur la prestation des services de santé.
 
 ### Que sont les enquêtes téléphoniques à cycle rapide auprès des établissements de santé ?
 
-Des systèmes de soins de santé primaires efficaces sont indispensables pour passer à l'échelle les interventions à fort impact et améliorer les résultats en SRMNIA-N. Des enquêtes téléphoniques longitudinales à cycle rapide, menées auprès des établissements de santé, constituent une plateforme de suivi continu qui permet aux pays de :
+Des systèmes de soins de santé primaires efficaces sont indispensables pour étendre à grande échelle les interventions à fort impact et améliorer les résultats en santé reproductive, maternelle, néonatale, infantile et des adolescents, et en nutrition (SRMNIA-N). Des enquêtes téléphoniques longitudinales à cycle rapide, menées auprès des établissements de santé, constituent une plateforme de suivi continu qui permet aux pays de :
 
 1. Évaluer en continu la capacité opérationnelle des soins primaires et repérer les obstacles à des soins de qualité, avec des boucles de rétroaction qui orientent les actions de renforcement à plusieurs niveaux
-2. Suivre de près la mise en œuvre des réformes du système de santé, avec les éléments nécessaires pour corriger le cap ou passer à l'échelle
+2. Suivre de près la mise en œuvre des réformes du système de santé, avec les éléments nécessaires pour corriger le tir ou étendre la mise en œuvre
 3. Saisir les effets d'événements imprévus, comme les épidémies, les catastrophes naturelles ou les violences, sur le système de santé, et ainsi mesurer en quasi-temps réel la résilience du système de soins primaires
 4. Suivre l'évolution de la performance du système de santé dans le temps
 
 ### Raison d'être de l'analyse
 
-Les données de routine du SNIS indiquent *combien* de services sont fournis, mais pas *pourquoi* les schémas de prestation changent. Les enquêtes téléphoniques auprès des établissements répondent à des questions que les données de routine ne peuvent pas traiter :
+Les données de routine du SNIS indiquent *combien* de services sont fournis, mais pas *pourquoi* la prestation évolue. Les enquêtes téléphoniques auprès des établissements répondent à des questions que les données de routine ne peuvent pas traiter :
 
 - Les intrants essentiels, vaccins et médicaments sont-ils disponibles pour répondre à la demande de services ?
 - Le personnel formé est-il présent ?
@@ -34,7 +34,7 @@ Les données de routine du SNIS indiquent *combien* de services sont fournis, ma
 - Quels processus d'amélioration de la qualité sont en place ?
 - Comment l'établissement travaille-t-il avec la communauté qu'il dessert ?
 
-En reliant les réponses à l'enquête aux schémas des données de routine, l'approche FASTR permet une interprétation plus fine des tendances de prestation de services. L'analyse conjointe aide les décideurs à comprendre comment la disponibilité des services et la capacité opérationnelle se rapportent à l'utilisation des services, aux perturbations et à la couverture. Les désagrégations par établissement et par zone géographique, par exemple la comparaison entre niveaux de soins, ou entre régions couvertes par des projets ou réformes prioritaires et régions non couvertes, racontent une histoire plus complète de l'effet des réformes sur l'offre et la demande du système de santé.
+En reliant les réponses à l'enquête aux tendances des données de routine, l'approche FASTR permet une interprétation plus fine des tendances de prestation de services. L'analyse conjointe aide les décideurs à comprendre comment la disponibilité des services et la capacité opérationnelle sont liées à l'utilisation des services, aux perturbations et à la couverture. Les désagrégations par établissement et par zone géographique, par exemple la comparaison entre niveaux de soins, ou entre régions couvertes par des projets ou réformes prioritaires et régions non couvertes, donnent une image plus complète de l'effet des réformes sur l'offre et la demande de soins.
 
 ### Points clés
 
@@ -50,23 +50,23 @@ En reliant les réponses à l'enquête aux schémas des données de routine, l'a
 
 ### Approche d'échantillonnage
 
-L'EES FASTR repose sur un échantillon aléatoire stratifié d'établissements de soins primaires suivis de façon longitudinale dans le temps, avec une stratification généralement fondée sur :
+L'enquête FOSA de FASTR repose sur un échantillon aléatoire stratifié d'établissements de soins primaires suivis dans le temps, avec une stratification généralement fondée sur :
 
-1. **La région géographique** - Assurer la représentation des provinces/districts, dans la mesure du possible
-2. **Le type d'établissement** - Hôpitaux de district, centres de santé, postes de santé
-3. **Le statut de l'établissement** - Public, privé, confessionnel
-4. **Le statut de rapportage dans le SNIS** - Établissements qui rapportent activement et établissements qui ne rapportent pas
+1. **La région géographique** : assurer la représentation des provinces/districts, dans la mesure du possible
+2. **Le type d'établissement** : hôpitaux de district, centres de santé, postes de santé
+3. **Le statut de l'établissement** : public, privé, confessionnel
+4. **Le statut de rapportage dans le SNIS** : établissements qui rapportent activement et établissements qui ne rapportent pas
 
 La taille de l'échantillon est déterminée par la précision requise pour les indicateurs clés et par les ressources disponibles pour la collecte.
 
 ### Collecte des données
 
-Les enquêtes téléphoniques sont menées par des enquêteurs formés à l'aide d'un questionnaire standardisé. Caractéristiques principales :
+Les enquêtes téléphoniques sont menées par des enquêteurs formés, qui utilisent un questionnaire standardisé. Caractéristiques principales :
 
 - **Répondant** : le responsable de l'établissement ou un agent de santé désigné
 - **Durée** : 30 à 45 minutes par établissement
 - **Fréquence** : trimestrielle, ou selon les besoins du pays
-- **Contrôle qualité** : rappels, supervision, validation des données
+- **Contrôle qualité** : contre-appels, supervision des enquêteurs, validation des données
 
 ### Validité des enquêtes téléphoniques
 
@@ -74,9 +74,9 @@ Les enquêtes téléphoniques ont été validées par rapport aux enquêtes en p
 
 ### Structure du questionnaire
 
-Le questionnaire EES standard de FASTR est administré au fil de quatre contacts trimestriels avec un panel d'établissements de santé. Il compte dix modules de base : trois sont collectés chaque trimestre, les sept autres une fois par an, lors d'un seul passage. Les questions sont tirées du cadre de mesure des soins de santé primaires de l'OMS (PHCMFI) et harmonisées avec les outils d'évaluation des établissements HHFA, SARA, SPA et SDI. La structure finale du questionnaire et la conception des modules sont adaptées par chaque pays et peuvent différer d'un pays à l'autre.
+Le questionnaire FOSA standard de FASTR est administré au fil de quatre contacts trimestriels avec un panel d'établissements de santé. Il compte dix modules de base : trois sont collectés chaque trimestre, les sept autres une fois par an, lors d'une seule vague. Les questions sont tirées du cadre de mesure des soins de santé primaires de l'OMS (PHCMFI) et harmonisées avec les outils d'évaluation des formations sanitaires HHFA (évaluation harmonisée des formations sanitaires), SARA (disponibilité et capacité opérationnelle des services), SPA (évaluation de la prestation des services) et SDI (indicateurs de prestation de services). La structure finale du questionnaire et la conception des modules sont adaptées par chaque pays et peuvent différer d'un pays à l'autre.
 
-| Passage 1 | Passage 2 | Passage 3 | Passage 4 |
+| Vague 1 | Vague 2 | Vague 3 | Vague 4 |
 |-----------|-----------|-----------|-----------|
 | Caractéristiques de l'établissement | Caractéristiques de l'établissement\* | Caractéristiques de l'établissement\* | Caractéristiques de l'établissement\* |
 | Chocs et résilience | Chocs et résilience | Chocs et résilience | Chocs et résilience |
@@ -85,7 +85,7 @@ Le questionnaire EES standard de FASTR est administré au fil de quatre contacts
 | Disponibilité des services | Financement | Processus d'amélioration de la qualité | Personnel et effectifs |
 | | Engagement communautaire | | Leadership et coordination |
 
-\* Posé uniquement aux établissements de remplacement. Des questions propres au contexte local sont ajoutées lors de l'adaptation du questionnaire.
+\* Posé uniquement aux établissements entrés dans le panel en remplacement. Des questions propres au contexte local sont ajoutées lors de l'adaptation du questionnaire.
 
 **Modules trimestriels**
 
@@ -111,13 +111,13 @@ Des modules optionnels couvrent la préparation aux urgences, la vaccination (av
 
 ### Principes d'adaptation
 
-Le questionnaire EES standard de FASTR est un point de départ à adapter au contexte de chaque pays. Principaux points d'adaptation :
+Le questionnaire FOSA standard de FASTR est un point de départ à adapter au contexte de chaque pays. Principaux points d'adaptation :
 
-1. **Langue** - Traduction et rétrotraduction
-2. **Terminologie du système de santé** - S'aligner sur les appellations locales
-3. **Priorités d'indicateurs** - Privilégier les services pertinents au niveau national
-4. **Sauts de questions** - Les ajuster selon les types d'établissements et leur pertinence dans le pays
-5. **Modalités de réponse** - Les faire correspondre au contexte local (par exemple les noms des intrants)
+1. **Langue** : traduction et rétrotraduction
+2. **Terminologie du système de santé** : s'aligner sur les appellations locales
+3. **Priorités d'indicateurs** : privilégier les services pertinents au niveau national
+4. **Sauts de questions** : les ajuster selon les types d'établissements et leur pertinence dans le pays
+5. **Modalités de réponse** : les faire correspondre au contexte local (par exemple les noms des intrants)
 
 ### Processus d'adaptation
 
@@ -142,17 +142,17 @@ Intégrer les retours du pré-test et préparer la version finale pour la collec
 
 ### Relier les réponses à l'enquête aux données du SNIS
 
-Une caractéristique clé de l'approche FASTR est la comparaison des réponses à l'enquête téléphonique avec les données de routine du SNIS. Elle comprend la comparaison agrégée des résultats au niveau national ou infranational, ainsi que l'analyse liée des mêmes établissements. Ces analyses permettent :
+Une caractéristique clé de l'approche FASTR est la comparaison des réponses à l'enquête téléphonique avec les données de routine du SNIS. Elle comprend la comparaison agrégée des résultats au niveau national ou infranational, ainsi que l'analyse croisée, établissement par établissement. Ces analyses permettent :
 
-1. **La validation** - Vérifier si la disponibilité des services déclarée dans l'enquête correspond aux schémas de rapportage du SNIS
-2. **La contextualisation** - Comprendre les raisons possibles pour lesquelles les données de routine présentent certains schémas
-3. **La triangulation** - Comparer plusieurs sources de données pour les mêmes établissements afin d'obtenir une image plus complète
+1. **La validation** : vérifier si la disponibilité des services déclarée dans l'enquête correspond aux données rapportées dans le SNIS
+2. **La contextualisation** : comprendre pourquoi les données de routine évoluent de telle ou telle façon
+3. **La triangulation** : comparer plusieurs sources de données pour les mêmes établissements afin d'obtenir une image plus complète
 
-### Cas d'usage de l'analyse liée
+### Exemples d'utilisation de l'analyse croisée
 
 - **Établissements qui ne rapportent pas** : l'enquête confirme si l'établissement est fermé ou s'il ne rapporte simplement pas
-- **Variations des volumes de services** : l'enquête montre comment les variations des volumes de services se rapportent à des facteurs de prestation tels que la disponibilité des équipements, les ruptures de stock de médicaments ou le personnel
-- **Interprétation de la qualité** : les données de l'enquête éclairent les alertes de qualité des données de routine
+- **Variations des volumes de services** : l'enquête montre comment les variations des volumes de services sont liées à des facteurs de prestation tels que la disponibilité des équipements, les ruptures de stock de médicaments ou le personnel
+- **Interprétation de la qualité** : les données de l'enquête aident à interpréter les alertes sur la qualité des données de routine
 
 ---
 
@@ -178,7 +178,7 @@ Un indicateur FOSA est défini une seule fois, puis calculé pour chaque établi
 
 - **Code de l'indicateur** : une formule portant sur les variables de la vague, qui donne la valeur de chaque établissement, soit oui/non (indicateur **binaire**), soit un nombre (indicateur **numérique**). Par exemple, `inf_19 == 1` vaut oui lorsque le code de réponse est 1.
 - **Code filtre** (facultatif) : une formule oui/non qui détermine quels établissements sont pris en compte. Une condition comme « parmi les établissements qui disposent d'un véhicule » se met dans le filtre ; c'est donc lui qui définit le dénominateur.
-- **Agrégation** : **moyenne** ou **somme**. Un indicateur binaire agrégé par la moyenne donne le pourcentage d'établissements où la condition est remplie. Un indicateur numérique donne la moyenne par établissement avec la moyenne, et le total sur l'ensemble des établissements avec la somme.
+- **Agrégation** : **moyenne** ou **somme**. Un indicateur binaire agrégé par la moyenne donne le pourcentage d'établissements où la condition est remplie. Pour un indicateur numérique, la moyenne donne la valeur moyenne par établissement, et la somme donne le total pour l'ensemble des établissements.
 - **Catégorie, sous-catégorie et catégories de service**, qui organisent la liste des indicateurs et les graphiques.
 - **Groupe de variantes** (facultatif) : la ventilation d'un indicateur par élément, chaque élément ayant son propre code, par exemple un vaccin administré en stratégie fixe ou en stratégie mobile.
 
@@ -206,14 +206,14 @@ Un indicateur peut n'avoir aucune valeur pour une vague, le plus souvent parce q
 - **Observées** : uniquement les vagues où l'indicateur a été mesuré.
 - **Avec valeurs reportées** : une vague où l'indicateur n'a aucune valeur est complétée avec les valeurs des établissements de la vague mesurée précédente, ou de la vague mesurée suivante lorsque le manque se situe avant la première. Les vagues suivent l'ordre défini sur la page **Points temporels**. La vague complétée reproduit exactement les résultats de la vague source et indique de quelle vague elle provient.
 
-Le report des valeurs comble un manque dans une série ; ce ne sont pas de nouvelles données. Les figures qui utilisent des valeurs reportées doivent le signaler.
+Le report des valeurs comble un manque dans une série ; il ne s'agit pas de nouvelles données. Les figures qui utilisent des valeurs reportées doivent le signaler.
 
 ### Résultats produits
 
 | Résultat | Ce qu'il montre |
 |---|---|
-| **Indicateurs HFA** (observées, et avec valeurs reportées) | Chaque indicateur par vague et par zone, en pourcentage, en moyenne ou en total selon son type et son agrégation |
-| **Indicateurs HFA par élément de variante** (observées, et avec valeurs reportées) | Les indicateurs qui ont un groupe de variantes, ventilés par élément |
+| **Indicateurs HFA** (valeurs observées et valeurs reportées) | Chaque indicateur par vague et par zone, en pourcentage, en moyenne ou en total selon son type et son agrégation |
+| **Indicateurs HFA par élément de variante** (valeurs observées et valeurs reportées) | Les indicateurs qui ont un groupe de variantes, ventilés par élément |
 | **Taux de « Ne sait pas » HFA** | Part des établissements qui ont répondu « ne sait pas », parmi ceux auxquels la question s'appliquait |
 | **Taux de données manquantes HFA** | Part des établissements sans réponse, parmi ceux auxquels la question s'appliquait |
 
@@ -230,14 +230,14 @@ Les taux de « ne sait pas » et de données manquantes servent à contrôler la
 
 ## Utilisation des données et prise de décision
 
-### Utiliser les résultats de l'EES
+### Utiliser les résultats de l'enquête FOSA
 
 Les résultats de l'enquête doivent servir à :
 
-1. **Interpréter les données de routine** - Expliquer les schémas observés dans les données du SNIS
-2. **Évaluer la capacité opérationnelle des établissements** - Repérer les zones où elle est faible pour y répondre concrètement
-3. **Gérer la chaîne d'approvisionnement** - Suivre les ruptures de stock
-4. **Renforcer le système de santé** - Orienter les améliorations plus larges du système
+1. **Interpréter les données de routine** : expliquer les tendances observées dans les données du SNIS
+2. **Évaluer la capacité opérationnelle des établissements** : repérer les zones où elle est faible pour y répondre concrètement
+3. **Gérer la chaîne d'approvisionnement** : suivre les ruptures de stock
+4. **Renforcer le système de santé** : orienter les améliorations plus larges du système
 
 ---
 

@@ -9,11 +9,13 @@
  *
  * Target:   src/content/docs/methodology/        (EN)
  *           src/content/docs/fr/methodology/     (FR)
+ *           src/content/docs/pt/methodology/     (PT)
  *           public/methodology/resources/        (images)
  *
  * Rules — intentionally simple so upstream changes propagate cleanly:
  *   • Every top-level .md in methodology/  → EN docs
  *   • Every fr/*.md                        → FR docs
+ *   • Every pt/*.md                        → PT docs
  *   • All of resources/ (repo root)        → public image dir
  *   • Files in SKIP_FILES are never copied (covered elsewhere on site)
  *   • Files in PRESERVE_FILES survive the dest wipe (site-maintained copy)
@@ -33,7 +35,10 @@ const METHODOLOGY_SRC = "methodology";
 const RESOURCES_SRC = "resources";
 const EN_DST = "src/content/docs/methodology";
 const FR_DST = "src/content/docs/fr/methodology";
+const PT_DST = "src/content/docs/pt/methodology";
 const ASSETS_DST = "public/methodology/resources";
+
+type Lang = "en" | "fr" | "pt";
 
 // Covered by user-guide / admin-guide / overview sections on the site,
 // or otherwise not wanted in the vendored methodology tree.
@@ -249,7 +254,7 @@ function convertCollapsibles(text: string): string {
 function resolveCitations(
   text: string,
   bib: BibMap,
-  lang: "en" | "fr",
+  lang: Lang,
 ): string {
   const used = new Set<string>();
   const replaced = text.replace(CITE_GROUP, (match, group: string) => {
@@ -264,7 +269,7 @@ function resolveCitations(
     return `(${formatted.join("; ")})`;
   });
   if (used.size === 0) return replaced;
-  const heading = lang === "fr" ? "Références" : "References";
+  const heading = { en: "References", fr: "Références", pt: "Referências" }[lang];
   const items = [...used]
     .map((k) => bib.get(k)!)
     .sort((a, b) => (a.authors[0]?.surname ?? "").localeCompare(b.authors[0]?.surname ?? ""))
@@ -275,7 +280,7 @@ function resolveCitations(
 
 function normalise(
   text: string,
-  ctx: { bib: BibMap; lang: "en" | "fr" },
+  ctx: { bib: BibMap; lang: Lang },
 ): string {
   let out = text
     .replace(SLIDE_BLOCK, "")
@@ -370,7 +375,7 @@ async function main(): Promise<void> {
     );
 
     console.log("→ Cleaning destinations (preserving site-owned files)…");
-    for (const d of [EN_DST, FR_DST]) {
+    for (const d of [EN_DST, FR_DST, PT_DST]) {
       await Deno.mkdir(d, { recursive: true });
       await cleanMarkdown(d);
     }
@@ -382,6 +387,9 @@ async function main(): Promise<void> {
 
     console.log("→ Copying French markdown…");
     await copyMarkdownFlat(join(tmp, "repo", METHODOLOGY_SRC, "fr"), FR_DST);
+
+    console.log("→ Copying Portuguese markdown…");
+    await copyMarkdownFlat(join(tmp, "repo", METHODOLOGY_SRC, "pt"), PT_DST);
 
     console.log("→ Copying image resources…");
     const resSrc = join(tmp, "repo", RESOURCES_SRC);
@@ -395,7 +403,7 @@ async function main(): Promise<void> {
     const bib = await readBib(join(tmp, "repo", METHODOLOGY_SRC, "references.bib"));
 
     console.log("→ Normalising for Starlight…");
-    for (const [dst, lang] of [[EN_DST, "en"], [FR_DST, "fr"]] as const) {
+    for (const [dst, lang] of [[EN_DST, "en"], [FR_DST, "fr"], [PT_DST, "pt"]] as const) {
       for await (const f of walk(dst, { exts: [".md"], maxDepth: 1 })) {
         if (!f.isFile || PRESERVE_FILES.has(f.name)) continue;
         await Deno.writeTextFile(
