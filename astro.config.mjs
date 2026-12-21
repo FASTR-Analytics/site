@@ -47,7 +47,9 @@ export default defineConfig({
         root: { label: "English", lang: "en" },
         fr: { label: "Français", lang: "fr" },
       },
-      customCss: ["katex/dist/katex.min.css", "./src/styles/tailwind.css"],
+      // tailwind.css must stay first: it starts with @import "tailwindcss",
+      // which is ignored if any other CSS comes before it in the bundle.
+      customCss: ["./src/styles/tailwind.css", "katex/dist/katex.min.css"],
       components: {
         ThemeSelect: "./src/components/EmptyThemeSelect.astro",
         ThemeProvider: "./src/components/ForceLightThemeProvider.astro",
