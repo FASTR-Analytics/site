@@ -352,7 +352,7 @@ Le module dépend des paquets R suivants :
 </details>
 
 <details>
-<summary>1. `roll_fill()`</summary>
+<summary>1. <code>roll_fill()</code></summary>
 
 
 Calcule une moyenne mobile sur la série d'un établissement pour un indicateur.
@@ -364,7 +364,7 @@ Calcule une moyenne mobile sur la série d'un établissement pour un indicateur.
 </details>
 
 <details>
-<summary>2. `smly_lookup()`</summary>
+<summary>2. <code>smly_lookup()</code></summary>
 
 
 Recherche la valeur du même mois de l'année précédente pour les lignes encore à remplir : le compte brut du même mois civil un an plus tôt, utilisé seulement si ce compte n'est pas manquant, n'est pas signalé comme aberrant et s'il existe exactement un tel enregistrement.
@@ -372,7 +372,7 @@ Recherche la valeur du même mois de l'année précédente pour les lignes encor
 </details>
 
 <details>
-<summary>3. `adjust_outliers_step()`</summary>
+<summary>3. <code>adjust_outliers_step()</code></summary>
 
 
 Remplace les valeurs ayant `outlier_flag == 1`, en utilisant dans l'ordre : moyenne mobile centrée, moyenne mobile prospective, moyenne mobile rétrospective, même mois de l'année précédente, moyenne de l'établissement. Les valeurs valides sont les comptes non manquants qui ne sont pas signalés comme aberrants.
@@ -380,7 +380,7 @@ Remplace les valeurs ayant `outlier_flag == 1`, en utilisant dans l'ordre : moye
 </details>
 
 <details>
-<summary>4. `adjust_completeness_step()`</summary>
+<summary>4. <code>adjust_completeness_step()</code></summary>
 
 
 Remplit les mois-établissement où le compte de travail est manquant, dans le même ordre : moyennes mobiles centrée, prospective et rétrospective, même mois de l'année précédente, moyenne de l'établissement.
@@ -388,7 +388,7 @@ Remplit les mois-établissement où le compte de travail est manquant, dans le m
 </details>
 
 <details>
-<summary>5. `apply_adjustments_scenarios()`</summary>
+<summary>5. <code>apply_adjustments_scenarios()</code></summary>
 
 
 Exécute les quatre scénarios sur une seule table et la renvoie avec quatre colonnes `count_final_*`.

@@ -187,6 +187,24 @@ const BIB_PLACEHOLDER = /##\s+(?:References|Références)\s*\n+\\full_bibliograp
 // Lonely horizontal rule left dangling after SLIDE blocks are stripped.
 const TRAILING_HR = /\n---\s*(?:\n\s*)*$/;
 
+// A collapsible title goes inside raw <summary> HTML, where Markdown is not
+// parsed. Convert the inline Markdown that titles use (`code`, **bold**,
+// *italic*) to HTML so it does not show as literal backticks or asterisks.
+function summaryHtml(title: string): string {
+  const esc = (t: string) =>
+    t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return title
+    .split(/(`[^`]+`)/)
+    .map((part) =>
+      part.startsWith("`") && part.endsWith("`") && part.length > 1
+        ? `<code>${esc(part.slice(1, -1))}</code>`
+        : esc(part)
+            .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+            .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
+    )
+    .join("");
+}
+
 function convertCollapsibles(text: string): string {
   const lines = text.split("\n");
   const out: string[] = [];
@@ -218,7 +236,7 @@ function convertCollapsibles(text: string): string {
     }
     while (body.length && body[body.length - 1] === "") body.pop();
     out.push(`<details${open ? " open" : ""}>`);
-    out.push(`<summary>${title}</summary>`);
+    out.push(`<summary>${summaryHtml(title)}</summary>`);
     out.push("");
     out.push(...body);
     out.push("");
