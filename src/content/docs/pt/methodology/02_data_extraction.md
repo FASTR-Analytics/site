@@ -1,6 +1,6 @@
 ---
 title: "Extração de dados"
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-22
 ---
 
 <!-- AUTO-TRANSLATED from 02_data_extraction.md -->
@@ -26,7 +26,7 @@ A abordagem FASTR dá prioridade ao ajustamento sistemático da qualidade dos da
 
 Estes procedimentos exigem operações de processamento de dados e estatísticas que não podem ser implementadas no ambiente analítico nativo do DHIS2.
 
-**Complexidade da análise
+**Complexidade da análise**
 
 O FASTR aplica métodos estatísticos que têm em conta a sazonalidade e as lacunas de notificação, e que vão além da análise descritiva de tendências disponível no DHIS2. Enquanto o DHIS2 suporta a visualização de tendências brutas de prestação de serviços, o FASTR permite capacidades analíticas adicionais, incluindo:
 
@@ -41,16 +41,16 @@ A escolha entre confiar apenas na análise do DHIS2 e aplicar a abordagem FASTR 
 >
 > O pipeline FASTR requer **contagens de serviços brutos** - o número real de eventos relatados por cada instalação a cada mês (por exemplo, *"152 crianças receberam Penta1 nesta instalação em março de 2024"*). Ele **não** aceita porcentagens, proporções, taxas ou números de cobertura pré-calculados.
 >
-> **Porque é que isto é importante
+> **Porque é que isto é importante**
 >
 > - **A deteção de valores atípicos funciona com base na magnitude.** Um estabelecimento que regista 850 visitas ANC1 quando o seu intervalo habitual é de 100-200 é obviamente um valor atípico. O mesmo estabelecimento que comunica *"92% de cobertura "* não nos diz nada - a percentagem é limitada por 100, oculta o volume subjacente e apaga o sinal que utilizamos para assinalar erros de comunicação.
-> - **Para obter um total regional ou nacional, a plataforma soma as contagens dos estabelecimentos. A média das percentagens entre estabelecimentos de diferentes dimensões dá uma resposta errada (um hospital com 100 camas e um posto de saúde com 5 camas teriam o mesmo peso).
+> - **As contagens podem somar-se entre unidades sanitárias; as percentagens não.** Para obter um total regional ou nacional, a plataforma soma as contagens dos estabelecimentos. A média das percentagens entre estabelecimentos de diferentes dimensões dá uma resposta errada (um hospital com 100 camas e um posto de saúde com 5 camas teriam o mesmo peso).
 > - **O módulo Denominadores de cobertura deriva a população alvo (mulheres grávidas, bebés, etc.) dos dados do HMIS, inquéritos e projecções da ONU. O módulo Estimativas de cobertura calcula então a cobertura como `count ÷ denominator`. Se introduzir uma % de cobertura diretamente, não há contagem a dividir nem comparação a fazer.
 > - **O ajustamento imputa contagens.** Os módulos de avaliação e de ajustes da qualidade dos dados detetam valores anómalos utilizando limiares estatísticos em valores brutos e preenchem os meses em falta com a média dos meses vizinhos. Ambos os métodos são estatisticamente insignificantes em percentagens.
 >
 > **O que extrair:** apenas o numerador - número de serviços prestados, doses administradas, visitas registadas, óbitos registados, etc. A plataforma trata da agregação, do ajustamento e do cálculo da cobertura.
 >
-> **Armadilhas comuns a evitar
+> **Armadilhas comuns a evitar**
 >
 > - Os *"elementos de dados "* do DHIS2 que armazenam diretamente a % de cobertura (por exemplo, `ANC1 coverage rate`) - extrair antes a contagem subjacente (por exemplo, `ANC1 visits — first contact`).
 > - Indicadores pré-agregados por mês ou trimestre a nível distrital - extrair em vez disso as linhas do mês da instalação.
@@ -64,7 +64,7 @@ Os dados devem ser extraídos para cada **indicador de interesse**, a **nível d
 - Os dados devem ser guardados em formato **.csv**
 - Os dados podem ser armazenados num único ficheiro ou divididos em vários ficheiros, que podem ser combinados durante o carregamento para a plataforma de análise
 
-**Porquê dados mensais ao nível do estabelecimento?
+**Porquê dados mensais ao nível do estabelecimento?**
 
 A utilização dos dados mais pormenorizados disponíveis permite uma avaliação mais precisa dos padrões de comunicação e dos problemas de qualidade dos dados. Os dados mensais a nível dos estabelecimentos permitem um ajuste robusto da exaustividade dos relatórios, a identificação de anomalias específicas dos estabelecimentos e a estimativa das tendências ao longo do tempo, tendo em conta as variações sazonais. Este nível de granularidade apoia a plena aplicação da metodologia FASTR.
 
@@ -79,7 +79,7 @@ O conjunto de dados extraído deve incluir o seguinte conjunto mínimo de variá
 | Nome do indicador | Nome do indicador | Total / contagem
 | Total / contagem | Valor agregado do indicador
 
-**Termos da unidade organizacional
+**Termos da unidade organizacional**
 
 | Termo | Descrição |
 |------|-------------|
@@ -93,7 +93,7 @@ O conjunto de dados extraído deve incluir o seguinte conjunto mínimo de variá
 | Código padronizado da unidade organizacional
 | Descrição da unidade organizacional
 
-**Termos do período
+**Termos do período**
 
 | Termo | Descrição |
 |------|-------------|
@@ -130,7 +130,7 @@ Para a implementação inicial, é geralmente recomendado extrair aproximadament
 
 Uma série cronológica plurianual melhora a fiabilidade da estimativa das tendências e do ajustamento sazonal.
 
-**Atualização de rotina da análise FASTR
+**Atualização de rotina da análise FASTR**
 
 Para actualizações de rotina (por exemplo, implementação trimestral):
 

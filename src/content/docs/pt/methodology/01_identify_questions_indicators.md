@@ -32,7 +32,7 @@ Especificamente, esta secção abrange:
 
 A utilização efectiva dos dados de rotina depende de questões analíticas bem definidas. As questões prioritárias fornecem orientações para as análises FASTR e ajudam a garantir que os resultados são relevantes e acionáveis para os decisores.
 
-**As caraterísticas de uma boa pergunta prioritária incluem
+**As caraterísticas de uma boa pergunta prioritária incluem**
 
 - **Aborda um problema prioritário**
   Centra-se em tópicos de interesse claro para os decisores políticos e gestores de programas.
@@ -54,11 +54,11 @@ A utilização efectiva dos dados de rotina depende de questões analíticas bem
 Ao avaliar se uma questão é prioritária, as seguintes considerações são úteis:
 
 - **Quem** é o público-alvo?  
-- **O que é que eles precisam ou querem saber?  
-- **Quando é que precisam da informação?  
+- **O que é que eles precisam ou querem saber?**  
+- **Quando é que precisam da informação?**  
 - **Qual o período ou acontecimento** de interesse?  
-- **Porque é que esta informação é necessária?  
-- **Como é que os resultados vão ser utilizados?
+- **Porque é que esta informação é necessária?**  
+- **Como é que os resultados vão ser utilizados?**
 
 ### O que é que queremos dizer com "respondível"?
 
@@ -79,10 +79,10 @@ A estrutura PICO, comummente utilizada na saúde pública e na investigação ba
 
 | Componente | Descrição |
 |----------|-------------|
-| População** | A população ou grupo de interesse
-| Intervenção** | O serviço, programa ou ação que está a ser examinado
-| Comparação** | A linha de base ou condição de comparação relevante, se aplicável
-| Resultado** | A mudança esperada ou o objetivo de saúde pública
+| **População** | A população ou grupo de interesse
+| **Intervenção** | O serviço, programa ou ação que está a ser examinado
+| **Comparação** | A linha de base ou condição de comparação relevante, se aplicável
+| **Resultado** | A mudança esperada ou o objetivo de saúde pública
 
 ---
 
@@ -99,10 +99,10 @@ A seleção de indicadores é fundamental para a qualidade e a utilidade da aná
 - **Exaustividade**
   A exaustividade dos relatórios é elevada em todas as instalações e ao longo do tempo.
 
-- **Frequência
+- **Frequência**
   O indicador é comunicado com frequência suficiente (normalmente mensal) para permitir uma análise de ciclo rápido.
 
-- **Tipo
+- **Tipo**
   O indicador representa uma contagem de serviços prestados.
 
 ### Porquê concentrar-se em indicadores de grande volume?
@@ -143,7 +143,7 @@ Embora possam ser utilizados métodos estatísticos como a imputação para trat
 - Os numeradores e denominadores podem ser afectados por diferentes fontes de erro.  
 - Separar as contagens da estimativa do denominador permite um ajustamento mais transparente e flexível.
 
-**A mortalidade como um acontecimento raro
+**A mortalidade como um acontecimento raro**
 
 - Os indicadores de mortalidade são normalmente de baixa frequência e não se adequam a ajustamentos frequentes.  
 - Estes indicadores são geralmente melhor analisados utilizando dados anuais do que mensais ou trimestrais.
