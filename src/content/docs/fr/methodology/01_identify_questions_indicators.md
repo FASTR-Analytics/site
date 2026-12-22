@@ -1,5 +1,6 @@
 ---
 title: "Identifier les questions et les indicateurs"
+lastUpdated: 2026-12-22
 ---
 
 <!-- AUTO-TRANSLATED from 01_identify_questions_indicators.md -->
@@ -208,5 +209,4 @@ Avant l'extraction, l'équipe vérifie comment chaque indicateur retenu est sais
 
 ---
 
-**Dernière mise à jour** : 06-05-2026
 **Contact** : <fastr@worldbank.org>

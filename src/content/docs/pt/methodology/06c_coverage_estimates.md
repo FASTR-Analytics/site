@@ -1,5 +1,6 @@
 ---
 title: "Estimativas de cobertura"
+lastUpdated: 2026-12-21
 ---
 
 <!-- AUTO-TRANSLATED from 06c_coverage_estimates.md -->

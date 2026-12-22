@@ -1,5 +1,6 @@
 ---
 title: "Extraction des données"
+lastUpdated: 2026-12-22
 ---
 
 <!-- AUTO-TRANSLATED from 02_data_extraction.md -->
@@ -217,5 +218,4 @@ Une importation change les données de l'instance, pas ce que montrent les visua
 
 ---
 
-**Dernière mise à jour** : 06-05-2026
 **Contact** : <fastr@worldbank.org>

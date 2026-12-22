@@ -1,5 +1,6 @@
 ---
 title: "Health facility assessment (HFA) phone survey"
+lastUpdated: 2026-12-21
 ---
 
 ## Background and purpose

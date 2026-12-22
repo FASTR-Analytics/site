@@ -1,5 +1,6 @@
 ---
 title: "Ajustamento da qualidade dos dados"
+lastUpdated: 2026-12-17
 ---
 
 <!-- AUTO-TRANSLATED from 05_data_quality_adjustment.md -->

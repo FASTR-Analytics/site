@@ -1,5 +1,6 @@
 ---
 title: "Extração de dados"
+lastUpdated: 2026-12-17
 ---
 
 <!-- AUTO-TRANSLATED from 02_data_extraction.md -->

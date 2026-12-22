@@ -1,5 +1,6 @@
 ---
 title: "Data extraction"
+lastUpdated: 2026-12-17
 ---
 
 > **Note:** Content in this section draws on existing FASTR presentation materials and is subject to revision.

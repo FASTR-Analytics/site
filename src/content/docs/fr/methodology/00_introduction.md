@@ -1,5 +1,6 @@
 ---
 title: "Introduction"
+lastUpdated: 2026-12-22
 ---
 
 <!-- AUTO-TRANSLATED from 00_introduction.md -->
@@ -194,7 +195,6 @@ La plateforme d'analyse FASTR comprend six modules automatisés, décrits en cin
 
 ---
 
-**Dernière mise à jour** : 26-05-2026
 **Contact** : <fastr@worldbank.org>
 
 ## Références

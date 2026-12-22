@@ -1,5 +1,6 @@
 ---
 title: "Data quality assessment (DQA)"
+lastUpdated: 2026-12-17
 ---
 
 ## Background and purpose

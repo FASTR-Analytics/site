@@ -1,5 +1,6 @@
 ---
 title: "Avaliação da qualidade dos dados (AQD)"
+lastUpdated: 2026-12-17
 ---
 
 <!-- AUTO-TRANSLATED from 04_data_quality_assessment.md -->

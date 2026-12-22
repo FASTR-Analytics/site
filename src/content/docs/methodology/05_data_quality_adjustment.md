@@ -1,5 +1,6 @@
 ---
 title: "Data quality adjustment"
+lastUpdated: 2026-12-17
 ---
 
 ## Background and purpose

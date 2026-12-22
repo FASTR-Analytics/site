@@ -1,5 +1,6 @@
 ---
 title: "Análise da utilização dos serviços"
+lastUpdated: 2026-12-21
 ---
 
 <!-- AUTO-TRANSLATED from 06a_service_utilization.md -->

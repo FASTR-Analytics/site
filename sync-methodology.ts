@@ -280,7 +280,7 @@ function resolveCitations(
 
 function normalise(
   text: string,
-  ctx: { bib: BibMap; lang: Lang },
+  ctx: { bib: BibMap; lang: Lang; lastUpdated?: string },
 ): string {
   let out = text
     .replace(SLIDE_BLOCK, "")
@@ -305,7 +305,10 @@ function normalise(
       .replace(/"/g, "'");
     out = (out.slice(0, h1.index) + out.slice(h1.index + h1[0].length)).replace(/^\n+/, "");
   }
-  return `---\ntitle: "${title}"\n---\n\n${out}`;
+  // Starlight shows a frontmatter lastUpdated date on the page; it is the
+  // date of the last upstream commit that touched the source file.
+  const updated = ctx.lastUpdated ? `\nlastUpdated: ${ctx.lastUpdated}` : "";
+  return `---\ntitle: "${title}"${updated}\n---\n\n${out}`;
 }
 
 // --- Pipeline ------------------------------------------------------------
@@ -316,6 +319,16 @@ async function git(...args: string[]): Promise<void> {
     stderr: "inherit",
   }).output();
   if (!success) throw new Error(`git ${args.join(" ")} exited ${code}`);
+}
+
+async function lastCommitDate(repo: string, path: string): Promise<string | undefined> {
+  const { success, stdout } = await new Deno.Command("git", {
+    args: ["-C", repo, "log", "-1", "--format=%cs", "--", path],
+    stdout: "piped",
+    stderr: "inherit",
+  }).output();
+  const date = new TextDecoder().decode(stdout).trim();
+  return success && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : undefined;
 }
 
 async function rmrf(path: string): Promise<void> {
@@ -362,7 +375,8 @@ async function main(): Promise<void> {
     await git(
       "clone",
       "--quiet",
-      "--depth", "1",
+      // Full history without file contents, so each page's last commit date
+      // can be read with git log (used for the lastUpdated frontmatter).
       "--filter=blob:none",
       "--sparse",
       `https://github.com/${REPO}.git`,
@@ -403,12 +417,14 @@ async function main(): Promise<void> {
     const bib = await readBib(join(tmp, "repo", METHODOLOGY_SRC, "references.bib"));
 
     console.log("→ Normalising for Starlight…");
+    const srcDir = { en: METHODOLOGY_SRC, fr: `${METHODOLOGY_SRC}/fr`, pt: `${METHODOLOGY_SRC}/pt` };
     for (const [dst, lang] of [[EN_DST, "en"], [FR_DST, "fr"], [PT_DST, "pt"]] as const) {
       for await (const f of walk(dst, { exts: [".md"], maxDepth: 1 })) {
         if (!f.isFile || PRESERVE_FILES.has(f.name)) continue;
+        const lastUpdated = await lastCommitDate(join(tmp, "repo"), `${srcDir[lang]}/${f.name}`);
         await Deno.writeTextFile(
           f.path,
-          normalise(await Deno.readTextFile(f.path), { bib, lang }),
+          normalise(await Deno.readTextFile(f.path), { bib, lang, lastUpdated }),
         );
       }
     }

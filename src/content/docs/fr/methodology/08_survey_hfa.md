@@ -1,5 +1,6 @@
 ---
 title: "Enquête téléphonique auprès des formations sanitaires (FOSA)"
+lastUpdated: 2026-12-21
 ---
 
 <!-- AUTO-TRANSLATED from 08_survey_hfa.md -->
