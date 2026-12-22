@@ -1,6 +1,6 @@
 ---
 title: "Introduction"
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-22
 ---
 
 The Global Financing Facility (GFF) supports country-led efforts to improve the timely generation and use of data for decision-making, ultimately leading to stronger primary healthcare (PHC) systems and better reproductive, maternal, newborn, child, and adolescent health and nutrition (RMNCAH-N) outcomes. This set of initiatives and technical support is referred to as **Frequent Assessments and System Tools for Resilience (FASTR)**.
