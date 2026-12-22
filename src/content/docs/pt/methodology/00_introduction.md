@@ -4,7 +4,7 @@ lastUpdated: 2026-12-22
 ---
 
 <!-- AUTO-TRANSLATED from 00_introduction.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 
 
@@ -36,7 +36,7 @@ As fontes de dados dos sistemas de saúde existentes são essenciais, mas muitas
 
 As abordagens analíticas de ciclo rápido fornecem dados atempados, rigorosos e de alta prioridade que respondem às prioridades específicas de cada país e às necessidades de utilização de dados. Este ciclo contínuo de analisar-aprender-reforçar-agir procura melhorar a utilização sistemática de dados para a tomada de decisões com vista a melhorar os resultados da SRMNIA-N.
 
-![quadro analítico de ciclo rápido FASTR que mostra o ciclo contínuo de analisar, aprender, reforçar e atuar](/methodology/resources/diagrams/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
+![quadro analítico de ciclo rápido FASTR que mostra o ciclo contínuo de analisar, aprender, reforçar e atuar](/methodology/resources/diagrams_pt/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
 
 *Figura 2. Abordagem analítica de ciclo rápido do FASTR: Analisar, aprender, reforçar, atuar*
 
@@ -54,7 +54,7 @@ As quatro abordagens técnicas do FASTR, sustentadas pelo reforço das capacidad
 
 As actividades ilustrativas de desenvolvimento de capacidades incluem apoio para automatizar a extração, limpeza e análise de dados de rotina e apoio para institucionalizar abordagens de recolha e análise de dados de inquéritos telefónicos rápidos. O apoio à utilização de dados dá prioridade à integração da análise de ciclo rápido nos mecanismos de revisão e feedback de dados existentes a nível nacional e subnacional para reforçar a utilização sistemática de dados para a tomada de decisões.
 
-![análise de ciclo rápido no âmbito da iniciativa Avaliações Frequentes e Ferramentas de Sistema para a Resiliência (FASTR)](/methodology/resources/diagrams/Technical-Rapid-cycle-analytics--V3.svg)
+![análise de ciclo rápido no âmbito da iniciativa Avaliações Frequentes e Ferramentas de Sistema para a Resiliência (FASTR)](/methodology/resources/diagrams_pt/Technical-Rapid-cycle-analytics--V3.svg)
 
 *Figura 3. Análise de ciclo rápido no âmbito da iniciativa Avaliações Frequentes e Ferramentas de Sistema para a Resiliência (FASTR)*
 

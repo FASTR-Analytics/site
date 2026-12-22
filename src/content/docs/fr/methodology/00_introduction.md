@@ -4,7 +4,7 @@ lastUpdated: 2026-12-22
 ---
 
 <!-- AUTO-TRANSLATED from 00_introduction.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 
 
@@ -36,7 +36,7 @@ Les sources de données des systèmes de santé existants sont essentielles, mai
 
 Les approches analytiques à cycle rapide fournissent des données opportunes, rigoureuses et prioritaires qui répondent aux priorités spécifiques de chaque pays et aux besoins en matière d'utilisation des données. Ce cycle continu d'analyse-apprentissage-renforcement-action vise à améliorer l'utilisation systématique des données pour la prise de décision en vue d'améliorer les résultats du SRMNIA-N.
 
-![Cadre analytique à cycle rapide FASTR](/methodology/resources/diagrams/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
+![Cadre analytique à cycle rapide FASTR](/methodology/resources/diagrams_fr/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
 
 *Figure 2. L'approche analytique à cycle rapide de la FASTR : Analyser, apprendre, renforcer, agir*
 
@@ -54,7 +54,7 @@ Les quatre approches techniques du FASTR, étayées par le renforcement des capa
 
 Parmi les activités de renforcement des capacités, on peut citer le soutien à l'automatisation de l'extraction, du nettoyage et de l'analyse des données de routine, ainsi que le soutien à l'institutionnalisation des méthodes de collecte et d'analyse des données issues des enquêtes téléphoniques rapides. Le soutien à l'utilisation des données donne la priorité à l'intégration de l'analyse en cycle rapide dans les mécanismes existants d'examen des données et de retour d'information aux niveaux national et infranational, afin de renforcer l'utilisation systématique des données pour la prise de décision.
 
-![Analyse en cycle rapide FASTR](/methodology/resources/diagrams/Technical-Rapid-cycle-analytics--V3.svg)
+![Analyse en cycle rapide FASTR](/methodology/resources/diagrams_fr/Technical-Rapid-cycle-analytics--V3.svg)
 
 *Figure 3. Analyse en cycle rapide dans le cadre de l'initiative FASTR (Frequent Assessments and System Tools for Resilience)*
 
