@@ -1,6 +1,6 @@
 ---
 title: "Identificar questões e indicadores"
-lastUpdated: 2026-12-17
+lastUpdated: 2026-12-22
 ---
 
 <!-- AUTO-TRANSLATED from 01_identify_questions_indicators.md -->
@@ -21,7 +21,7 @@ Especificamente, esta secção abrange:
    O que faz um bom indicador FASTR: volume elevado, boa completude, e contagens em vez de percentagens.
 
 3. **Indicadores principais FASTR**  
-   O conjunto principal de indicadores RMNCAH-N e a forma como os países acrescentam os seus.
+   O conjunto principal de indicadores SRMNIA-N e a forma como os países acrescentam os seus.
 
 4. **Preparação para a extração de dados**  
    O que deve ser decidido antes da extração dos dados, descrito no capítulo seguinte.
@@ -152,7 +152,7 @@ Embora possam ser utilizados métodos estatísticos como a imputação para trat
 
 ## Indicadores principais FASTR
 
-A abordagem FASTR centra-se num conjunto central de indicadores RMNCAH-N que representam pontos-chave ao longo da continuidade da saúde e nutrição reprodutiva, materna, neonatal, infantil e do adolescente em países de baixo e médio rendimento. Estes indicadores têm normalmente um maior volume de relatórios e são mais completos e servem como indicadores de padrões mais alargados de prestação de serviços.
+A abordagem FASTR centra-se num conjunto central de indicadores SRMNIA-N que representam pontos-chave ao longo da continuidade da saúde e nutrição reprodutiva, materna, neonatal, infantil e do adolescente em países de baixo e médio rendimento. Estes indicadores têm normalmente um maior volume de relatórios e são mais completos e servem como indicadores de padrões mais alargados de prestação de serviços.
 
 Os indicadores principais são:
 
