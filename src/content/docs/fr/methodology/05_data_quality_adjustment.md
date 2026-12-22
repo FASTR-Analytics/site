@@ -12,9 +12,9 @@ lastUpdated: 2026-12-22
 
 ### Objectif du module
 
-Le module Ajustements de la qualité des données s'attaque à deux limitations courantes des données de routine des établissements de santé : les valeurs extrêmes résultant d'erreurs de déclaration ou de saisie des données (**valeurs aberrantes**) et les lacunes résultant d'une déclaration incomplète (**données manquantes**). Plutôt que d'exclure les observations concernées, le module remplace ces valeurs par des estimations statistiquement dérivées, fondées sur les profils de déclaration historiques de chaque établissement.
+Le module Ajustements de la qualité des données s'attaque à deux limitations courantes des données de routine des formations sanitaires : les valeurs extrêmes résultant d'erreurs de déclaration ou de saisie des données (**valeurs aberrantes**) et les lacunes résultant d'une déclaration incomplète (**données manquantes**). Plutôt que d'exclure les observations concernées, le module remplace ces valeurs par des estimations statistiquement dérivées, fondées sur les profils de déclaration historiques de chaque formation sanitaire.
 
-Le processus d'ajustement applique des méthodes de lissage des séries temporelles qui s'appuient sur les tendances et la saisonnalité observées dans les données au niveau de l'établissement. Les moyennes mobiles et les profils historiques propres à chaque établissement sont utilisés pour corriger les valeurs anormales tout en préservant les tendances sous-jacentes de la prestation de services.
+Le processus d'ajustement applique des méthodes de lissage des séries temporelles qui s'appuient sur les tendances et la saisonnalité observées dans les données au niveau de la formation sanitaire. Les moyennes mobiles et les profils historiques propres à chaque formation sanitaire sont utilisés pour corriger les valeurs anormales tout en préservant les tendances sous-jacentes de la prestation de services.
 
 Pour favoriser la transparence et la flexibilité analytique, le module génère quatre ensembles de données parallèles : données non ajustées, données avec corrections des valeurs aberrantes uniquement, données avec imputation des valeurs manquantes uniquement, et données avec les deux ajustements appliqués. Cela permet aux utilisateurs d'évaluer la sensibilité des résultats aux différentes hypothèses de qualité des données et de sélectionner l'ensemble de données le plus approprié à leur objectif analytique.
 
@@ -29,8 +29,8 @@ En traitant systématiquement les valeurs aberrantes et les données manquantes 
 | Composante | Détails |
 |-----------|---------|
 | **Entrées** | Données brutes du SNIS (`hmis_ISO3.csv`)<br>Indicateurs de valeurs aberrantes du module Évaluation de la qualité des données (`M1_output_outliers.csv`)<br>Indicateurs de complétude du module Évaluation de la qualité des données (`M1_output_completeness.csv`) |
-| **Sorties** | Données ajustées au niveau de l'établissement (`M2_adjusted_data.csv`)<br>Données agrégées sous-nationales (`M2_adjusted_data_admin_area.csv`)<br>Données agrégées nationales (`M2_adjusted_data_national.csv`)<br>Métadonnées d'exclusion (`M2_low_volume_exclusions.csv`) |
-| **Objectif** | Remplacer les valeurs aberrantes et compléter les données manquantes à l'aide des profils historiques propres à chaque établissement ; quatre scénarios d'ajustement sont produits (aucun, valeurs aberrantes uniquement, complétude uniquement, les deux) |
+| **Sorties** | Données ajustées au niveau de la formation sanitaire (`M2_adjusted_data.csv`)<br>Données agrégées sous-nationales (`M2_adjusted_data_admin_area.csv`)<br>Données agrégées nationales (`M2_adjusted_data_national.csv`)<br>Métadonnées d'exclusion (`M2_low_volume_exclusions.csv`) |
+| **Objectif** | Remplacer les valeurs aberrantes et compléter les données manquantes à l'aide des profils historiques propres à chaque formation sanitaire ; quatre scénarios d'ajustement sont produits (aucun, valeurs aberrantes uniquement, complétude uniquement, les deux) |
 
 ---
 
@@ -38,16 +38,16 @@ En traitant systématiquement les valeurs aberrantes et les données manquantes 
 
 ### Aperçu des étapes analytiques
 
-Le module applique un processus standardisé en plusieurs étapes pour ajuster les données de routine des établissements de santé tout en préservant les tendances sous-jacentes de la prestation de services :
+Le module applique un processus standardisé en plusieurs étapes pour ajuster les données de routine des formations sanitaires tout en préservant les tendances sous-jacentes de la prestation de services :
 
 **Étape 1 : Chargement et préparation des données**
-Le module intègre trois entrées : les volumes de services déclarés au niveau de l'établissement (`hmis_ISO3.csv`), les indicateurs de valeurs aberrantes identifiant les valeurs anormales (`M1_output_outliers.csv` du module Évaluation de la qualité des données) et les indicateurs de complétude signalant les mois pour lesquels la déclaration est incomplète (`M1_output_completeness.csv` du module Évaluation de la qualité des données). Les indicateurs pour lesquels l'ajustement n'est pas approprié (tout indicateur dont le nom contient `death`, `still_birth` ou `stillbirth`, sans tenir compte de la casse) sont identifiés et exclus des étapes d'ajustement ultérieures.
+Le module intègre trois entrées : les volumes de services déclarés au niveau de la formation sanitaire (`hmis_ISO3.csv`), les indicateurs de valeurs aberrantes identifiant les valeurs anormales (`M1_output_outliers.csv` du module Évaluation de la qualité des données) et les indicateurs de complétude signalant les mois pour lesquels la déclaration est incomplète (`M1_output_completeness.csv` du module Évaluation de la qualité des données). Les indicateurs pour lesquels l'ajustement n'est pas approprié (tout indicateur dont le nom contient `death`, `still_birth` ou `stillbirth`, sans tenir compte de la casse) sont identifiés et exclus des étapes d'ajustement ultérieures.
 
 **Étape 2 : Identifier les indicateurs à faible volume**
 Avant d'appliquer tout ajustement, chaque indicateur est évalué pour s'assurer qu'il présente un volume suffisant. Les indicateurs qui n'atteignent jamais 100 événements déclarés au cours d'un mois sur l'ensemble de la série chronologique (`count >= 100`) sont signalés et exclus de l'ajustement, car les méthodes statistiques de lissage n'ont pas de sens pour des indicateurs dont les volumes restent faibles. La liste des indicateurs à faible volume exclus est enregistrée dans `M2_low_volume_exclusions.csv`.
 
 **Étape 3 : Ajuster les valeurs aberrantes**
-Pour les observations signalées comme aberrantes, le module estime les valeurs de remplacement à partir des profils historiques de déclaration de l'établissement lui-même. Un ensemble hiérarchique de méthodes est appliqué séquentiellement :
+Pour les observations signalées comme aberrantes, le module estime les valeurs de remplacement à partir des profils historiques de déclaration de la formation sanitaire elle-même. Un ensemble hiérarchique de méthodes est appliqué séquentiellement :
 
 - Moyenne mobile centrée sur sept mois (le mois lui-même, avec les trois mois précédents et les trois mois suivants)
 
@@ -59,12 +59,12 @@ Une moyenne mobile n'est utilisée que si au moins trois des sept mois ont des v
 
 - Même mois civil de l'année précédente
 
-- Moyenne historique propre à l'établissement
+- Moyenne historique propre à la formation sanitaire
 
 **Étape 4 : Remplir les données manquantes et incomplètes**
-Pour les mois identifiés comme manquants ou incomplets, les valeurs sont imputées selon la même séquence que pour l'ajustement des valeurs aberrantes : moyennes mobiles centrée, prospective et rétrospective, puis même mois de l'année précédente, puis moyenne de l'établissement. Cette approche évite les chutes artificielles à zéro causées par des lacunes temporaires dans les rapports, tout en maintenant la cohérence avec les tendances propres à l'établissement.
+Pour les mois identifiés comme manquants ou incomplets, les valeurs sont imputées selon la même séquence que pour l'ajustement des valeurs aberrantes : moyennes mobiles centrée, prospective et rétrospective, puis même mois de l'année précédente, puis moyenne de la formation sanitaire. Cette approche évite les chutes artificielles à zéro causées par des lacunes temporaires dans les rapports, tout en maintenant la cohérence avec les tendances propres à la formation sanitaire.
 
-Seuls les mois compris dans la période de déclaration active d'un établissement sont remplis. Les mois où l'établissement était inactif (six mois manquants consécutifs ou plus avant sa première déclaration ou après sa dernière déclaration) et les indicateurs que l'établissement n'a jamais déclarés ne sont pas remplis, car ils ne figurent pas dans la sortie de complétude du module Évaluation de la qualité des données.
+Seuls les mois compris dans la période de déclaration active d'une formation sanitaire sont remplis. Les mois où la formation sanitaire était inactive (six mois manquants consécutifs ou plus avant sa première déclaration ou après sa dernière déclaration) et les indicateurs que la formation sanitaire n'a jamais déclarés ne sont pas remplis, car ils ne figurent pas dans la sortie de complétude du module Évaluation de la qualité des données.
 
 **Étape 5 : Créer plusieurs scénarios**
 Pour favoriser la transparence et l'analyse de sensibilité, le module produit quatre ensembles de données parallèles :
@@ -78,10 +78,10 @@ Pour favoriser la transparence et l'analyse de sensibilité, le module produit q
 - Données avec ajustement des valeurs aberrantes et de la complétude
 
 **Étape 6 : Agrégation aux niveaux géographiques**
-Après ajustement, les données au niveau de l'établissement sont agrégées aux niveaux sous-national et national. Tous les scénarios d'ajustement sont conservés à chaque niveau géographique, ce qui permet une analyse à différentes échelles administratives.
+Après ajustement, les données au niveau de la formation sanitaire sont agrégées aux niveaux sous-national et national. Tous les scénarios d'ajustement sont conservés à chaque niveau géographique, ce qui permet une analyse à différentes échelles administratives.
 
 **Étape 7 : Exportation des résultats**
-Le module génère des fichiers de sortie structurés pour les ensembles de données au niveau de l'établissement, au niveau sous-national et au niveau national, ainsi qu'un fichier de métadonnées documentant les indicateurs exclus de l'ajustement et les raisons de leur exclusion.
+Le module génère des fichiers de sortie structurés pour les ensembles de données au niveau de la formation sanitaire, au niveau sous-national et au niveau national, ainsi qu'un fichier de métadonnées documentant les indicateurs exclus de l'ajustement et les raisons de leur exclusion.
 
 ### Diagramme de flux de travail
 
@@ -94,9 +94,9 @@ Le module génère des fichiers de sortie structurés pour les ensembles de donn
 Le module applique des ajustements à deux catégories d'observations :
 
 - Les valeurs signalées comme aberrantes par les procédures de détection statistique mises en œuvre dans le module Évaluation de la qualité des données
-- Les valeurs correspondant aux mois identifiés comme incomplets ou manquants en raison de lacunes dans les déclarations, dans la période de déclaration active de l'établissement
+- Les valeurs correspondant aux mois identifiés comme incomplets ou manquants en raison de lacunes dans les déclarations, dans la période de déclaration active de la formation sanitaire
 
-Les mois où un établissement était inactif, et les indicateurs qu'un établissement n'a jamais déclarés, ne sont pas remplis. Il faut en tenir compte en lisant les volumes ajustés pour la complétude : un établissement qui a cessé de déclarer pendant six mois ou plus à la fin de la série n'ajoute rien pour ces mois.
+Les mois où une formation sanitaire était inactive, et les indicateurs qu'une formation sanitaire n'a jamais déclarés, ne sont pas remplis. Il faut en tenir compte en lisant les volumes ajustés pour la complétude : une formation sanitaire qui a cessé de déclarer pendant six mois ou plus à la fin de la série n'ajoute rien pour ces mois.
 
 Certains indicateurs sont explicitement exclus de l'ajustement :
 
@@ -115,16 +115,16 @@ Le module génère quatre scénarios d'ajustement pour tenir compte des différe
 ### Traitement des données et résultats
 
 **Structure d'entrée**
-Le module reçoit les volumes de services mensuels au niveau de l'établissement ainsi que les indicateurs de qualité des données générés par le module Évaluation de la qualité des données, y compris les indicateurs de valeurs aberrantes et le statut de complétude. Chaque combinaison établissement–indicateur–mois est traitée comme une observation distincte en vue d'un éventuel ajustement.
+Le module reçoit les volumes de services mensuels au niveau de la formation sanitaire ainsi que les indicateurs de qualité des données générés par le module Évaluation de la qualité des données, y compris les indicateurs de valeurs aberrantes et le statut de complétude. Chaque combinaison formation sanitaire–indicateur–mois est traitée comme une observation distincte en vue d'un éventuel ajustement.
 
 **Application des ajustements**
-Selon le scénario sélectionné, des comptes de services ajustés sont générés. Les observations signalées comme aberrantes sont remplacées par des valeurs dérivées de moyennes historiques propres à l'établissement, en excluant les périodes anormales. Pour les mois où la déclaration est incomplète ou manquante, les valeurs sont imputées à l'aide des profils historiques de l'établissement afin de maintenir la continuité de la série temporelle.
+Selon le scénario sélectionné, des comptes de services ajustés sont générés. Les observations signalées comme aberrantes sont remplacées par des valeurs dérivées de moyennes historiques propres à la formation sanitaire, en excluant les périodes anormales. Pour les mois où la déclaration est incomplète ou manquante, les valeurs sont imputées à l'aide des profils historiques de la formation sanitaire afin de maintenir la continuité de la série temporelle.
 
 **Génération d'ensembles de données parallèles**
 Quatre versions parallèles des comptes ajustés sont produites : valeurs non ajustées, valeurs ajustées pour les valeurs aberrantes, valeurs ajustées pour la complétude, et valeurs avec les deux ajustements appliqués. Cette structure permet aux analyses en aval d'évaluer explicitement la sensibilité aux différentes hypothèses de qualité des données.
 
 **Agrégation et structure des sorties**
-Les données ajustées au niveau de l'établissement sont agrégées aux niveaux du district, sous-national et national, en conservant les quatre scénarios d'ajustement. Chaque enregistrement de sortie comprend l'unité géographique, l'indicateur, la période et les comptes de services correspondants pour chaque scénario, ce qui permet une analyse flexible selon les cas d'utilisation et les objectifs analytiques.
+Les données ajustées au niveau de la formation sanitaire sont agrégées aux niveaux du district, sous-national et national, en conservant les quatre scénarios d'ajustement. Chaque enregistrement de sortie comprend l'unité géographique, l'indicateur, la période et les comptes de services correspondants pour chaque scénario, ce qui permet une analyse flexible selon les cas d'utilisation et les objectifs analytiques.
 
 ### Résultats de l'analyse et visualisation
 
@@ -207,7 +207,7 @@ Ce motif correspond à tout indicateur dont le nom contient `death` (par exemple
 <summary>Exclusions pour faible volume (codé en dur)</summary>
 
 
-Les indicateurs sont également exclus automatiquement de l'**ajustement** si aucune observation établissement-mois n'atteint jamais 100 (`count >= 100`) dans l'ensemble des données. Cela évite des ajustements statistiques sans signification sur des indicateurs dont les comptes restent faibles. Pour les indicateurs à faible volume exclus, le `count` brut est conservé dans les quatre colonnes de scénarios, comme pour les indicateurs de mortalité et de mortinaissance exclus.
+Les indicateurs sont également exclus automatiquement de l'**ajustement** si aucune observation mensuelle d'une formation sanitaire n'atteint jamais 100 (`count >= 100`) dans l'ensemble des données. Cela évite des ajustements statistiques sans signification sur des indicateurs dont les comptes restent faibles. Pour les indicateurs à faible volume exclus, le `count` brut est conservé dans les quatre colonnes de scénarios, comme pour les indicateurs de mortalité et de mortinaissance exclus.
 
 **Logique d'exclusion** :
 
@@ -253,9 +253,9 @@ Le module nécessite trois fichiers d'entrée provenant des étapes de traitemen
 
 | Fichier | Source | Description | Variables clés |
 |------|--------|-------------|---------------|
-| `hmis_ISO3.csv` | Données brutes du SNIS | Volumes de services au niveau de l'établissement | `facility_id`, `indicator_common_id`, `period_id`, `count`, colonnes des zones administratives |
-| `M1_output_outliers.csv` | Module Évaluation de la qualité des données | Indicateurs de valeurs aberrantes pour chaque combinaison établissement-mois-indicateur | `facility_id`, `indicator_common_id`, `period_id`, `outlier_flag` |
-| `M1_output_completeness.csv` | Module Évaluation de la qualité des données | Indicateurs de complétude pour chaque combinaison établissement-mois-indicateur | `facility_id`, `indicator_common_id`, `period_id`, `completeness_flag` |
+| `hmis_ISO3.csv` | Données brutes du SNIS | Volumes de services au niveau de la formation sanitaire | `facility_id`, `indicator_common_id`, `period_id`, `count`, colonnes des zones administratives |
+| `M1_output_outliers.csv` | Module Évaluation de la qualité des données | Indicateurs de valeurs aberrantes pour chaque combinaison formation sanitaire-mois-indicateur | `facility_id`, `indicator_common_id`, `period_id`, `outlier_flag` |
+| `M1_output_completeness.csv` | Module Évaluation de la qualité des données | Indicateurs de complétude pour chaque combinaison formation sanitaire-mois-indicateur | `facility_id`, `indicator_common_id`, `period_id`, `completeness_flag` |
 
 </details>
 
@@ -273,7 +273,7 @@ FAC001      | ISO3         | Province_A   | District_A   | 202302    | anc1     
 FAC001      | ISO3         | Province_A   | District_A   | 202303    | anc1                | 890  # Outlier
 ```
 
-Il n'y a pas de ligne pour 202304 : l'établissement n'a pas déclaré ce mois-là.
+Il n'y a pas de ligne pour 202304 : la formation sanitaire n'a pas déclaré ce mois-là.
 
 **Indicateurs de valeurs aberrantes (`M1_output_outliers.csv`)** :
 
@@ -306,7 +306,7 @@ Le module génère quatre fichiers de sortie :
 
 | Fichier | Niveau | Description | Colonnes clés |
 |------|-------|-------------|-------------|
-| `M2_adjusted_data.csv` | Établissement | Volumes ajustés pour tous les scénarios au niveau de l'établissement | `facility_id`, zones administratives (sauf admin_area_1), `period_id`, `indicator_common_id`, `count_final_*` |
+| `M2_adjusted_data.csv` | Formation sanitaire | Volumes ajustés pour tous les scénarios au niveau de la formation sanitaire | `facility_id`, zones administratives (sauf admin_area_1), `period_id`, `indicator_common_id`, `count_final_*` |
 | `M2_adjusted_data_admin_area.csv` | Sous-national | Volumes ajustés agrégés par zone administrative sous-nationale | Zones administratives (sauf admin_area_1), `period_id`, `indicator_common_id`, `count_final_*` |
 | `M2_adjusted_data_national.csv` | National | Volumes ajustés agrégés au niveau national | `admin_area_1`, `period_id`, `indicator_common_id`, `count_final_*` |
 | `M2_low_volume_exclusions.csv` | Métadonnées | Indicateurs exclus de l'ajustement en raison de leur faible volume | `indicator_common_id`, `low_volume_exclude` |
@@ -317,7 +317,7 @@ Le module génère quatre fichiers de sortie :
 <summary>Structure des données de sortie</summary>
 
 
-**Sortie au niveau de l'établissement** (`M2_adjusted_data.csv`) :
+**Sortie au niveau de la formation sanitaire** (`M2_adjusted_data.csv`) :
 
 ```text
 facility_id | admin_area_2 | admin_area_3 | period_id | indicator_common_id | count_final_none | count_final_outliers | count_final_completeness | count_final_both
@@ -328,7 +328,7 @@ FAC001      | Province_A   | District_A   | 202303    | anc1                | 89
 FAC001      | Province_A   | District_A   | 202304    | anc1                | NA               | NA                   | 148.5                    | 148.5
 ```
 
-Avec seulement quatre mois de données, aucune fenêtre de 7 mois n'a 3 valeurs valides ; la valeur aberrante (202303) et le mois manquant (202304) sont donc tous deux remplacés par la moyenne des valeurs valides de l'établissement, (145 + 152) / 2 = 148,5.
+Avec seulement quatre mois de données, aucune fenêtre de 7 mois n'a 3 valeurs valides ; la valeur aberrante (202303) et le mois manquant (202304) sont donc tous deux remplacés par la moyenne des valeurs valides de la formation sanitaire, (145 + 152) / 2 = 148,5.
 
 Chaque colonne `count_final_*` représente un scénario d'ajustement différent :
 
@@ -356,11 +356,11 @@ Le module dépend des paquets R suivants :
 <summary>1. <code>roll_fill()</code></summary>
 
 
-Calcule une moyenne mobile sur la série d'un établissement pour un indicateur.
+Calcule une moyenne mobile sur la série d'une formation sanitaire pour un indicateur.
 
 **Paramètres** : la table de données, la colonne des valeurs valides, la colonne de sortie et l'alignement (`"center"`, `"left"` pour prospectif, `"right"` pour rétrospectif).
 
-**Logique** : calcule la moyenne des valeurs valides dans une fenêtre de `WINDOW_MONTHS` (7) lignes, et ne conserve le résultat que lorsqu'au moins `MIN_VALID_MONTHS` (3) des 7 valeurs sont valides. Les lignes correspondent à des mois consécutifs, car la sortie de complétude comporte une ligne par mois de la période active de l'établissement.
+**Logique** : calcule la moyenne des valeurs valides dans une fenêtre de `WINDOW_MONTHS` (7) lignes, et ne conserve le résultat que lorsqu'au moins `MIN_VALID_MONTHS` (3) des 7 valeurs sont valides. Les lignes correspondent à des mois consécutifs, car la sortie de complétude comporte une ligne par mois de la période active de la formation sanitaire.
 
 </details>
 
@@ -376,7 +376,7 @@ Recherche la valeur du même mois de l'année précédente pour les lignes encor
 <summary>3. <code>adjust_outliers_step()</code></summary>
 
 
-Remplace les valeurs ayant `outlier_flag == 1`, en utilisant dans l'ordre : moyenne mobile centrée, moyenne mobile prospective, moyenne mobile rétrospective, même mois de l'année précédente, moyenne de l'établissement. Les valeurs valides sont les comptes non manquants qui ne sont pas signalés comme aberrants.
+Remplace les valeurs ayant `outlier_flag == 1`, en utilisant dans l'ordre : moyenne mobile centrée, moyenne mobile prospective, moyenne mobile rétrospective, même mois de l'année précédente, moyenne de la formation sanitaire. Les valeurs valides sont les comptes non manquants qui ne sont pas signalés comme aberrants.
 
 </details>
 
@@ -384,7 +384,7 @@ Remplace les valeurs ayant `outlier_flag == 1`, en utilisant dans l'ordre : moye
 <summary>4. <code>adjust_completeness_step()</code></summary>
 
 
-Remplit les mois-établissement où le compte de travail est manquant, dans le même ordre : moyennes mobiles centrée, prospective et rétrospective, même mois de l'année précédente, moyenne de l'établissement.
+Remplit les mois d'une formation sanitaire où le compte de travail est manquant, dans le même ordre : moyennes mobiles centrée, prospective et rétrospective, même mois de l'année précédente, moyenne de la formation sanitaire.
 
 </details>
 
@@ -402,7 +402,7 @@ Exécute les quatre scénarios sur une seule table et la renvoie avec quatre col
 
 **Logique de traitement** :
 
-- Les lignes proviennent de la sortie de complétude : une ligne par établissement, indicateur et mois de la période active de l'établissement. Les indicateurs de valeurs aberrantes et les comptes bruts sont rattachés à ces lignes
+- Les lignes proviennent de la sortie de complétude : une ligne par formation sanitaire, indicateur et mois de la période active de la formation sanitaire. Les indicateurs de valeurs aberrantes et les comptes bruts sont rattachés à ces lignes
 - `none` conserve le compte brut ; `outliers` exécute `adjust_outliers_step()` ; `both` exécute ensuite `adjust_completeness_step()` sur les valeurs ajustées pour les valeurs aberrantes ; `completeness` exécute `adjust_completeness_step()` sur les comptes bruts
 - Conserve le `count` brut dans tous les scénarios pour les indicateurs correspondant au motif `death|still_?birth` et pour les indicateurs à faible volume
 
@@ -414,7 +414,7 @@ Exécute les quatre scénarios sur une seule table et la renvoie avec quatre col
 <summary>Méthodologie d'ajustement des valeurs aberrantes</summary>
 
 
-L'ajustement des valeurs aberrantes s'applique à toute valeur établissement-mois signalée dans le module Évaluation de la qualité des données (`outlier_flag == 1`). L'objectif est de remplacer ces valeurs aberrantes à l'aide de données historiques valides du même établissement et du même indicateur.
+L'ajustement des valeurs aberrantes s'applique à toute valeur mensuelle d'une formation sanitaire signalée dans le module Évaluation de la qualité des données (`outlier_flag == 1`). L'objectif est de remplacer ces valeurs aberrantes à l'aide de données historiques valides de la même formation sanitaire et du même indicateur.
 
 **Approche statistique** :
 
@@ -481,13 +481,13 @@ Le processus d'ajustement suit cet **ordre hiérarchique** (en s'arrêtant à la
 
 5.  **Moyenne de toutes les valeurs historiques (repli)**
 
-    -   Si toutes les méthodes précédentes échouent, la moyenne de toutes les valeurs historiques valides pour cet établissement et cet indicateur est utilisée
-    -   Fournit une base de référence propre à l'établissement lorsqu'aucun profil temporel n'est disponible
+    -   Si toutes les méthodes précédentes échouent, la moyenne de toutes les valeurs historiques valides pour cette formation sanitaire et cet indicateur est utilisée
+    -   Fournit une base de référence propre à la formation sanitaire lorsqu'aucun profil temporel n'est disponible
     -   Étiquette de la méthode : `fallback`
 
 **Cas limite** :
 
-Si même la moyenne de repli de l'établissement ne peut pas être calculée (par exemple, l'établissement n'a aucune observation valide non aberrante pour cet indicateur), la valeur aberrante reste `NA` dans les colonnes de scénarios ajustées.
+Si même la moyenne de repli de la formation sanitaire ne peut pas être calculée (par exemple, la formation sanitaire n'a aucune observation valide non aberrante pour cet indicateur), la valeur aberrante reste `NA` dans les colonnes de scénarios ajustées.
 
 </details>
 
@@ -495,12 +495,12 @@ Si même la moyenne de repli de l'établissement ne peut pas être calculée (pa
 <summary>Méthodologie d'ajustement de la complétude</summary>
 
 
-L'ajustement de la complétude s'applique à tout mois-établissement où le compte de travail est manquant (`is.na(count_working)`). Dans le scénario `completeness`, cela découle d'un `count` original `NA` (c'est-à-dire que l'établissement n'a pas déclaré ce mois-là). Dans le scénario `both`, le compte de travail peut aussi être `NA` parce que l'étape des valeurs aberrantes n'a pas produit de remplacement.
+L'ajustement de la complétude s'applique à tout mois d'une formation sanitaire où le compte de travail est manquant (`is.na(count_working)`). Dans le scénario `completeness`, cela découle d'un `count` original `NA` (c'est-à-dire que la formation sanitaire n'a pas déclaré ce mois-là). Dans le scénario `both`, le compte de travail peut aussi être `NA` parce que l'étape des valeurs aberrantes n'a pas produit de remplacement.
 
-**Quels mois peuvent être remplis** : les lignes proviennent de la sortie de complétude du module Évaluation de la qualité des données. Celle-ci comporte une ligne par mois de la période active de chaque établissement pour chaque indicateur qu'il a déclaré, y compris les mois non déclarés (`completeness_flag = 0`). Deux types de mois ne figurent pas dans cette sortie et ne sont donc **jamais remplis** :
+**Quels mois peuvent être remplis** : les lignes proviennent de la sortie de complétude du module Évaluation de la qualité des données. Celle-ci comporte une ligne par mois de la période active de chaque formation sanitaire pour chaque indicateur qu'elle a déclaré, y compris les mois non déclarés (`completeness_flag = 0`). Deux types de mois ne figurent pas dans cette sortie et ne sont donc **jamais remplis** :
 
-- les mois où l'établissement était inactif (six mois manquants consécutifs ou plus avant sa première déclaration ou après sa dernière déclaration)
-- les indicateurs que l'établissement n'a jamais déclarés
+- les mois où la formation sanitaire était inactive (six mois manquants consécutifs ou plus avant sa première déclaration ou après sa dernière déclaration)
+- les indicateurs que la formation sanitaire n'a jamais déclarés
 
 **Approche statistique** :
 
@@ -556,13 +556,13 @@ Le remplacement suit cet **ordre hiérarchique** :
 
 5.  **Moyenne de toutes les valeurs historiques (repli)**
 
-    -   Si aucune autre méthode ne fonctionne, utilise la moyenne de toutes les valeurs valides pour cet établissement et cet indicateur
-    -   Fournit une base de référence propre à l'établissement
+    -   Si aucune autre méthode ne fonctionne, utilise la moyenne de toutes les valeurs valides pour cette formation sanitaire et cet indicateur
+    -   Fournit une base de référence propre à la formation sanitaire
     -   Étiquette de la méthode : `fallback`
 
 **Cas limite** :
 
-Si l'établissement n'a aucune valeur valide pour cet indicateur, la moyenne de repli est elle-même `NA` et la valeur reste manquante dans les colonnes de scénarios ajustées.
+Si la formation sanitaire n'a aucune valeur valide pour cet indicateur, la moyenne de repli est elle-même `NA` et la valeur reste manquante dans les colonnes de scénarios ajustées.
 
 </details>
 
@@ -627,13 +627,13 @@ sum(count_final_both, na.rm = TRUE)
 
 **Justification** :
 
-- Les volumes de services sont additifs (par exemple, total des accouchements = somme des accouchements des établissements)
+- Les volumes de services sont additifs (par exemple, total des accouchements = somme des accouchements des formations sanitaires)
 - Les valeurs manquantes (`NA`) sont traitées comme des zéros lors de l'agrégation
 - Conforme aux pratiques standard de déclaration du SNIS
 
 **Mise en garde** :
 
-Si de nombreux établissements ont des valeurs `NA` après ajustement, les totaux sous-nationaux et nationaux peuvent être sous-estimés. Le scénario `count_final_none` fournit un point de référence pour évaluer l'impact.
+Si de nombreuses formations sanitaires ont des valeurs `NA` après ajustement, les totaux sous-nationaux et nationaux peuvent être sous-estimés. Le scénario `count_final_none` fournit un point de référence pour évaluer l'impact.
 
 </details>
 
@@ -649,7 +649,7 @@ frollmean(valid_count, 7, na.rm = TRUE, align = "center")
 
 **Implication** :
 
-Les moyennes mobiles sont calculées à partir des seules valeurs valides disponibles. Une fenêtre n'est utilisée que si au moins 3 de ses 7 mois ont des valeurs valides ; sinon, la méthode suivante de la hiérarchie est essayée. Une fenêtre qui dépasserait le début ou la fin de la série de l'établissement n'est pas disponible.
+Les moyennes mobiles sont calculées à partir des seules valeurs valides disponibles. Une fenêtre n'est utilisée que si au moins 3 de ses 7 mois ont des valeurs valides ; sinon, la méthode suivante de la hiérarchie est essayée. Une fenêtre qui dépasserait le début ou la fin de la série de la formation sanitaire n'est pas disponible.
 
 </details>
 
@@ -661,7 +661,7 @@ Les moyennes mobiles sont calculées à partir des seules valeurs valides dispon
 
 **Scénario** :
 
-Un établissement déclare un nombre anormalement élevé de premières consultations prénatales (CPN1) en avril 2023.
+Une formation sanitaire déclare un nombre anormalement élevé de premières consultations prénatales (CPN1) en avril 2023.
 
 **Données** :
 
@@ -695,7 +695,7 @@ period_id | count | outlier_flag | Surrounding valid values
 
 **Scénario** :
 
-Un établissement ne déclare pas les tests de paludisme en avril 2023.
+Une formation sanitaire ne déclare pas les tests de paludisme en avril 2023.
 
 **Données** :
 
@@ -758,7 +758,7 @@ period_id | count | outlier_flag | Notes
 <summary>Exemple 4 : Comparaison des scénarios</summary>
 
 
-**Établissement** :
+**Formation sanitaire** :
 
 FAC001
 
@@ -865,7 +865,7 @@ Vérifier `M2_low_volume_exclusions.csv` et vérifier que les sorties du module 
 
 **Solution** :
 
-- Examiner les graphiques de séries temporelles propres à l'établissement
+- Examiner les graphiques de séries temporelles propres à la formation sanitaire
 - Envisager le scénario « valeurs aberrantes uniquement » si la complétude est bonne
 - Valider par rapport aux registres de mise en œuvre des programmes
 
@@ -873,14 +873,14 @@ Vérifier `M2_low_volume_exclusions.csv` et vérifier que les sorties du module 
 
 **Causes possibles** :
 
-- L'établissement dispose de très peu de données
+- La formation sanitaire dispose de très peu de données
 - Aucune valeur valide n'est disponible pour aucune méthode d'ajustement
-- Les mois où l'établissement était inactif ne figurent pas du tout dans les données ajustées et ne sont donc jamais remplis
+- Les mois où la formation sanitaire était inactive ne figurent pas du tout dans les données ajustées et ne sont donc jamais remplis
 
 **Solution** :
 
-- Attendu pour les établissements ayant un historique de déclaration limité
-- Envisager un filtrage de la qualité des données au niveau de l'établissement
+- Attendu pour les formations sanitaires ayant un historique de déclaration limité
+- Envisager un filtrage de la qualité des données au niveau de la formation sanitaire
 - Les agrégats nationaux et sous-nationaux additionnent les valeurs disponibles
 
 **Problème 4 : les totaux sous-nationaux ou nationaux ne correspondent pas aux attentes**
@@ -956,7 +956,7 @@ Après l'exécution de ce module, envisager les points suivants :
 2. **Examiner les exclusions** : vérifier que `M2_low_volume_exclusions.csv` ne contient pas d'indicateurs inattendus
 3. **Analyse agrégée** : s'assurer que les totaux sous-nationaux et nationaux sont raisonnables
 4. **Graphiques temporels** : visualiser les tendances avant et après ajustement pour repérer un lissage excessif
-5. **Vérifications ponctuelles au niveau de l'établissement** : examiner les ajustements pour un échantillon d'établissements
+5. **Vérifications ponctuelles au niveau de la formation sanitaire** : examiner les ajustements pour un échantillon de formations sanitaires
 
 </details>
 
@@ -968,7 +968,7 @@ Après l'exécution de ce module, envisager les points suivants :
 
 2. **Pas d'incertitude sur les ajustements** : le module fournit des estimations ponctuelles sans intervalles de confiance. Les valeurs ajustées doivent être considérées comme des estimations.
 
-3. **Ajustements propres à chaque établissement** : aucune information n'est empruntée à d'autres établissements. Les établissements disposant de très peu de données peuvent avoir des ajustements instables.
+3. **Ajustements propres à chaque formation sanitaire** : aucune information n'est empruntée à d'autres formations sanitaires. Les formations disposant de très peu de données peuvent avoir des ajustements instables.
 
 4. **Tendances saisonnières** : même si la méthode du même mois de l'année précédente aide, une forte saisonnalité au sein de l'année peut ne pas être entièrement captée par des fenêtres de 7 mois.
 
