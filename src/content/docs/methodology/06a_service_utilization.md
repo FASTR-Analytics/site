@@ -1,6 +1,6 @@
 ---
 title: "Service utilization analysis"
-lastUpdated: 2026-12-21
+lastUpdated: 2026-12-22
 ---
 
 ## Background and purpose
