@@ -661,7 +661,7 @@ As médias móveis são calculadas apenas a partir dos valores válidos disponí
 
 **Cenário**:
 
-Uma unidade sanitária comunica uma contagem invulgarmente elevada de primeiras consultas pré-natais (ANC1) em abril de 2023.
+Uma unidade sanitária comunica uma contagem invulgarmente elevada de primeiras consultas pré-natais (CPN1) em abril de 2023.
 
 **Dados**:
 

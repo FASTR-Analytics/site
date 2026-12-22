@@ -60,13 +60,13 @@ Os módulos respondem a quatro desafios:
 O módulo carrega os volumes HMIS ajustados, os dados de inquérito e os dados do WPP da ONU para o país. Os volumes HMIS são somados de meses para anos, e o número de meses reportados é conservado. Para cada ano, o valor de inquérito usado para construir os denominadores provém dos inquéritos realizados nesse ano (primeiro DHS, depois outros inquéritos, depois MICS) e é transportado para os anos seguintes até ao inquérito seguinte.
 
 **Etapa 2: Calcular várias opções de denominador**
-Cada serviço HMIS que serve de ponto de entrada dá a sua própria estimativa da população-alvo. O volume do serviço é dividido pela cobertura desse serviço segundo o inquérito. Por exemplo, se 10.000 mulheres receberam ANC1 e o inquérito indica que a cobertura de ANC1 é de 80%, o número estimado de gravidezes é 10.000 ÷ 0,80 = 12.500. A partir desse ponto de partida, as taxas demográficas (perda de gravidez, gémeos, nados-mortos, mortalidade neonatal e pós-neonatal) dão as outras populações-alvo: partos, nascimentos, nados-vivos, lactentes elegíveis para a DPT e crianças elegíveis para as vacinas contra o sarampo. A nível nacional, é construído um conjunto adicional de denominadores a partir das projeções populacionais do WPP da ONU.
+Cada serviço HMIS que serve de ponto de entrada dá a sua própria estimativa da população-alvo. O volume do serviço é dividido pela cobertura desse serviço segundo o inquérito. Por exemplo, se 10.000 mulheres receberam CPN1 e o inquérito indica que a cobertura de CPN1 é de 80%, o número estimado de gravidezes é 10.000 ÷ 0,80 = 12.500. A partir desse ponto de partida, as taxas demográficas (perda de gravidez, gémeos, nados-mortos, mortalidade neonatal e pós-neonatal) dão as outras populações-alvo: partos, nascimentos, nados-vivos, lactentes elegíveis para a DPT e crianças elegíveis para as vacinas contra o sarampo. A nível nacional, é construído um conjunto adicional de denominadores a partir das projeções populacionais do WPP da ONU.
 
 **Etapa 3: Calcular a cobertura para cada denominador**
 A cobertura é o volume do serviço dividido por cada opção de denominador, pelo que cada indicador obtém várias estimativas de cobertura, uma por denominador.
 
 **Etapa 4: Escolher uma cadeia de denominadores**
-A nível nacional, o módulo compara cada cadeia baseada no HMIS (ANC1, parto, Penta1) com o WPP da ONU para as mesmas populações-alvo (gravidezes, nados-vivos, lactentes elegíveis para a DPT). Para cada cadeia, calcula a mediana dos rácios entre os valores da cadeia e os valores do WPP da ONU, e escolhe a cadeia cujo rácio mediano está mais próximo de 1,0. A comparação usa todos os anos em que existem tanto o valor da cadeia como o valor do WPP da ONU, para as três populações-alvo, pelo que não se limita aos anos de inquérito. A cadeia BCG é apenas nacional e fica fora desta escolha automática; só pode ser escolhida manualmente. O WPP da ONU é a referência para a comparação e nunca é ele próprio escolhido como denominador. Os inquéritos não são usados para escolher a cadeia.
+A nível nacional, o módulo compara cada cadeia baseada no HMIS (CPN1, parto, Penta1) com o WPP da ONU para as mesmas populações-alvo (gravidezes, nados-vivos, lactentes elegíveis para a DPT). Para cada cadeia, calcula a mediana dos rácios entre os valores da cadeia e os valores do WPP da ONU, e escolhe a cadeia cujo rácio mediano está mais próximo de 1,0. A comparação usa todos os anos em que existem tanto o valor da cadeia como o valor do WPP da ONU, para as três populações-alvo, pelo que não se limita aos anos de inquérito. A cadeia BCG é apenas nacional e fica fora desta escolha automática; só pode ser escolhida manualmente. O WPP da ONU é a referência para a comparação e nunca é ele próprio escolhido como denominador. Os inquéritos não são usados para escolher a cadeia.
 
 **Etapa 5: Aplicar a cadeia a todos os indicadores e áreas geográficas**
 A cadeia escolhida é usada para todos os indicadores e para a área administrativa 2 e a área administrativa 3, bem como para o nível nacional, de modo que uma única fonte coerente alimenta todas as áreas geográficas. Se nenhum valor do WPP da ONU coincidir com nenhuma cadeia, o módulo usa a cadeia do parto e escreve um aviso no registo de execução.
@@ -95,7 +95,7 @@ Cada linha de resultados contém três valores lado a lado: a cobertura baseada 
 
 **1. Escolha da cadeia de denominadores**
 
-O módulo Denominadores de cobertura escolhe uma cadeia comparando as cadeias baseadas no HMIS com o WPP da ONU a nível nacional, e essa cadeia é usada para todos os indicadores e todos os níveis geográficos. No módulo Estimativas de cobertura, o parâmetro **Denominador a utilizar em todos os cálculos de cobertura** mantém esta escolha (`auto`) ou impõe outra cadeia (`anc1`, `delivery`, `bcg` ou `penta1`). A escolha determina se todos os números de cobertura assentam, por exemplo, nas consultas ANC1 ou nas doses de Penta1. Quando o parâmetro é `auto`, a coluna `denominator` dos resultados indica `best` e não nomeia a cadeia; a cadeia usada consta do resultado do módulo Denominadores de cobertura que dá o denominador por indicador, e do respetivo registo de execução.
+O módulo Denominadores de cobertura escolhe uma cadeia comparando as cadeias baseadas no HMIS com o WPP da ONU a nível nacional, e essa cadeia é usada para todos os indicadores e todos os níveis geográficos. No módulo Estimativas de cobertura, o parâmetro **Denominador a utilizar em todos os cálculos de cobertura** mantém esta escolha (`auto`) ou impõe outra cadeia (`anc1`, `delivery`, `bcg` ou `penta1`). A escolha determina se todos os números de cobertura assentam, por exemplo, nas consultas CPN1 ou nas doses de Penta1. Quando o parâmetro é `auto`, a coluna `denominator` dos resultados indica `best` e não nomeia a cadeia; a cadeia usada consta do resultado do módulo Denominadores de cobertura que dá o denominador por indicador, e do respetivo registo de execução.
 
 **2. Intervalos entre inquéritos**
 
@@ -259,14 +259,14 @@ A tabela mostra o ponto de entrada de cada cadeia e as populações-alvo que pro
 
 | Cadeia | Ponto de entrada | Populações-alvo produzidas |
 |---|---|---|
-| ANC1 (`danc1_`) | Gravidezes | pregnancy, delivery, birth, livebirth, dpt, measles1, measles2 |
+| CPN1 (`danc1_`) | Gravidezes | pregnancy, delivery, birth, livebirth, dpt, measles1, measles2 |
 | Parto (`ddelivery_`) | Nados-vivos | livebirth, birth, pregnancy, dpt, measles1, measles2 |
 | SBA (`dsba_`) | Nados-vivos | igual ao parto |
 | Nados-vivos (`dlivebirths_`) | Nados-vivos | livebirth, pregnancy, delivery, birth, dpt, measles1, measles2 |
 | Penta1 (`dpenta1_`) | Lactentes elegíveis para a DPT | dpt, livebirth, birth, pregnancy, measles1, measles2 |
 | BCG (`dbcg_`, apenas nacional) | Nados-vivos | livebirth, birth, pregnancy, dpt, measles1, measles2 |
 
-Todas as cadeias com um valor de nados-vivos obtêm também denominadores para a vitamina A e a vacinação completa (ver abaixo). Só as cadeias ANC1, parto, Penta1 e BCG podem ser escolhidas para as estimativas finais.
+Todas as cadeias com um valor de nados-vivos obtêm também denominadores para a vitamina A e a vacinação completa (ver abaixo). Só as cadeias CPN1, parto, Penta1 e BCG podem ser escolhidas para as estimativas finais.
 
 <details>
 <summary>Fórmulas das cadeias baseadas no HMIS</summary>
@@ -274,7 +274,7 @@ Todas as cadeias com um valor de nados-vivos obtêm também denominadores para a
 
 Com PL = taxa de perda de gravidez, TW = taxa de gémeos, SB = taxa de nados-mortos, NMR = taxa de mortalidade neonatal e PNMR = taxa de mortalidade pós-neonatal (os parâmetros do módulo):
 
-**Descer na cascata** (usado pela cadeia ANC1):
+**Descer na cascata** (usado pela cadeia CPN1):
 
 $$
 \text{delivery} = \text{pregnancy} \times (1 - PL)
@@ -384,7 +384,7 @@ O fator 4.5 é a duração, em anos, da faixa etária da vitamina A (6–59 mese
 
 A cobertura é a contagem HMIS dividida pelo denominador, expressa como proporção. Os anos em que a contagem é zero não dão valor de cobertura.
 
-O indicador de entrada de uma cadeia é circular: a cobertura de ANC1 medida com a cadeia ANC1 é simplesmente o valor de ANC1 do inquérito. Estas linhas (por exemplo `danc1_pregnancy` para `anc1`) são excluídas da lista de cobertura por denominador. Permanecem nas linhas `best` quando a cadeia ANC1 é escolhida automaticamente, e estão ausentes quando a cadeia é imposta manualmente.
+O indicador de entrada de uma cadeia é circular: a cobertura de CPN1 medida com a cadeia CPN1 é simplesmente o valor de CPN1 do inquérito. Estas linhas (por exemplo `danc1_pregnancy` para `anc1`) são excluídas da lista de cobertura por denominador. Permanecem nas linhas `best` quando a cadeia CPN1 é escolhida automaticamente, e estão ausentes quando a cadeia é imposta manualmente.
 
 ### Seleção da cadeia
 
@@ -396,7 +396,7 @@ $$
 \text{cadeia escolhida} = \arg \min_{c} \left| \operatorname{median}_{t,p} \left( \frac{D_{c,p,t}}{D_{\text{wpp},p,t}} \right) - 1 \right|
 $$
 
-em que $D_{c,p,t}$ é o denominador nacional da cadeia $c$ para a população-alvo $p$ no ano $t$, $D_{\text{wpp},p,t}$ o valor correspondente do WPP da ONU, $c$ uma das cadeias ANC1, parto ou Penta1, e $p$ uma das populações gravidez, nados-vivos e elegíveis para a DPT. Só contam os pares em que ambos os valores são positivos, e todos os anos em que ambos existem são agrupados.
+em que $D_{c,p,t}$ é o denominador nacional da cadeia $c$ para a população-alvo $p$ no ano $t$, $D_{\text{wpp},p,t}$ o valor correspondente do WPP da ONU, $c$ uma das cadeias CPN1, parto ou Penta1, e $p$ uma das populações gravidez, nados-vivos e elegíveis para a DPT. Só contam os pares em que ambos os valores são positivos, e todos os anos em que ambos existem são agrupados.
 
 - A BCG é excluída porque é apenas nacional; pode ainda assim ser imposta.
 - O WPP da ONU é a referência e não pode ser escolhido.
@@ -483,7 +483,7 @@ Country_Name  2020  penta3               dwpp_dpt                    0.821
 
 **`M5_selected_denominator_per_indicator.csv`**
 
-Colunas: `indicator_common_id`, `denominator_national`, `denominator_admin2`, `denominator_admin3`. Cada coluna dá o denominador que a cadeia escolhida automaticamente atribui ao indicador nesse nível (por exemplo `danc1_pregnancy` para `anc1` quando é escolhida a cadeia ANC1), ou `NOT_AVAILABLE`. Este ficheiro e o registo de execução são onde fica registada a cadeia escolhida. Denominadores de cobertura faz sempre a escolha automática; uma cadeia imposta em Estimativas de cobertura não altera este ficheiro.
+Colunas: `indicator_common_id`, `denominator_national`, `denominator_admin2`, `denominator_admin3`. Cada coluna dá o denominador que a cadeia escolhida automaticamente atribui ao indicador nesse nível (por exemplo `danc1_pregnancy` para `anc1` quando é escolhida a cadeia CPN1), ou `NOT_AVAILABLE`. Este ficheiro e o registo de execução são onde fica registada a cadeia escolhida. Denominadores de cobertura faz sempre a escolha automática; uma cadeia imposta em Estimativas de cobertura não altera este ficheiro.
 
 </details>
 
