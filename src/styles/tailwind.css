@@ -196,3 +196,11 @@
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1),
     0 -4px 10px -4px rgb(0 0 0 / 0.08);
 }
+
+/* KaTeX: long display equations in the methodology chapters scroll inside the
+   text column instead of running into the table of contents. */
+.sl-markdown-content .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+}

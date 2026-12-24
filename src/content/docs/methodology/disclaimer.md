@@ -27,7 +27,7 @@ Any queries on rights and licenses, including subsidiary rights, should be addre
 
 To cite this methodology documentation:
 
-> Global Financing Facility. *FASTR Methodology Documentation*. Washington, DC: The World Bank, 2025. Available at: [https://fastr-analytics.org/methodology/](https://fastr-analytics.org/methodology/)
+> Global Financing Facility. *FASTR Methodology Documentation*. Washington, DC: The World Bank, 2025. Available at: [https://fastr-analytics.org/methodology/00_introduction/](https://fastr-analytics.org/methodology/00_introduction/)
 
 ## Acknowledgments
 
