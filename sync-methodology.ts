@@ -9,11 +9,13 @@
  *
  * Target:   src/content/docs/methodology/        (EN)
  *           src/content/docs/fr/methodology/     (FR)
+ *           src/content/docs/pt/methodology/     (PT)
  *           public/methodology/resources/        (images)
  *
  * Rules — intentionally simple so upstream changes propagate cleanly:
  *   • Every top-level .md in methodology/  → EN docs
  *   • Every fr/*.md                        → FR docs
+ *   • Every pt/*.md                        → PT docs
  *   • All of resources/ (repo root)        → public image dir
  *   • Files in SKIP_FILES are never copied (covered elsewhere on site)
  *   • Files in PRESERVE_FILES survive the dest wipe (site-maintained copy)
@@ -33,7 +35,10 @@ const METHODOLOGY_SRC = "methodology";
 const RESOURCES_SRC = "resources";
 const EN_DST = "src/content/docs/methodology";
 const FR_DST = "src/content/docs/fr/methodology";
+const PT_DST = "src/content/docs/pt/methodology";
 const ASSETS_DST = "public/methodology/resources";
+
+type Lang = "en" | "fr" | "pt";
 
 // Covered by user-guide / admin-guide / overview sections on the site,
 // or otherwise not wanted in the vendored methodology tree.
@@ -187,6 +192,24 @@ const BIB_PLACEHOLDER = /##\s+(?:References|Références)\s*\n+\\full_bibliograp
 // Lonely horizontal rule left dangling after SLIDE blocks are stripped.
 const TRAILING_HR = /\n---\s*(?:\n\s*)*$/;
 
+// A collapsible title goes inside raw <summary> HTML, where Markdown is not
+// parsed. Convert the inline Markdown that titles use (`code`, **bold**,
+// *italic*) to HTML so it does not show as literal backticks or asterisks.
+function summaryHtml(title: string): string {
+  const esc = (t: string) =>
+    t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return title
+    .split(/(`[^`]+`)/)
+    .map((part) =>
+      part.startsWith("`") && part.endsWith("`") && part.length > 1
+        ? `<code>${esc(part.slice(1, -1))}</code>`
+        : esc(part)
+            .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+            .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
+    )
+    .join("");
+}
+
 function convertCollapsibles(text: string): string {
   const lines = text.split("\n");
   const out: string[] = [];
@@ -218,7 +241,7 @@ function convertCollapsibles(text: string): string {
     }
     while (body.length && body[body.length - 1] === "") body.pop();
     out.push(`<details${open ? " open" : ""}>`);
-    out.push(`<summary>${title}</summary>`);
+    out.push(`<summary>${summaryHtml(title)}</summary>`);
     out.push("");
     out.push(...body);
     out.push("");
@@ -231,7 +254,7 @@ function convertCollapsibles(text: string): string {
 function resolveCitations(
   text: string,
   bib: BibMap,
-  lang: "en" | "fr",
+  lang: Lang,
 ): string {
   const used = new Set<string>();
   const replaced = text.replace(CITE_GROUP, (match, group: string) => {
@@ -246,7 +269,7 @@ function resolveCitations(
     return `(${formatted.join("; ")})`;
   });
   if (used.size === 0) return replaced;
-  const heading = lang === "fr" ? "Références" : "References";
+  const heading = { en: "References", fr: "Références", pt: "Referências" }[lang];
   const items = [...used]
     .map((k) => bib.get(k)!)
     .sort((a, b) => (a.authors[0]?.surname ?? "").localeCompare(b.authors[0]?.surname ?? ""))
@@ -257,7 +280,7 @@ function resolveCitations(
 
 function normalise(
   text: string,
-  ctx: { bib: BibMap; lang: "en" | "fr" },
+  ctx: { bib: BibMap; lang: Lang; lastUpdated?: string },
 ): string {
   let out = text
     .replace(SLIDE_BLOCK, "")
@@ -282,7 +305,10 @@ function normalise(
       .replace(/"/g, "'");
     out = (out.slice(0, h1.index) + out.slice(h1.index + h1[0].length)).replace(/^\n+/, "");
   }
-  return `---\ntitle: "${title}"\n---\n\n${out}`;
+  // Starlight shows a frontmatter lastUpdated date on the page; it is the
+  // date of the last upstream commit that touched the source file.
+  const updated = ctx.lastUpdated ? `\nlastUpdated: ${ctx.lastUpdated}` : "";
+  return `---\ntitle: "${title}"${updated}\n---\n\n${out}`;
 }
 
 // --- Pipeline ------------------------------------------------------------
@@ -293,6 +319,16 @@ async function git(...args: string[]): Promise<void> {
     stderr: "inherit",
   }).output();
   if (!success) throw new Error(`git ${args.join(" ")} exited ${code}`);
+}
+
+async function lastCommitDate(repo: string, path: string): Promise<string | undefined> {
+  const { success, stdout } = await new Deno.Command("git", {
+    args: ["-C", repo, "log", "-1", "--format=%cs", "--", path],
+    stdout: "piped",
+    stderr: "inherit",
+  }).output();
+  const date = new TextDecoder().decode(stdout).trim();
+  return success && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : undefined;
 }
 
 async function rmrf(path: string): Promise<void> {
@@ -339,7 +375,8 @@ async function main(): Promise<void> {
     await git(
       "clone",
       "--quiet",
-      "--depth", "1",
+      // Full history without file contents, so each page's last commit date
+      // can be read with git log (used for the lastUpdated frontmatter).
       "--filter=blob:none",
       "--sparse",
       `https://github.com/${REPO}.git`,
@@ -352,7 +389,7 @@ async function main(): Promise<void> {
     );
 
     console.log("→ Cleaning destinations (preserving site-owned files)…");
-    for (const d of [EN_DST, FR_DST]) {
+    for (const d of [EN_DST, FR_DST, PT_DST]) {
       await Deno.mkdir(d, { recursive: true });
       await cleanMarkdown(d);
     }
@@ -364,6 +401,9 @@ async function main(): Promise<void> {
 
     console.log("→ Copying French markdown…");
     await copyMarkdownFlat(join(tmp, "repo", METHODOLOGY_SRC, "fr"), FR_DST);
+
+    console.log("→ Copying Portuguese markdown…");
+    await copyMarkdownFlat(join(tmp, "repo", METHODOLOGY_SRC, "pt"), PT_DST);
 
     console.log("→ Copying image resources…");
     const resSrc = join(tmp, "repo", RESOURCES_SRC);
@@ -377,12 +417,14 @@ async function main(): Promise<void> {
     const bib = await readBib(join(tmp, "repo", METHODOLOGY_SRC, "references.bib"));
 
     console.log("→ Normalising for Starlight…");
-    for (const [dst, lang] of [[EN_DST, "en"], [FR_DST, "fr"]] as const) {
+    const srcDir = { en: METHODOLOGY_SRC, fr: `${METHODOLOGY_SRC}/fr`, pt: `${METHODOLOGY_SRC}/pt` };
+    for (const [dst, lang] of [[EN_DST, "en"], [FR_DST, "fr"], [PT_DST, "pt"]] as const) {
       for await (const f of walk(dst, { exts: [".md"], maxDepth: 1 })) {
         if (!f.isFile || PRESERVE_FILES.has(f.name)) continue;
+        const lastUpdated = await lastCommitDate(join(tmp, "repo"), `${srcDir[lang]}/${f.name}`);
         await Deno.writeTextFile(
           f.path,
-          normalise(await Deno.readTextFile(f.path), { bib, lang }),
+          normalise(await Deno.readTextFile(f.path), { bib, lang, lastUpdated }),
         );
       }
     }

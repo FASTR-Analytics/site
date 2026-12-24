@@ -1,5 +1,6 @@
 ---
 title: "Service utilization analysis"
+lastUpdated: 2026-12-22
 ---
 
 ## Background and purpose
@@ -71,6 +72,8 @@ A line chart of monthly values, with one panel per indicator. Use it to see the 
 **3. Quarterly change**
 
 A bar chart of quarterly totals over the latest 12 months, with one row per indicator. Each bar is labeled with the percent change from the previous quarter.
+
+![Quarterly change, one row per indicator.](/methodology/resources/default_outputs/Module3_QoQ_change.png)
 
 **4. Annual change**
 

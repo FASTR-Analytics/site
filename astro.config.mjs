@@ -1,6 +1,8 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 
 export default defineConfig({
   site: "https://fastr-analytics.org",
@@ -10,6 +12,8 @@ export default defineConfig({
   redirects: {
     "/resources": "/resources/videos/",
     "/fr/resources": "/fr/resources/videos/",
+    // No Portuguese home page yet: send /pt/ to the Portuguese docs.
+    "/pt": "/pt/overview/",
     // Pages removed in the v2 rewrite: projects became products, results
     // packages and scopes; dashboards no longer exist.
     "/user-guide/projects": "/user-guide/products/",
@@ -26,6 +30,12 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  // Methodology chapters (vendored from fastr-resource-hub) write formulas in
+  // LaTeX: $inline$ and $$display$$ blocks. Render them with KaTeX.
+  markdown: {
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeKatex],
+  },
   integrations: [
     starlight({
       title: "FASTR",
@@ -38,8 +48,11 @@ export default defineConfig({
       locales: {
         root: { label: "English", lang: "en" },
         fr: { label: "Français", lang: "fr" },
+        pt: { label: "Português", lang: "pt" },
       },
-      customCss: ["./src/styles/tailwind.css"],
+      // tailwind.css must stay first: it starts with @import "tailwindcss",
+      // which is ignored if any other CSS comes before it in the bundle.
+      customCss: ["./src/styles/tailwind.css", "katex/dist/katex.min.css"],
       components: {
         ThemeSelect: "./src/components/EmptyThemeSelect.astro",
         ThemeProvider: "./src/components/ForceLightThemeProvider.astro",
@@ -47,27 +60,27 @@ export default defineConfig({
       sidebar: [
         {
           label: "Overview",
-          translations: { fr: "Vue d'ensemble" },
+          translations: { fr: "Vue d'ensemble", pt: "Visão geral" },
           autogenerate: { directory: "overview" },
         },
         {
           label: "Admin guide",
-          translations: { fr: "Guide administrateur" },
+          translations: { fr: "Guide administrateur", pt: "Guia do administrador" },
           autogenerate: { directory: "admin-guide" },
         },
         {
           label: "User guide",
-          translations: { fr: "Guide utilisateur" },
+          translations: { fr: "Guide utilisateur", pt: "Guia do utilizador" },
           autogenerate: { directory: "user-guide" },
         },
         {
           label: "Methodology",
-          translations: { fr: "Méthodologie" },
+          translations: { fr: "Méthodologie", pt: "Metodologia" },
           autogenerate: { directory: "methodology" },
         },
         {
           label: "Resources",
-          translations: { fr: "Ressources" },
+          translations: { fr: "Ressources", pt: "Recursos" },
           autogenerate: { directory: "resources" },
         },
       ],

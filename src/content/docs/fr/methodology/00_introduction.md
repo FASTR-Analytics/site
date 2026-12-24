@@ -1,15 +1,16 @@
 ---
 title: "Introduction"
+lastUpdated: 2026-12-22
 ---
 
 <!-- AUTO-TRANSLATED from 00_introduction.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 
 
 Le Mécanisme de financement mondial (GFF) soutient les efforts menés par les pays pour améliorer la génération et l'utilisation opportune des données pour la prise de décision, conduisant finalement à des systèmes de soins de santé primaires (SSP) plus forts et à de meilleurs résultats en matière de santé reproductive, maternelle, néonatale, infantile et adolescente et de nutrition (SRMNIA-N). Cet ensemble d'initiatives et de soutien technique est appelé **Frequent Assessments and System Tools for Resilience (FASTR)**.
 
-FASTR englobe quatre approches techniques : (1) le suivi de l'utilisation des services du SRMNIA-N à l'aide des données du système national d'information sanitaire (SNIS), (2) des enquêtes téléphoniques à cycle rapide auprès des établissements de santé, (3) des enquêtes téléphoniques à haute fréquence auprès des ménages, et (4) des analyses de suivi. **Cette documentation méthodologique se concentre spécifiquement sur la première approche : Le suivi de l'utilisation des services du SRMNIA-N**
+FASTR englobe quatre approches techniques : (1) le suivi de l'utilisation des services du SRMNIA-N à l'aide des données du système national d'information sanitaire (SNIS), (2) des enquêtes téléphoniques à cycle rapide auprès des formations sanitaires, (3) des enquêtes téléphoniques à haute fréquence auprès des ménages, et (4) des analyses de suivi. **Cette documentation méthodologique se concentre spécifiquement sur la première approche : Le suivi de l'utilisation des services du SRMNIA-N**
 
 ## Suivi de l'utilisation des services du SRMNIA-N
 
@@ -27,7 +28,7 @@ Ces analyses se concentrent sur les indicateurs prioritaires liés aux réformes
 
 ### Pourquoi l'analyse en cycle rapide ?
 
-Les sources de données des systèmes de santé existants sont essentielles, mais elles présentent souvent des difficultés qui limitent leur utilisation. Les données du SNIS peuvent ne pas être analysées rapidement ou être perçues comme étant de trop mauvaise qualité pour être utilisées dans le cadre d'une prise de décision. Les enquêtes traditionnelles sur les ménages et les établissements exigent beaucoup de ressources et de temps, avec de longs délais entre la conception de l'enquête, la collecte des données et la disponibilité des résultats. Cela empêche les décideurs d'utiliser les données pour améliorer de manière significative les résultats en matière de santé. Pour combler cette lacune, le GFF aide les pays à développer et à utiliser des approches analytiques à cycle rapide.
+Les sources de données des systèmes de santé existants sont essentielles, mais elles présentent souvent des difficultés qui limitent leur utilisation. Les données du SNIS peuvent ne pas être analysées rapidement ou être perçues comme étant de trop mauvaise qualité pour être utilisées dans le cadre d'une prise de décision. Les enquêtes traditionnelles sur les ménages et les formations sanitaires exigent beaucoup de ressources et de temps, avec de longs délais entre la conception de l'enquête, la collecte des données et la disponibilité des résultats. Cela empêche les décideurs d'utiliser les données pour améliorer de manière significative les résultats en matière de santé. Pour combler cette lacune, le GFF aide les pays à développer et à utiliser des approches analytiques à cycle rapide.
 
 ---
 
@@ -35,7 +36,7 @@ Les sources de données des systèmes de santé existants sont essentielles, mai
 
 Les approches analytiques à cycle rapide fournissent des données opportunes, rigoureuses et prioritaires qui répondent aux priorités spécifiques de chaque pays et aux besoins en matière d'utilisation des données. Ce cycle continu d'analyse-apprentissage-renforcement-action vise à améliorer l'utilisation systématique des données pour la prise de décision en vue d'améliorer les résultats du SRMNIA-N.
 
-![Cadre analytique à cycle rapide FASTR](/methodology/resources/diagrams/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
+![Cadre analytique à cycle rapide FASTR](/methodology/resources/diagrams_fr/GFF-Rapid-Cycle-Analytics-Data-Use_Figure-1.svg)
 
 *Figure 2. L'approche analytique à cycle rapide de la FASTR : Analyser, apprendre, renforcer, agir*
 
@@ -45,7 +46,7 @@ Les quatre approches techniques du FASTR, étayées par le renforcement des capa
 
 1. **L'analyse des données SNIS de routine** permet d'évaluer la qualité des données, de quantifier les changements dans les volumes de services de santé prioritaires et de comparer les tendances de la couverture des services aux objectifs nationaux pour les indicateurs prioritaires du SRMNIA-N.
 
-2. **Les enquêtes téléphoniques à cycle rapide sur les établissements de santé** évaluent la performance des établissements de soins de santé primaires, surveillent la mise en œuvre des réformes, identifient l'impact des chocs et suivent les changements au fil du temps. L'enquête téléphonique est menée auprès d'un échantillon représentatif de SSP au cours de quatre contacts trimestriels par an.
+2. **Les enquêtes téléphoniques à cycle rapide sur les formations sanitaires** évaluent la performance des formations sanitaires de soins de santé primaires, surveillent la mise en œuvre des réformes, identifient l'impact des chocs et suivent les changements au fil du temps. L'enquête téléphonique est menée auprès d'un échantillon représentatif de SSP au cours de quatre contacts trimestriels par an.
 
 3. **Les enquêtes téléphoniques à haute fréquence auprès des ménages** fournissent un aperçu des comportements de recherche de soins, du renoncement aux soins, de la protection financière, de la couverture des services et de l'expérience des patients en matière de soins. Les enquêtes auprès des ménages sont actuellement réalisées en partenariat avec l'étude de mesure des niveaux de vie de la Banque mondiale.
 
@@ -53,7 +54,7 @@ Les quatre approches techniques du FASTR, étayées par le renforcement des capa
 
 Parmi les activités de renforcement des capacités, on peut citer le soutien à l'automatisation de l'extraction, du nettoyage et de l'analyse des données de routine, ainsi que le soutien à l'institutionnalisation des méthodes de collecte et d'analyse des données issues des enquêtes téléphoniques rapides. Le soutien à l'utilisation des données donne la priorité à l'intégration de l'analyse en cycle rapide dans les mécanismes existants d'examen des données et de retour d'information aux niveaux national et infranational, afin de renforcer l'utilisation systématique des données pour la prise de décision.
 
-![Analyse en cycle rapide FASTR](/methodology/resources/diagrams/Technical-Rapid-cycle-analytics--V3.svg)
+![Analyse en cycle rapide FASTR](/methodology/resources/diagrams_fr/Technical-Rapid-cycle-analytics--V3.svg)
 
 *Figure 3. Analyse en cycle rapide dans le cadre de l'initiative FASTR (Frequent Assessments and System Tools for Resilience)*
 
@@ -69,7 +70,7 @@ Les résultats de FASTR, qu'il s'agisse des scores de qualité des données, des
 
 ## Utilisation des données du système d'information sur la gestion de la santé de routine dans les PRFM
 
-Les données sur les établissements de santé collectées par le biais du système national d'information sanitaire (SNIS) constituent une source de données primaire pour évaluer la performance du secteur de la santé. Les données du SNIS sont largement utilisées à diverses fins, notamment pour l'examen du secteur de la santé, la planification et l'allocation des ressources, le suivi des programmes, l'amélioration de la qualité des soins de santé et l'établissement de rapports. Les ministères de la santé des pays à revenu faible et intermédiaire (PRFI) s'efforcent d'assurer un accès équitable à des services de santé et à des soins de qualité en vue d'atteindre la couverture sanitaire universelle et d'autres stratégies nationales. Ces efforts peuvent être plus fructueux si la prise de décision à tous les niveaux du secteur est bien informée par des données opportunes, fiables et complètes recueillies par le biais d'un système d'information sanitaire bien établi. Des décisions judicieuses reposent sur des données fiables ; il est donc essentiel de veiller à ce que les données soient de bonne qualité.
+Les données des formations sanitaires collectées par le biais du système national d'information sanitaire (SNIS) constituent une source de données primaire pour évaluer la performance du secteur de la santé. Les données du SNIS sont largement utilisées à diverses fins, notamment pour l'examen du secteur de la santé, la planification et l'allocation des ressources, le suivi des programmes, l'amélioration de la qualité des soins de santé et l'établissement de rapports. Les ministères de la santé des pays à revenu faible et intermédiaire (PRFI) s'efforcent d'assurer un accès équitable à des services de santé et à des soins de qualité en vue d'atteindre la couverture sanitaire universelle et d'autres stratégies nationales. Ces efforts peuvent être plus fructueux si la prise de décision à tous les niveaux du secteur est bien informée par des données opportunes, fiables et complètes recueillies par le biais d'un système d'information sanitaire bien établi. Des décisions judicieuses reposent sur des données fiables ; il est donc essentiel de veiller à ce que les données soient de bonne qualité.
 
 Des données de mauvaise qualité ont un impact différent sur les différents niveaux du système de santé. Pour les gestionnaires de programmes, des données inexactes peuvent conduire à de mauvaises décisions qui nuisent aux opérations du programme et, en fin de compte, à la santé de la population. Au niveau de la planification, des données de mauvaise qualité peuvent fausser les preuves des progrès accomplis dans la réalisation des objectifs du secteur de la santé et entraver les processus de planification annuelle en fournissant des résultats trompeurs. En outre, lors de la détermination des investissements dans le secteur de la santé, des données de mauvaise qualité peuvent conduire à un mauvais ciblage des ressources. Bien que les données du SNIS soient essentielles à la solidité des systèmes de santé, des études menées en Afrique subsaharienne (ASS) ont fait état de problèmes liés à la qualité des données, notamment en ce qui concerne l'exhaustivité, l'actualité, l'exactitude et la cohérence (AbouZahr & Boerma, 2005; Mavimbe et al., 2005; Sychareun et al., 2014; Mutale et al., 2013; Amoakoh-Coleman et al., 2015; Gimbel et al., 2011; Teklegiorgis et al., 2016; Rowe, 2009; Belay & Lippeveld, 2013; Moukénet et al., 2021). Ces préoccupations concernant la qualité des informations de routine ont compromis leur utilisation dans la prise de décision au sein du secteur de la santé (Mutale et al., 2013; Belay & Lippeveld, 2013; Xiao et al., 2017; O'Hagan et al., 2017; Chen et al., 2014; Glèlè Ahanhanzo et al., 2014; Bhattacharya et al., 2019; Nshimyiryo et al., 2020; Ouedraogo et al., 2019; Endriyas et al., 2019; Mwangu, 2005; Rowe et al., 2009). Toutefois, ces dernières années, les pays ont considérablement amélioré la qualité des données du SNIS, qui a été renforcée par un système d'évaluation de la qualité des données, d'amélioration de la qualité des données et d'utilisation des données pour une prise de décision fondée sur des données probantes (Nisingizwe et al., 2014; Wagenaar et al., 2016; Mphatswe et al., 2012).
 
@@ -84,7 +85,7 @@ La définition de la qualité des données est complexe, et bien qu'il n'existe 
 | **Exhaustivité** | Les données sont-elles toutes présentes ? Les informations disponibles sont-elles suffisantes pour prendre des décisions sur la santé de la population et pour cibler les ressources afin d'améliorer la couverture, l'efficacité et la qualité du système de santé ? | • Évaluée en mesurant si toutes les unités censées faire un rapport le font effectivement (**complétude des rapports**)<br><br>• Évaluée en mesurant la complétude des données des indicateurs (pas de valeurs manquantes) ; elle diffère de la complétude globale des rapports en ce sens qu'elle examine la complétude d'éléments de données spécifiques et pas seulement la réception du formulaire de rapport mensuel (**complétude des indicateurs**) |
 | **Ponctualité** | Les données sont-elles régulièrement soumises dans les délais ? | • Évaluée en mesurant si les unités qui ont soumis des rapports l'ont fait avant une date limite définie (**ponctualité**) |
 | **Cohérence** | Les données sont-elles plausibles au regard de ce qui a été rapporté précédemment ? | • Les tendances sont évaluées afin de déterminer si les valeurs rapportées sont extrêmes par rapport à d'autres valeurs rapportées au cours de l'année ou sur plusieurs années (**présence de valeurs aberrantes**)<br><br>• Évaluer les tendances des indicateurs du programme afin de déterminer si les valeurs rapportées sont extrêmes par rapport à d'autres valeurs rapportées au cours de l'année ou sur plusieurs années (**cohérence dans le temps**)<br><br>• Évaluer les indicateurs du programme qui ont une relation prévisible afin de déterminer si la relation attendue existe entre ces 2 indicateurs (**cohérence entre les indicateurs connexes**)<br><br>• Évaluer le niveau de concordance entre deux sources de données mesurant le même indicateur de santé ; les deux sources de données habituellement comparées sont les données provenant du système d'information sur la santé et les données d'une enquête périodique auprès de la population (**comparaison externe avec d'autres sources de données**)<br><br>• Déterminer l'adéquation des données démographiques utilisées pour évaluer la performance des indicateurs de santé en comparant deux sources différentes d'estimations démographiques connexes pour vérifier leur concordance (**cohérence des données démographiques**) |
-| **Exactitude** | Les données reflètent-elles fidèlement le niveau réel de prestation de services dans l'établissement de santé ? | • Évaluer l'exactitude des indicateurs sélectionnés en examinant les documents sources dans les établissements de santé et en les comparant aux rapports mensuels et aux valeurs SNIS (**cohérence des données rapportées et des enregistrements originaux, facteur de vérification des données**) | 
+| **Exactitude** | Les données reflètent-elles fidèlement le niveau réel de prestation de services dans la formation sanitaire ? | • Évaluer l'exactitude des indicateurs sélectionnés en examinant les documents sources dans les formations sanitaires et en les comparant aux rapports mensuels et aux valeurs SNIS (**cohérence des données rapportées et des enregistrements originaux, facteur de vérification des données**) | 
 
 ## Approche FASTR de l'analyse des données de routine
 
@@ -94,7 +95,7 @@ L'approche FASTR de l'analyse des données de routine comporte trois volets :
 2. **Ajuster les problèmes de qualité des données** pour améliorer la précision de l'analyse
 3. **Analyser les données pour répondre aux questions politiques urgentes spécifiques au pays**, y compris l'identification des changements dans les volumes de services prioritaires et les tendances dans la couverture des services par rapport aux priorités et aux objectifs du pays
 
-Cette approche permet d'identifier les problèmes de qualité des données les plus prioritaires et de procéder aux ajustements analytiques nécessaires afin d'améliorer continuellement les données tout en menant les analyses appropriées. L'évaluation de la qualité des données est effectuée par indicateur et peut être désagrégée au niveau sous-national étant donné que les données au niveau de l'établissement sont utilisées pour l'analyse. Ceci est important pour générer des rapports réguliers et pertinents sur la qualité des données, le volume des services et les estimations de couverture qui fournissent un instantané continu de l'utilisation des services du SRMNIA-N.
+Cette approche permet d'identifier les problèmes de qualité des données les plus prioritaires et de procéder aux ajustements analytiques nécessaires afin d'améliorer continuellement les données tout en menant les analyses appropriées. L'évaluation de la qualité des données est effectuée par indicateur et peut être désagrégée au niveau sous-national étant donné que les données au niveau de la formation sanitaire sont utilisées pour l'analyse. Ceci est important pour générer des rapports réguliers et pertinents sur la qualité des données, le volume des services et les estimations de couverture qui fournissent un instantané continu de l'utilisation des services du SRMNIA-N.
 
 ---
 
@@ -136,7 +137,7 @@ La plateforme d'analyse FASTR comprend six modules automatisés, décrits en cin
 - [**Évaluation de la qualité des données**](../04_data_quality_assessment/) - Dans la plateforme : Évaluation de la qualité des données. Évaluation de la qualité des données SNIS par le biais de l'exhaustivité, de la détection des valeurs aberrantes et de la mesure de la cohérence
 - [**Ajustement de la qualité des données**](../05_data_quality_adjustment/) - Dans la plateforme : Ajustements de la qualité des données. Techniques pour améliorer la précision des données en ajustant les valeurs aberrantes et les rapports incomplets
 - [**Analyse de l'utilisation des services**](../06a_service_utilization/) - Dans la plateforme : Utilisation des services. Volumes de services et indicateurs calculés dans le temps, avec la variation d'un trimestre à l'autre et d'une année à l'autre
-- [**Détection des perturbations**](../06b_disruption_detection/) - Dans la plateforme : Détection des perturbations. Modèle bayésien en deux parties qui signale les vrais changements de prestation de services parmi les établissements rapporteurs, séparément des lacunes de rapportage
+- [**Détection des perturbations**](../06b_disruption_detection/) - Dans la plateforme : Détection des perturbations. Modèle bayésien en deux parties qui signale les vrais changements de prestation de services parmi les formations sanitaires qui rapportent, séparément des lacunes de rapportage
 - [**Estimation de la couverture**](../06c_coverage_estimates/) - Dans la plateforme : Dénominateurs de couverture (partie 1) et Estimations de couverture (partie 2). Méthodes d'estimation de la couverture des services et comparaison des tendances avec les objectifs nationaux
 
 ## Acronymes et abréviations
@@ -194,7 +195,6 @@ La plateforme d'analyse FASTR comprend six modules automatisés, décrits en cin
 
 ---
 
-**Dernière mise à jour** : 26-05-2026
 **Contact** : <fastr@worldbank.org>
 
 ## Références

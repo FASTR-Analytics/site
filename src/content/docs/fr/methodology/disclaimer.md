@@ -32,7 +32,7 @@ Toute question concernant les droits et les licences, y compris les droits subsi
 
 Pour citer cette documentation méthodologique :
 
-> Mécanisme de financement mondial. *FASTR : documentation méthodologique*. Washington, DC : Banque mondiale, 2025. Disponible à : [https://fastr-analytics.org/fr/methodology/](https://fastr-analytics.org/fr/methodology/)
+> Mécanisme de financement mondial. *FASTR : documentation méthodologique*. Washington, DC : Banque mondiale, 2025. Disponible à : [https://fastr-analytics.org/fr/methodology/00_introduction/](https://fastr-analytics.org/fr/methodology/00_introduction/)
 
 ## Remerciements
 

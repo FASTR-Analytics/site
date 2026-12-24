@@ -1,5 +1,6 @@
 ---
 title: "Health facility assessment (HFA) phone survey"
+lastUpdated: 2026-12-22
 ---
 
 ## Background and purpose
@@ -151,6 +152,78 @@ A key feature of the FASTR approach is comparing phone survey responses to routi
 
 ---
 
+## HFA analysis in the platform
+
+This section describes how the FASTR platform turns HFA survey data into indicators. The step-by-step guides for each task are in the workshop handouts for the HFA activity module.
+
+### From survey data to variables
+
+Each survey round is stored as a **time point** with a label and a month. A round is imported from two files: the data file, with one row per facility, and the XLSForm questionnaire that produced it. The questionnaire gives each variable its label, its type and its answer options.
+
+- **Single-choice, integer and decimal questions** become one variable each, holding the answer code or the number.
+- **Multiple-choice questions** become one variable per option, coded 1 when the facility chose the option and 0 when it did not.
+- **Text questions** are not stored and cannot be used in indicators.
+
+Some answer codes are not real answers: "don't know", "refused", "not applicable", "other" and codes specific to one question. The platform recognizes these **special codes** from the answer labels in the questionnaire. Indicator code must never count them as "yes".
+
+The HFA facility list is built from the data files themselves and is separate from the HMIS facility list. Each import adds new facilities and can update the admin areas and attributes (such as facility type and ownership) of existing ones.
+
+### Indicator definitions
+
+An HFA indicator is defined once and computed for every facility in every round where it has code. It has:
+
+- **Indicator code**: a formula over the round's variables that gives each facility's value, either yes/no (a **binary** indicator) or a number (a **numeric** indicator). For example, `inf_19 == 1` is yes when the answer code is 1.
+- **Filter code** (optional): a yes/no formula that decides which facilities are counted. A condition such as "among facilities that have a vehicle" goes in the filter, so it defines the denominator.
+- **Aggregation**: **Average** or **Sum**. A binary indicator with average gives the percentage of facilities where the condition holds. A numeric indicator with average gives the mean per facility, and with sum the total over facilities.
+- **Category, sub-category and service categories**, which organize the indicator list and the charts.
+- **Variant group** (optional): a breakdown of one indicator by item, each item with its own code, such as a vaccine delivered by fixed or mobile strategy.
+
+Code can name other indicators, so an **index indicator** (all items present, or the share of items present) is built from existing indicators. The code is written separately for each round, because a question's name or answer options can change between rounds. A facility with a blank answer is left out of an indicator unless the formula gives a result without that answer.
+
+A standard set of indicators is available as a starting point. The AI assistant checks each indicator against a written standard for HFA indicator sets and records whether it was changed or is right as it is. A person then verifies each indicator before it is marked **Verified**.
+
+### Estimation
+
+The HFA module computes each indicator for every facility and round, then combines facilities by admin area and nationally:
+
+- an **average** is the weighted sum of facility values divided by the sum of weights of the facilities with a value;
+- a **sum** is the weighted total of facility values.
+
+**Sampling weights** are uploaded per round, one weight per facility, with an optional sampling stratum. They are used only when the module setting **Use sample weights for calculations** is on; it is off by default. When it is on, a facility without a weight counts with a weight of 1. When it is off, every facility counts equally. The stratum is stored but not yet used, so the platform gives point estimates without confidence intervals or significance tests.
+
+**"Don't know" answers** (code -99) in binary indicators are treated as missing by default: the facility is left out of that indicator. The setting **How to treat "Don't know" (-99) responses in binary indicators** can count them as "no" instead. A "not applicable" answer is currently treated as an answer, so a test such as `x == 1` counts it as "no"; a filter can exclude those facilities from the denominator instead.
+
+When **Stop script if any single indicator fails** is off (the default), an indicator whose code cannot run, for example because it names a variable missing from that round, is skipped and the other indicators are still computed.
+
+### Rounds with no value
+
+An indicator can have no value in a round, usually because the question was not asked that round. The module produces two versions of the results:
+
+- **Observed**: only the rounds where the indicator was measured.
+- **With carry-forward**: a round where the indicator has no value at all is filled with the facility values of the previous measured round, or of the next measured round when the gap comes before the first one. The rounds follow the order set on the **Time points** page. The filled round reproduces the source round's results exactly and records which round it came from.
+
+Carry-forward fills a gap in a series; it is not new data. Figures that use carried values should say so.
+
+### Outputs
+
+| Output | What it shows |
+|---|---|
+| **HFA indicators** (observed, and with carry-forward) | Each indicator by round and area, as a percentage, mean or total according to its type and aggregation |
+| **HFA indicators by variant item** (observed, and with carry-forward) | Indicators with a variant group, broken down by item |
+| **HFA don't-know rate** | Share of facilities answering "don't know", among facilities for which the question applied |
+| **HFA missing-data rate** | Share of facilities with no answer, among facilities for which the question applied |
+
+The don't-know and missing-data rates are data quality checks: a high rate means the indicator rests on fewer facilities than the sample. All outputs can be shown in **Explore** and in charts, tables and maps. Tables can show the number of facilities behind each value.
+
+### Limitations
+
+- Results are point estimates. The platform does not yet compute confidence intervals, margins of error or significance tests, so small differences between areas or rounds should not be read as real changes.
+- Each round is a snapshot. When a question changed between rounds, the indicator may not be comparable across those rounds, and the platform does not detect such changes.
+- HFA facilities are not linked to HMIS facilities. Combining HFA results with routine data is done at the level of admin areas.
+- Values at fine admin levels may rest on few facilities, especially when the sample was designed for national or regional estimates.
+
+---
+
 ## Data use and decision-making
 
 ### Using HFA results
@@ -171,6 +244,14 @@ Survey results should inform:
 //                                                                //
 ////////////////////////////////////////////////////////////////////
 -->
+
+
+
+
+
+
+
+
 
 
 

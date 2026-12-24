@@ -1,5 +1,6 @@
 ---
 title: "Data quality adjustment"
+lastUpdated: 2026-12-22
 ---
 
 ## Background and purpose
@@ -348,7 +349,7 @@ The module depends on the following R packages:
 </details>
 
 <details>
-<summary>1. `roll_fill()`</summary>
+<summary>1. <code>roll_fill()</code></summary>
 
 
 Computes one rolling average over the facility's series for one indicator.
@@ -360,7 +361,7 @@ Computes one rolling average over the facility's series for one indicator.
 </details>
 
 <details>
-<summary>2. `smly_lookup()`</summary>
+<summary>2. <code>smly_lookup()</code></summary>
 
 
 Finds the same-month-last-year value for the rows still to be filled: the raw count of the same calendar month one year earlier, used only if that count is not missing, not flagged as an outlier, and exactly one such record exists.
@@ -368,7 +369,7 @@ Finds the same-month-last-year value for the rows still to be filled: the raw co
 </details>
 
 <details>
-<summary>3. `adjust_outliers_step()`</summary>
+<summary>3. <code>adjust_outliers_step()</code></summary>
 
 
 Replaces values with `outlier_flag == 1`, using in order: centered rolling average, forward rolling average, backward rolling average, same month last year, facility mean. Valid values are non-missing counts that are not flagged as outliers.
@@ -376,7 +377,7 @@ Replaces values with `outlier_flag == 1`, using in order: centered rolling avera
 </details>
 
 <details>
-<summary>4. `adjust_completeness_step()`</summary>
+<summary>4. <code>adjust_completeness_step()</code></summary>
 
 
 Fills facility-months where the working count is missing, using the same order: centered, forward and backward rolling averages, same month last year, facility mean.
@@ -384,7 +385,7 @@ Fills facility-months where the working count is missing, using the same order: 
 </details>
 
 <details>
-<summary>5. `apply_adjustments_scenarios()`</summary>
+<summary>5. <code>apply_adjustments_scenarios()</code></summary>
 
 
 Runs the four scenarios on one table and returns it with four `count_final_*` columns.

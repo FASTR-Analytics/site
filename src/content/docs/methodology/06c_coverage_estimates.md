@@ -1,5 +1,6 @@
 ---
 title: "Coverage estimates"
+lastUpdated: 2026-12-22
 ---
 
 ## Background and purpose
@@ -172,7 +173,7 @@ This section describes how the two modules compute their results, for analysts w
 ### Settings
 
 <details>
-<summary>Coverage denominators (`m005`) settings</summary>
+<summary>Coverage denominators (<code>m005</code>) settings</summary>
 
 
 | Setting in the platform | Code name | Default |
@@ -192,7 +193,7 @@ The count options are Count (unadjusted), Count (adjusted for outliers), Count (
 </details>
 
 <details>
-<summary>Coverage estimates (`m006`) setting</summary>
+<summary>Coverage estimates (<code>m006</code>) setting</summary>
 
 
 | Setting in the platform | Code name | Default | Options |
@@ -450,7 +451,7 @@ The method keeps the level of the survey and follows the HMIS trend. It assumes 
 ### Output files
 
 <details>
-<summary>Coverage denominators (`m005`) outputs</summary>
+<summary>Coverage denominators (<code>m005</code>) outputs</summary>
 
 
 **`M5_denominators_national.csv`, `M5_denominators_admin2.csv`, `M5_denominators_admin3.csv`**
@@ -482,7 +483,7 @@ Columns: `indicator_common_id`, `denominator_national`, `denominator_admin2`, `d
 </details>
 
 <details>
-<summary>Coverage estimates (`m006`) outputs</summary>
+<summary>Coverage estimates (<code>m006</code>) outputs</summary>
 
 
 **`M6_coverage_estimation_national.csv`, `M6_coverage_estimation_admin2.csv`, `M6_coverage_estimation_admin3.csv`**

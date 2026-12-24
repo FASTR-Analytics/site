@@ -1,9 +1,10 @@
 ---
 title: "Estimations de couverture"
+lastUpdated: 2026-12-22
 ---
 
 <!-- AUTO-TRANSLATED from 06c_coverage_estimates.md -->
-<!-- Add REVIEWED marker after human review to protect from overwrite -->
+<!-- REVIEWED -->
 
 
 
@@ -177,7 +178,7 @@ Cette section décrit comment les deux modules calculent leurs résultats, à l'
 ### Paramètres
 
 <details>
-<summary>Paramètres de Dénominateurs de couverture (`m005`)</summary>
+<summary>Paramètres de Dénominateurs de couverture (<code>m005</code>)</summary>
 
 
 | Paramètre dans la plateforme | Nom dans le code | Valeur par défaut |
@@ -197,7 +198,7 @@ Les options d'effectif sont Count (unadjusted), Count (adjusted for outliers), C
 </details>
 
 <details>
-<summary>Paramètre d'Estimations de couverture (`m006`)</summary>
+<summary>Paramètre d'Estimations de couverture (<code>m006</code>)</summary>
 
 
 | Paramètre dans la plateforme | Nom dans le code | Valeur par défaut | Options |
@@ -455,7 +456,7 @@ La méthode conserve le niveau de l'enquête et suit la tendance du SNIS. Elle s
 ### Fichiers de sortie
 
 <details>
-<summary>Sorties de Dénominateurs de couverture (`m005`)</summary>
+<summary>Sorties de Dénominateurs de couverture (<code>m005</code>)</summary>
 
 
 **`M5_denominators_national.csv`, `M5_denominators_admin2.csv`, `M5_denominators_admin3.csv`**
@@ -487,7 +488,7 @@ Colonnes : `indicator_common_id`, `denominator_national`, `denominator_admin2`, 
 </details>
 
 <details>
-<summary>Sorties d'Estimations de couverture (`m006`)</summary>
+<summary>Sorties d'Estimations de couverture (<code>m006</code>)</summary>
 
 
 **`M6_coverage_estimation_national.csv`, `M6_coverage_estimation_admin2.csv`, `M6_coverage_estimation_admin3.csv`**
@@ -559,7 +560,6 @@ Après une exécution, vérifiez :
 
 ---
 
-**Dernière mise à jour** : 06-05-2026
 **Contact** : <fastr@worldbank.org>
 
 ---
