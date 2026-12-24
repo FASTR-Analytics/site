@@ -1,6 +1,6 @@
 ---
 title: "Inquérito telefónico de avaliação das unidades sanitárias (HFA)"
-lastUpdated: 2026-12-22
+lastUpdated: 2026-12-23
 ---
 
 <!-- AUTO-TRANSLATED from 08_survey_hfa.md -->

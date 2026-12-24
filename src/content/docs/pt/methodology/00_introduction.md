@@ -1,6 +1,6 @@
 ---
 title: "Introdução"
-lastUpdated: 2026-12-22
+lastUpdated: 2026-12-23
 ---
 
 <!-- AUTO-TRANSLATED from 00_introduction.md -->

@@ -1,6 +1,6 @@
 ---
 title: "Identificar questões e indicadores"
-lastUpdated: 2026-12-22
+lastUpdated: 2026-12-24
 ---
 
 <!-- AUTO-TRANSLATED from 01_identify_questions_indicators.md -->

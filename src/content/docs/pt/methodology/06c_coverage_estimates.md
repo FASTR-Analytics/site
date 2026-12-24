@@ -1,6 +1,6 @@
 ---
 title: "Estimativas de cobertura"
-lastUpdated: 2026-12-22
+lastUpdated: 2026-12-24
 ---
 
 <!-- AUTO-TRANSLATED from 06c_coverage_estimates.md -->
@@ -111,7 +111,7 @@ A cobertura subnacional requer volumes HMIS subnacionais e valores de inquérito
 
 - Se a cadeia BCG for imposta, não há resultados subnacionais, porque a cadeia BCG é calculada apenas a nível nacional.
 
-Aplicam-se duas substituições de inquérito em todos os níveis: quando o parto assistido por pessoal qualificado (SBA) não tem valor de inquérito, é usado o valor do parto, e quando os cuidados pós-natais da mãe (`pnc1_mother`) não têm valor, é usado o valor de `pnc1`.
+Aplicam-se duas substituições de inquérito em todos os níveis. Quando o parto assistido por pessoal qualificado (SBA) não tem valor de inquérito, é usado o valor do parto. Para os cuidados pós-natais, `pnc1` e `pnc1_mother` partilham o valor de inquérito das mães: quando um deles não tem valor de inquérito, é usado o do outro. `pnc1_newborn` não tem substituição.
 
 **4. Ajustes demográficos**
 
@@ -375,7 +375,7 @@ O fator 4.5 é a duração, em anos, da faixa etária da vitamina A (6–59 mese
 | População-alvo | Indicadores |
 |---|---|
 | pregnancy | anc1, anc4 |
-| livebirth | delivery, sba, bcg, pnc1, pnc1_mother |
+| livebirth | delivery, sba, bcg, pnc1, pnc1_mother, pnc1_newborn |
 | dpt | penta1, penta2, penta3, opv1, opv2, opv3, pcv1, pcv2, pcv3, rota1, rota2, ipv1, ipv2 |
 | measles1 | measles1 |
 | measles2 | measles2 |

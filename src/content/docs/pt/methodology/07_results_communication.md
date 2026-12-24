@@ -1,6 +1,6 @@
 ---
 title: "Comunicação de resultados e utilização de dados"
-lastUpdated: 2026-12-22
+lastUpdated: 2026-12-23
 ---
 
 <!-- REVIEWED -->

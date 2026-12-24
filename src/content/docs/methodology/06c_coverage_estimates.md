@@ -1,6 +1,6 @@
 ---
 title: "Coverage estimates"
-lastUpdated: 2026-12-22
+lastUpdated: 2026-12-24
 ---
 
 ## Background and purpose
@@ -106,7 +106,7 @@ Subnational coverage needs both subnational HMIS volumes and subnational survey 
 
 - If the BCG chain is forced, there are no subnational results, because the BCG chain is computed at national level only.
 
-Two survey fallbacks apply at every level: when skilled birth attendance (SBA) has no survey value, the delivery value is used, and when postnatal care for the mother (`pnc1_mother`) has none, the `pnc1` value is used.
+Two survey fallbacks apply at every level. When skilled birth attendance (SBA) has no survey value, the delivery value is used. For postnatal care, `pnc1` and `pnc1_mother` share the mothers' survey value: when one of them has no survey value, the other's is used. `pnc1_newborn` has no fallback.
 
 **4. Demographic adjustments**
 
@@ -370,7 +370,7 @@ The factor 4.5 is the length in years of the vitamin A age range (6–59 months)
 | Target population | Indicators |
 |---|---|
 | pregnancy | anc1, anc4 |
-| livebirth | delivery, sba, bcg, pnc1, pnc1_mother |
+| livebirth | delivery, sba, bcg, pnc1, pnc1_mother, pnc1_newborn |
 | dpt | penta1, penta2, penta3, opv1, opv2, opv3, pcv1, pcv2, pcv3, rota1, rota2, ipv1, ipv2 |
 | measles1 | measles1 |
 | measles2 | measles2 |

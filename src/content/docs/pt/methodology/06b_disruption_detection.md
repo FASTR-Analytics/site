@@ -1,6 +1,6 @@
 ---
 title: "Detecção de perturbações"
-lastUpdated: 2026-12-22
+lastUpdated: 2026-12-23
 ---
 
 <!-- AUTO-TRANSLATED from 06b_disruption_detection.md -->

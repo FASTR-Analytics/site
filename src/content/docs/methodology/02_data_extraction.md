@@ -1,6 +1,6 @@
 ---
 title: "Data extraction"
-lastUpdated: 2026-12-22
+lastUpdated: 2026-12-24
 ---
 
 ## Overview

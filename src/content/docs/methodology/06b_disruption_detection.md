@@ -1,6 +1,6 @@
 ---
 title: "Disruption detection"
-lastUpdated: 2026-12-22
+lastUpdated: 2026-12-23
 ---
 
 ## Background and purpose

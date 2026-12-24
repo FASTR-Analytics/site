@@ -1,6 +1,6 @@
 ---
 title: "Results communication and data use"
-lastUpdated: 2026-12-22
+lastUpdated: 2026-12-23
 ---
 
 ## Overview
